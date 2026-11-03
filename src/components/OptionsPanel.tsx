@@ -7,6 +7,8 @@ import { Icon } from "./Icon";
 import type { ShortcutMap } from "../hooks/useShortcuts";
 
 interface OptionsPanelProps {
+  isHelpOpen: boolean;
+  onHelpOpenChange: (open: boolean) => void;
   globalShortcuts: ShortcutMap;
   showTeamStats: boolean;
   onToggleTeamStats: () => void;
@@ -30,6 +32,10 @@ interface OptionsPanelProps {
   onToggleSortByAlphabetical: () => void;
   showRecipeButtons: boolean;
   onToggleRecipeButtons: () => void;
+  showStoryBadges: boolean;
+  showBurgessBadges: boolean;
+  onToggleStoryBadges: () => void;
+  onToggleBurgessBadges: () => void;
   versions: string[];
   currentVersion: string;
   onVersionChange: (version: string) => void;
@@ -39,6 +45,8 @@ interface OptionsPanelProps {
 }
 
 export const OptionsPanel: React.FC<OptionsPanelProps> = ({
+  isHelpOpen,
+  onHelpOpenChange: setIsHelpOpen,
   globalShortcuts,
   showTeamStats,
   onToggleTeamStats,
@@ -62,6 +70,10 @@ export const OptionsPanel: React.FC<OptionsPanelProps> = ({
   onToggleSortByAlphabetical,
   showRecipeButtons,
   onToggleRecipeButtons,
+  showStoryBadges,
+  showBurgessBadges,
+  onToggleStoryBadges,
+  onToggleBurgessBadges,
   versions,
   currentVersion,
   onVersionChange,
@@ -70,15 +82,6 @@ export const OptionsPanel: React.FC<OptionsPanelProps> = ({
   onOpenShortcuts,
 }) => {
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-  const [isHelpOpen, setIsHelpOpen] = React.useState(() => {
-    return !localStorage.getItem("ord_has_seen_help");
-  });
-
-  React.useEffect(() => {
-    if (isHelpOpen) {
-      localStorage.setItem("ord_has_seen_help", "true");
-    }
-  }, [isHelpOpen]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -154,6 +157,12 @@ export const OptionsPanel: React.FC<OptionsPanelProps> = ({
             onClick={onToggleWisp}
             title={`Wisp Calculation: ${isWispEnabled ? "ON" : "OFF"}\nClick to toggle wisp usage in calculations.`} />
 
+          <ConfigButton icon="story" label="Story" status={showStoryBadges ? "On" : "Off"}
+            active={showStoryBadges} aria-pressed={showStoryBadges} aria-label="Toggle Story badges"
+            onClick={onToggleStoryBadges} title="Show Story badges" />
+          <ConfigButton icon="burgess" label="Burgess" status={showBurgessBadges ? "On" : "Off"}
+            active={showBurgessBadges} aria-pressed={showBurgessBadges} aria-label="Toggle Burgess badges"
+            onClick={onToggleBurgessBadges} title="Show Burgess badges" />
           <ConfigButton icon="export" label="Export" onClick={onExport} title="Export Game Version" />
           <ConfigButton icon="import" label="Import" onClick={() => fileInputRef.current?.click()} title="Import Game Version" />
           <ConfigButton icon="reset" label="Reset" danger shortcut={globalShortcuts.RESET_INVENTORY}

@@ -57,6 +57,9 @@ def write_json(path, value):
 
 
 def main():
+    from versioned_build import dispatch
+    if dispatch():
+        return
     path = ROOT / "public/data/2.323.json"
     data = json.loads(path.read_text(encoding="utf8"))
     mapped = json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8"))

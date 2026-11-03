@@ -1,9 +1,10 @@
 import { CAPABILITIES, displayAbilityText } from "../logic/capabilities";
 import type { Unit } from "../logic/combination";
+import { COMMUNITY_ROLES, communityRoleDescription, hasCommunityRole } from "../logic/communityRoles";
 import styles from "./UnitCapabilities.module.css";
 
 export function UnitCapabilities({ unit, expandedDetails = false }: { unit: Unit; expandedDetails?: boolean }) {
-  if (!unit.capabilities?.length && !unit.abilityDetails) return null;
+  if (!unit.capabilities?.length && !unit.abilityDetails && !unit.communityRoles?.length) return null;
   return (
     <section className={styles.section} aria-label="Unit capabilities">
       <div className={styles.tags}>
@@ -20,6 +21,10 @@ export function UnitCapabilities({ unit, expandedDetails = false }: { unit: Unit
           </div>;
         })}
       </div>
+      {unit.communityRoles?.length ? <div className={styles.details} aria-label="Roles">
+        {COMMUNITY_ROLES.filter((role) => hasCommunityRole(unit, role)).map((role) =>
+          <div key={role}>{communityRoleDescription(unit, role)}</div>)}
+      </div> : null}
       {unit.abilityDetails && (expandedDetails ?
         <div className={styles.details} data-ability-details>
           <strong>More ability details</strong>

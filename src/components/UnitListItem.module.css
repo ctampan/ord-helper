@@ -32,7 +32,7 @@
 }
 
 [data-theme="light"] .container.green {
-  border-color: var(--bg-status-green);
+  border-color: var(--status-border-green);
 }
 
 .container.orange {
@@ -40,7 +40,7 @@
 }
 
 [data-theme="light"] .container.orange {
-  border-color: var(--bg-status-orange);
+  border-color: var(--status-border-orange);
 }
 
 .container.banned {
@@ -195,16 +195,8 @@
   margin: 0;
 }
 
-[data-theme="light"] .textGreen {
-  color: #065f46; /* High contrast green for light mode */
-}
-
 .textOrange {
   color: var(--status-orange);
-}
-
-[data-theme="light"] .textOrange {
-  color: #c2410c; /* High contrast orange for light mode */
 }
 
 .controls {

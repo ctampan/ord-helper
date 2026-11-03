@@ -84,6 +84,7 @@ export const RecipeContent: React.FC<RecipeContentProps> = React.memo(({
   return (
     <div className={`${styles.recipeContent} ${isLarge ? styles.large : ""}`}>
       {showHeader && <RecipeHeader unit={unit} size={size} />}
+      {unit.rarity === "Bonus Units" && <div className={styles.note}>Obtained in game; track the owned count directly.</div>}
       {hasRecipe && (
         <div className={styles.ingredients}>
           {displayRecipe!.map((req, index) => {

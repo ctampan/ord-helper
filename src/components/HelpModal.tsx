@@ -172,13 +172,27 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
           </section>
 
           <section>
+            <h3>Bonus Units and roles</h3>
+            <p>
+              Bonus Units contains units obtained in game, such as Betty, Morgan and Golden Week.
+              Track their owned counts directly. Their buffs and debuffs contribute to Team Stats;
+              Bonus units are excluded from both recommendation tabs.
+            </p>
+            <p>
+              Story and Burgess badges show community labels. Config controls each badge separately;
+              hiding badges keeps the Roles filters available. Conditional labels also match
+              filters; check their tooltip or unit details for requirements. These labels do not affect
+              damage classification, stat totals or recommendation ranking.
+            </p>
+          </section>
+          <section>
             <h3>Data Management</h3>
             <ul>
               <li>
-                <strong>Version:</strong> New visitors start with the latest
-                version. Choose another version from the dropdown anytime;
-                inventory and bans for available units are kept. Your choice
-                is remembered on your next visit.
+                <strong>Version:</strong> The latest version is selected automatically
+                until you choose a version yourself. Your choice is remembered;
+                a new release is announced once, with the option to switch.
+                Inventory and bans for available units are kept when switching.
               </li>
               <li>
                 <strong><Icon name="export" /> Export:</strong> Save your current game

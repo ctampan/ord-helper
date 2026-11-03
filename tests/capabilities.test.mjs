@@ -234,7 +234,8 @@ test('display strips source labels, obsolete conflict warnings and normalizes le
 
 test('each effect and condition uses one source; superseded claims stay in the audit', () => {
   assert.deepEqual(sourceAudit.priority, ['warcraft-map', 'tmo', 'ordsearch', 'sions']);
-  assert.equal(Object.keys(sourceAudit.units).length, data.units.length);
+  // Historical audits also retain the retired, unshipped other_seraphim entry.
+  assert.deepEqual(Object.keys(sourceAudit.units).filter((id) => id !== 'other_seraphim').sort(), data.units.map((u) => u.id).sort());
   for (const unit of data.units) {
     const record = sourceAudit.units[unit.id];
     for (const selected of record.selected) {

@@ -1,0 +1,1615 @@
+{
+  "version": "2.331",
+  "mapSha256": "85de89b2963b39c7f0eb5b9042cd07ee65f13759aeb96dfa3a4c929a43074c72",
+  "sources": {
+    "story": {
+      "url": "https://tmo.gg/g/ord/build-helper/59096",
+      "title": "ORD SS2ver2.330-01 Eng🚩Story💖hp💙mana🚁Fly🏋🏾Burgess✚4point 신 악몽 🟢buff 🔴Nerf🟡Adjusted🔵FIXBUG",
+      "htmlSha256": "f11abce014fbf3bdd203dab5848ef564636127e57d7532545d1cf40c9057c01c",
+      "sourceVersion": "2.330"
+    },
+    "burgess": {
+      "url": "https://tmo.gg/g/ord/build-helper/60366",
+      "title": "원랜디 개인",
+      "htmlSha256": "d86340220e90d0a17be364f121cbf7e7ffca191a83fb2e288e8d9c95c889d717",
+      "sourceVersion": null
+    }
+  },
+  "entries": [
+    {
+      "id": "X90h",
+      "name": "X-Drake🚩(10 slow,-5 armor)",
+      "codes": [
+        "X90h"
+      ],
+      "burgessKiller": null,
+      "group": "Rare",
+      "description": "이동속도 감소(이감): 10n방어력 감소(방깎): 5",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "Q10h",
+      "name": "Garp🚩",
+      "codes": [
+        "Q10h"
+      ],
+      "burgessKiller": null,
+      "group": "Rare",
+      "description": "",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "Z10h",
+      "name": "Magellan🚩",
+      "codes": [
+        "Z10h"
+      ],
+      "burgessKiller": null,
+      "group": "Rare",
+      "description": "",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "Y10h",
+      "name": "Momonga🚩",
+      "codes": [
+        "Y10h"
+      ],
+      "burgessKiller": null,
+      "group": "Rare",
+      "description": "",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "V10h",
+      "name": "Burgess🚩",
+      "codes": [
+        "V10h"
+      ],
+      "burgessKiller": null,
+      "group": "Rare",
+      "description": "",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "I20h",
+      "name": "Sanji🚩",
+      "codes": [
+        "I20h"
+      ],
+      "burgessKiller": null,
+      "group": "Rare",
+      "description": "",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "E20h",
+      "name": "Jozu🚩",
+      "codes": [
+        "E20h"
+      ],
+      "burgessKiller": null,
+      "group": "Rare",
+      "description": "",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "K20h",
+      "name": "Chopper🚩atk25",
+      "codes": [
+        "K20h"
+      ],
+      "burgessKiller": null,
+      "group": "Rare",
+      "description": "공격력 증가(공증): 32",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "T20h",
+      "name": "Marco🚩🏋🏾🚁💖(30 Slow, fly)",
+      "codes": [
+        "T20h"
+      ],
+      "burgessKiller": "true",
+      "group": "Legend Physic",
+      "description": "이동속도 감소(이감): 30\n보조딜\n바제스 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "S30h",
+      "name": "Ulti🚩🏋🏾💖(-27 armor)",
+      "codes": [
+        "S30h"
+      ],
+      "burgessKiller": true,
+      "group": "Legend Physic",
+      "description": "방어력 감소(방깎): 27\n바제스 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "F30h",
+      "name": " kalgara 🚩🚁💙 (-15 armor, -25single)",
+      "codes": [
+        "F30h"
+      ],
+      "burgessKiller": null,
+      "group": "Legend Physic",
+      "description": "방어력 감소(방깎): 15\n단일방어력 감소(단일방깎): 40\n스토리 대상으로는 25 방어력 감소 적용\n가반 중첩 불가",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "B30h",
+      "name": "🔵White Beard🚩🏋🏾💖(-15 armor,35 slow)",
+      "codes": [
+        "B30h"
+      ],
+      "burgessKiller": 1,
+      "group": "Legend Physic",
+      "description": "방어력 감소(방깎): 15\n발동이동속도 감소(발동이감): 35\n보스, 스토리에서 추가 방어력 감소: 30\n단일 대상에게 전체 체력의 5% 대미지\n바제스 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "MC0h",
+      "name": "🟢Hibari 🚩🏋🏾(-22 armor)",
+      "codes": [
+        "MC0h"
+      ],
+      "burgessKiller": 1,
+      "group": "Legend Physic",
+      "description": "2,000 범위 방어력 22 감소\n파랑자리 -> 베이비5 창고 이동 -> 히바리 조합 = 1시 미션 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "Q20h",
+      "name": "Laboon🚩🚁(0.9 stun,17 aspd)",
+      "codes": [
+        "Q20h"
+      ],
+      "burgessKiller": null,
+      "group": "Legend Stun",
+      "description": "기본 공격 250 범위 스플래쉬 대미지\n스턴: 1\n공격속도 증가(공속): 17\n바다이동",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "530h",
+      "name": "🟡Shanks🚩(0.9 stun)",
+      "codes": [
+        "530h"
+      ],
+      "burgessKiller": null,
+      "group": "Legend Stun",
+      "description": "스턴: 0.8\n주변 750 범위 내의 적들에게 0.2초당 12500 대미지\n접근하는 적에게 전체 체력 3%의 고정 대미지와 0.625초 스턴\n대미지 감소(방깎) 유닛이 20 이상에 `출항` 사용 시 바제스 미션 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "N30h",
+      "name": "🔴Ryokugyu🚩🏋🏾💙(-25 armor)",
+      "codes": [
+        "N30h"
+      ],
+      "burgessKiller": 1,
+      "group": "Hidden Physic",
+      "description": "방어력 감소(방깎): 25\n나무덩쿨 스킬 발동 확률 8% (스킬 사용 시 발동이동속도 감소 효과)\n발동이동속도 감소(발동이감): 20\n바제스 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "M30h",
+      "name": "Sabo🚩🚩🏋🏾(-20 armor, 25 slow)",
+      "codes": [
+        "M30h"
+      ],
+      "burgessKiller": 1,
+      "group": "Hidden Physic",
+      "description": "이동속도 감소(이감): 25\n방어력 감소(방깎): 20\n바제스 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "740h",
+      "name": "Tiger🚩🚩🚁(0.9 stun, atk 27)",
+      "codes": [
+        "740h"
+      ],
+      "burgessKiller": null,
+      "group": "Hidden Stun",
+      "description": "모든 지형 무시 이동\n보스/광폭화 유닛에게 발동 시 따라 붙음(현재 체력 2.5%의 추가 고정 대미지 (피해량 감소 무시))",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "J70h",
+      "name": "🟡Carrot🚩",
+      "codes": [
+        "J70h"
+      ],
+      "burgessKiller": null,
+      "group": "Alternated",
+      "description": "8.5% 확률로 일렉트리컬 루나 스킬 발동",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "U20h",
+      "name": "Teach🚩💖 ",
+      "codes": [
+        "U20h"
+      ],
+      "burgessKiller": null,
+      "group": "Legend Magic",
+      "description": "All Damage Increase: 10\nSingle-Target Magic Damage Increase (STMDI): 8\nAoE Current HP % Damage (AoE-CHP%): 1%\nRemoves Defense Buff of the Berserk, then deals 4,000,000 Magic Damage",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "Z90h",
+      "name": "Neko 🚩🏋🏾💖atk32",
+      "codes": [
+        "Z90h"
+      ],
+      "burgessKiller": 1,
+      "group": "Legend Magic",
+      "description": "Attack Power Increase (API): 25\nAoE Max HP Percentage Damage (AoE-MHP%)\nMovement Speed Reduction: 30\nIf the target is a Berserk unit, deals additional damage equal to 9% of their Max HP upon skill activation\nSpecialized for Boss Hunting\nCapable of clearing Burgess",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "R20h",
+      "name": "Lucci 🚩(single)",
+      "codes": [
+        "R20h"
+      ],
+      "burgessKiller": null,
+      "group": "Legend Magic",
+      "description": "단일 적 현재 체력 % 대미지\n단일 적 스턴",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "Y20h",
+      "name": "🟢Luffy Nightmare🚩🏋🏾",
+      "codes": [
+        "Y20h"
+      ],
+      "burgessKiller": 1,
+      "group": "Legend Magic",
+      "description": "단일스턴\n공중이동\n보스, 광폭화에게 전체 체력 0.5%의 추가 고정 대미지\n바제스 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "430h",
+      "name": "Sanji (single)🚩",
+      "codes": [
+        "430h"
+      ],
+      "burgessKiller": null,
+      "group": "Legend Magic",
+      "description": "단일 일반 몬스터에게 현재 체력 19% 추가 폭발형 대미지",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "730h",
+      "name": "🔴Sugar(1.2 HP)🚩 💙",
+      "codes": [
+        "730h"
+      ],
+      "burgessKiller": null,
+      "group": "Legend Magic",
+      "description": "삭제 시 적 유닛을 로봇으로 바꿈\n마나 재생: 1.25\n공격 시 단일 적 50% 확률로 0.5초 스턴\n잡동사니 판매",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "S20h",
+      "name": "🟢Zoro🚩🏋🏾13% HP Kill",
+      "codes": [
+        "S20h"
+      ],
+      "burgessKiller": 1,
+      "group": "Legend Magic",
+      "description": "단일 적 현재 체력 % 대미지(끝딜): 10\n보스에게는 현재 체력 % 대미지(현퍼)\n바제스 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "G30h",
+      "name": "Jinbe🚩🏋🏾🚁💙(2.5 MP,swim)",
+      "codes": [
+        "G30h"
+      ],
+      "burgessKiller": true,
+      "group": "Legend Magic",
+      "description": "마나 재생: 2.5\n마나 스킬(광역마댐)\n바다 이동\n바제스 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "J30h",
+      "name": "Shiryu🚩(🏋🏾)💙",
+      "codes": [
+        "J30h"
+      ],
+      "burgessKiller": null,
+      "group": "Hidden Magic",
+      "description": "끝딜 7\n마나스킬\n목업2 도킹1 혹은 도킹2 목업1시 바제스 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "Z30h",
+      "name": "Akainu🚩🏋🏾💖",
+      "codes": [
+        "Z30h"
+      ],
+      "burgessKiller": 1,
+      "group": "Hidden Magic",
+      "description": "광폭화 추가 대미지\n단일 스턴 2.5초\n바제스 클리어 가능",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "IC0h",
+      "name": "Queen🚩💙(0.4 stun, AB, regen)",
+      "codes": [
+        "IC0h"
+      ],
+      "burgessKiller": null,
+      "group": "Distorded",
+      "description": "마나 스킬 사용 시 600 범위 적에게 3의 아머브레이크 (최대 75까지 감소, 광폭화 보스에게는 1회에 한하여 즉시 발동)\n14.25% 확률로 340 범위의 적에게 2초간 방어력 20 감소\n15% 확률로 500 범위 적에게 0.95초 스턴 및 1의 아머브레이크(최대 75까지 감소)",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "V30h",
+      "name": "Koala🚩💙(3.25 MP,AB)",
+      "codes": [
+        "V30h"
+      ],
+      "burgessKiller": null,
+      "group": "Distorded",
+      "description": "하이브리드\n스플\n마나스킬(암브 15, 스턴 1.25)\n공성업시 물뎀 추가",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "unit_1779017415072_3704",
+      "name": "🟡Burgess🚩🏋🏾🚁",
+      "codes": [
+        "V90h"
+      ],
+      "burgessKiller": null,
+      "group": "Distorded",
+      "description": "",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "U30h",
+      "name": "🔴Red Force🚩(-20 armor,25 atk)",
+      "codes": [
+        "U30h"
+      ],
+      "burgessKiller": null,
+      "group": "Hidden ship",
+      "description": "방어력 감소(방깎): 20\n공격력 증가(공증): 35\n광폭화 추가 대미지\n4명의 적에게 공격을 동시에 가함\n스토리 공격시 30% 확률로 3배 크리티컬",
+      "roles": [
+        "story"
+      ]
+    },
+    {
+      "id": "unit_1746119237460_7641",
+      "name": "풀이감 : 102(신/악몽)",
+      "codes": [],
+      "burgessKiller": "true",
+      "group": "흔함",
+      "description": "",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "A30h",
+      "name": "레일리 💙 (깍20, 암브, 공증25)",
+      "codes": [
+        "A30h"
+      ],
+      "burgessKiller": true,
+      "group": "전설 [물딜]",
+      "description": "[전설~왜곡]스토리 56위\n\n방어력 감소 : 20\n공격력 증가 : 25\n아머브레이크\n\n바제스 클리어 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "T20h",
+      "name": "마르코 💖🚁 (이감30)",
+      "codes": [
+        "T20h"
+      ],
+      "burgessKiller": true,
+      "group": "전설 [물딜]",
+      "description": "[전설~왜곡]스토리 37위\n\n이동속도 감소(이감): 30\n보조딜\n\n바제스 클리어 가능\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "S30h",
+      "name": "울티 🚩💖 (깍27)",
+      "codes": [
+        "S30h"
+      ],
+      "burgessKiller": true,
+      "group": "전설 [물딜]",
+      "description": "[전설~왜곡]스토리 16위\n\n방어력 감소(방깎): 27\n보조딜(약함)\n\n바제스 클리어 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "B30h",
+      "name": "흰수염 💖 (깍15, 발동이감35)",
+      "codes": [
+        "B30h"
+      ],
+      "burgessKiller": true,
+      "group": "전설 [물딜]",
+      "description": "[전설~왜곡]스토리 45위\n\n방어력 감소(방깎): 15\n발동이동속도 감소(발동이감): 35\n보스, 스토리에서 추가 방어력 감소: 30\n\n바제스 클리어 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "Z90h",
+      "name": "네코 💖 (공증32, 전퍼, 이감30, 약보잡, 광폭화)",
+      "codes": [
+        "Z90h"
+      ],
+      "burgessKiller": true,
+      "group": "전설 [마딜]",
+      "description": "[전설~왜곡]스토리 27위\n\n약보잡(광폭화는 빠름)\n공격력 증가(공증): 32\n범위 전체 체력 퍼센트 대미지(범위전퍼)\n이동속도 감소: 30\n스킬 발동 시 대상이 광폭화 유닛이면 전체 체력 7.5%의 추가 대미지\n보스 잡기에 특화됨\n\n바제스 클리어 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "Y20h",
+      "name": "루나메 🚩🚩🚁 (광보잡)",
+      "codes": [
+        "Y20h"
+      ],
+      "burgessKiller": true,
+      "group": "전설 [마딜]",
+      "description": "[전설~왜곡]스토리 5위\n\n단일스턴\n공중이동\n보스, 광폭화에게 전체 체력비례 추가 고정 대미지\n\n바제스 클리어 가능\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "030h",
+      "name": "쿠마 💙🚁 (0.5스턴, w자석)",
+      "codes": [
+        "030h"
+      ],
+      "burgessKiller": "true",
+      "group": "전설 [스턴]",
+      "description": "[전설~왜곡]스토리 46위\n\n범위의 적을 자석(W, 쿨타임 60초) 스킬로 자신의 바로 앞으로 이동시키고 스턴 사용\n스턴: 0.5\n\n바제스 클리어 가능\n1시 영혼해방미션 가능\n크립, 종, 폐문 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "R30h",
+      "name": "반 더 데켄 💙🚁 (보조딜, 1시가능)",
+      "codes": [
+        "R30h"
+      ],
+      "burgessKiller": true,
+      "group": "해적선🚁",
+      "description": "[전설~왜곡]스토리 44위\n\n보조딜(범위잃퍼뎀)\n노아 스킬(마나 95 소모) 사용 시 800범위 적에게 스턴 1.5초, 300만 + 잃은 체력의 4% 대미지\n\n바제스 클리어 가능\n1시 영혼해방미션 가능\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "X30h",
+      "name": "방주맥심 💙🚁 (발동이감30, 마방깍10, 폭뎀증10)",
+      "codes": [
+        "X30h"
+      ],
+      "burgessKiller": true,
+      "group": "해적선🚁",
+      "description": "[전설~왜곡]스토리 61위\n\n마나스킬 마법 방어력 감소(마방깎), \n폭발형 대미지 증폭\n발동이동속도 감소: 30\n뇌영 스킬 사용 시 215만 마법 대미지, 800 범위 스턴 2초, 마법 방어력 10% 감소, 폭발형 대미지 10% 증폭 (마나 150 소모)\n\n바제스 클리어 가능\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "N30h",
+      "name": "료쿠규 🚩💙 (깍25, 발동깍15, 발동이감20)",
+      "codes": [
+        "N30h"
+      ],
+      "burgessKiller": true,
+      "group": "히든 [물딜]",
+      "description": "[전설~왜곡]스토리 12위\n\n방어력 감소(방깎): 25\n발동이동속도 감소(발동이감): 20\n\n바제스 클리어 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "M30h",
+      "name": "사보 (깍20, 이감25)",
+      "codes": [
+        "M30h"
+      ],
+      "burgessKiller": true,
+      "group": "히든 [물딜]",
+      "description": "[전설~왜곡]스토리 30위\n\n이동속도 감소(이감): 25\n방어력 감소(방깎): 20\n\n바제스 클리어 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "J30h",
+      "name": "시류 🚩💙 (마뎀끝딜)",
+      "codes": [
+        "J30h"
+      ],
+      "burgessKiller": "true",
+      "group": "히든 [마딜]",
+      "description": "[전설~왜곡]스토리 22위\n\n마뎀끝딜 8%\n마나스킬 225만 + 전체체력 1.75% 데미지\n\n바제스 클리어 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "Z30h",
+      "name": "아카이누 🚩 (광보잡, 발이감10)",
+      "codes": [
+        "Z30h"
+      ],
+      "burgessKiller": true,
+      "group": "히든 [마딜]",
+      "description": "[전설~왜곡]스토리 15위\n\n보스, 광폭화, 스토리 추가 데미지\n단일 스턴 2.75초\n\n바제스 클리어 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "840h",
+      "name": "페로나 💙🚁 (이감45, 폭뎀증10, 삭제)",
+      "codes": [
+        "840h"
+      ],
+      "burgessKiller": true,
+      "group": "왜곡됨",
+      "description": "[전설~왜곡]스토리 25위\n\n마나스킬(스턴 1.5)\n공중이동\n조합 시 자신의 모든 유닛 폭발형 데미지 10% 증가\n7.5초마다 폭뎀증2%\n\n바제스 클리어 가능\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "E90H",
+      "name": "도플라밍고 💙🚁✚ (발동깍60, 발동이감, 범현퍼)",
+      "codes": [
+        "E90H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "스플딜러 발동이감\n마나스킬 60깍\n얘 하나로 이감 해결됨\n단, 발동이감이라 변수 있음\n[알비다와 어울리지만 원딜이 더 좋음]\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "890H",
+      "name": "로빈 💖✚ (1.2스턴,  깍45, 아군공증+20k)",
+      "codes": [
+        "890H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "스킬 딜러\n보조딜러 필수(예: 전설 마르코, 흰수염, 센고쿠)\n[추천 조합 : 카타쿠리 제한됨, 모비딕호 히든]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "LB0H",
+      "name": "료쿠규 💙✚ (깍35, 발동깍15, 발동이감25)",
+      "codes": [
+        "LB0H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "발동이감 믿을 수 있음\n*특성강화 '수목장' 스킬\n특성강화하면 암브(아머브레이크) 유닛과 조합이 좋음\n\n아머브레이크 40이상 적 유닛 대상 위치고정, 모든피해증폭 50%",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "990H",
+      "name": "루피 💙✚ (0.4스턴, 발동이감33)",
+      "codes": [
+        "990H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "스플딜러\n발동이감(믿음직)\n딜은 쎈데 방깎이 없어서 깍짜기 힘듦\n[추천 조합 : 많은 방깍]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "XB0H",
+      "name": "보니 🤍✚ (단일깍40)",
+      "codes": [
+        "XB0H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "*뉴비 비추천\n'나이조작' 디버프\n변신했을 때 강함\n\n특강을 하면 마나를 더 많이 쓰고 딜이 쎄짐\n특강 안 하면 변신을 오래해서 특강 안 해도 괜찮음\n\n마딜로 쓰기 더 좋음\n마나스킬 변신하면 단일\n\n[추천조합 : 코알라+키쿠+ 방주맥심, 에넬 제한]\n",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "290H",
+      "name": "사보 🤍✚ (0.2스턴, 이감35, 깍35)",
+      "codes": [
+        "290H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "스플딜러\n버프개수 비례 딜 증가\n\n[추천 조합 : 버기 영원]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "DB0H",
+      "name": "야마토 💖✚ (이감-10, 깍25)",
+      "codes": [
+        "DB0H",
+        "EB0H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "토키로 크립 따고 조합가능\n\n적 이감+10 / 스플딜러\n이감이 높을 수록 딜 증가\n\n[추천 조합 : 이완 히든, 모비딕호]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "B90H",
+      "name": "우솝 💙✚ (깍30, 광보잡)",
+      "codes": [
+        "B90H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "팀원 전체 방어력 8 감소\n스플딜러/보스잡기 전문\n\n특강해서 해바라기로 목재 수급하다가 완두콩or백설기로 교체\n\n특성강화 시 식물 생성\n완두콩 - 스플뎀\n백설콩 - 0.3스턴\n해바라기 - 목재생성\n먹깨비 - 삭제",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "F90H",
+      "name": "조로 💙✚ (0.4스턴, 이감30, 깍30)",
+      "codes": [
+        "F90H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "특강시 이감,깍 5씩 추가\n스킬딜러 이감 약한스턴\n아이템 '슈스이'로 강화 가능\n[추천 조합 : 크로커 제한, 봉쿠레 히든, 로져]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1767356628978_5789",
+      "name": "조로 염왕 💙 (0.4스턴, 이감42, 깍42)",
+      "codes": [
+        "TB0H"
+      ],
+      "burgessKiller": "true",
+      "group": "초월 [물딜]",
+      "description": "슈스이 포함 깍48",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "A90H",
+      "name": "징베 💙🚁✚ (공속20, 마젠3, 암브)",
+      "codes": [
+        "A90H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "스플딜러\n암브 1당 스킬뎀 1% 증가\n발동이감(불안함)\n\n[추천조합 : 스모커 전설, 퀸, 베르고]\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "190H",
+      "name": "쵸파 💙✚ (깍50, 공속40, 공증80)",
+      "codes": [
+        "190H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "공증80 공속 버퍼\n특강하면 공증40 없어지고 스플딜러\n\n스플 딜러랑 조합이 좋음\n보잡 능력 없어서 보잡 필수",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1747756917990_920",
+      "name": "쵸파 몬스터포인트 (깍50, 공속40, 공증40)",
+      "codes": [
+        "390H"
+      ],
+      "burgessKiller": "true",
+      "group": "초월 [물딜]",
+      "description": "공증 공속 버퍼 / 스플딜러\n\n스플 딜러랑 조합이 좋음\n보잡 능력 없어서 보잡 필수",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "X80H",
+      "name": "후지토라 💙✚ (1.1스턴, 이감55, 암브)",
+      "codes": [
+        "X80H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [물딜]",
+      "description": "스플딜러 이감 스턴 암브\n\n특강하면 암브 유닛 필요함\n[추천조합 : 베르고, 퀸]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1779054071704_519",
+      "name": "베가펑크(호크) 💙✚ (공증40, 공속40, 이감40)",
+      "codes": [
+        "AA0H"
+      ],
+      "burgessKiller": "true",
+      "group": "초월 [물딜]",
+      "description": "*특성포인트 6개 있어야 제값함. 소환딜러\n물딜/마딜 둘 다 가능\n특강 : 요크(스턴)\n물딜 : 릴리스(보잡, 방깎)\n마딜 : 아틀라스(공폭뎀)\n14스토리 깨면 그린블러드 획득",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1779015720197_7602",
+      "name": "베가펑크(스네이크) 💙✚ (공증40, 공속40, 이감40)",
+      "codes": [
+        "AA0H"
+      ],
+      "burgessKiller": "true",
+      "group": "초월 [물딜]",
+      "description": "*특성포인트 6개 있어야 제값함. 소환딜러\n물딜/마딜 둘 다 가능\n특강 : 요크(스턴)\n물딜 : 릴리스(보잡, 방깎)\n마딜 : 아틀라스(공폭뎀)\n14스토리 깨면 그린블러드 획득",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1779054276300_5909",
+      "name": "베가펑크(베어) 💙✚ (공증40, 공속40, 이감40)",
+      "codes": [
+        "AA0H"
+      ],
+      "burgessKiller": "true",
+      "group": "초월 [물딜]",
+      "description": "*특성포인트 6개 있어야 제값함. 소환딜러\n물딜/마딜 둘 다 가능\n특강 : 요크(스턴)\n물딜 : 릴리스(보잡, 방깎)\n마딜 : 아틀라스(공폭뎀)\n14스토리 깨면 그린블러드 획득",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1779054200606_9136",
+      "name": "베가펑크(샤크) 💙✚ (공증40, 공속40, 이감40)",
+      "codes": [
+        "AA0H"
+      ],
+      "burgessKiller": "true",
+      "group": "초월 [물딜]",
+      "description": "*특성포인트 6개 있어야 제값함. 소환딜러\n물딜/마딜 둘 다 가능\n특강 : 요크(스턴)\n물딜 : 릴리스(보잡, 방깎)\n마딜 : 아틀라스(공폭뎀)\n14스토리 깨면 그린블러드 획득",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "C40h",
+      "name": "거프 💙✚ (1.1스턴,  깍-15)",
+      "codes": [
+        "C40h"
+      ],
+      "burgessKiller": "true",
+      "group": "불멸 [물딜]",
+      "description": "마나스킬(범위전퍼 5)\n바제스 클리어 가능\n범위딜러\n버프 개수 비례 딜 증가",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "940h",
+      "name": "레일리 💙✚ (깍20, 공속45, 암브, 흡수)",
+      "codes": [
+        "940h"
+      ],
+      "burgessKiller": true,
+      "group": "불멸 [물딜]",
+      "description": "*레일리 희귀함 필요*\n스플딜러, 공속버프, 삭제\n\n유닛 흡수해서 생기는 노획물을 판매하면 랜덤 위습이 생김. 유닛을 더 만들 수 있음\n보잡, 이감, 스턴이 없고 깍도 낮아서 뉴비에게 비추천",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "J40h",
+      "name": "로져 💙✚ (이감50, 깍60, 공증60, 광잡)",
+      "codes": [
+        "J40h"
+      ],
+      "burgessKiller": true,
+      "group": "불멸 [물딜]",
+      "description": "이동속도 감소(이감): 50\n방어력 감소(방깎): 60\n공격력 증가(공증): 60\n바제스 가능\n특성강화 시 보스잡기 능력 추가",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "F40h",
+      "name": "스코퍼가반 💙✚ (단일깍60, 광보잡)",
+      "codes": [
+        "F40h"
+      ],
+      "burgessKiller": "true",
+      "group": "불멸 [물딜]",
+      "description": "단일방어력감소: 60(카르가라 중복x)\n단일컨 하는게 강함\n특성강화시 공격력비례 라인딜(공증 매우중요)\n[추천 조합 : 쵸파 초월]\n\n바제스 클리어 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "M70h",
+      "name": "카이도 💖🚁✚ (이감30, 공증-60, 중첩깍)",
+      "codes": [
+        "M70h",
+        "DA0h"
+      ],
+      "burgessKiller": "true",
+      "group": "불멸 [물딜]",
+      "description": "주변 아군 공격력 감소 30%\n(특강시 60%)\n주변 적 이동속도 감소 60%\n(특강시 30%)\n\n스플딜러 아군공격력감소\n중첩방깎\n\n크립, 종, 폐문, 해왕류 가능\n(특강시 불가능)",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "A40h",
+      "name": "흰수염 💖✚ (0.6스턴, 깍45, 발동이감60)",
+      "codes": [
+        "A40h"
+      ],
+      "burgessKiller": true,
+      "group": "불멸 [물딜]",
+      "description": "스플딜러\n발동이감(못믿음)\n\n[추천조합 : 쵸파 초월, 버기 영원]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "KB0H",
+      "name": "니카(루초) 🤍🚁 (1.1스턴, 깍35, 공속35)",
+      "codes": [
+        "KB0H"
+      ],
+      "burgessKiller": true,
+      "group": "영원 [물딜]",
+      "description": "*조합시 오로성 무력화\n\n스플딜러 보스잡기\n단일스턴 범위스턴\n매우 강력해서 방깍이 낮아도 가능함\n매우 비쌈\n\n바제스 클리어 가능\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "KB0H_",
+      "name": "니카(뱀초) 🤍🚁 (1.1스턴, 깍35, 공속35)",
+      "codes": [
+        "KB0H_"
+      ],
+      "burgessKiller": true,
+      "group": "영원 [물딜]",
+      "description": "*조합시 오로성 무력화\n\n스플딜러 보스잡기\n단일스턴 범위스턴\n매우 강력해서 방깍이 낮아도 가능함\n매우 비쌈\n\n바제스 클리어 가능\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "A50h",
+      "name": "버기 ✚ (0.5스턴, 이감25, 깍30, 공속65, 공증75)",
+      "codes": [
+        "A50h"
+      ],
+      "burgessKiller": true,
+      "group": "영원 [물딜]",
+      "description": "소환딜러 버퍼\n특강시 광보잡, 깍5, 스턴, 보조딜 불멸유닛 소환(보스, 광폭화, 스토리에만 사용가능)(지속시간 15초, 쿨타임 30초)\n공증, 공속 버프\n스플딜러랑 잘 어울림",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "B50h",
+      "name": "카벤딧슈 💙✚ (1스턴, 깍35, 스플)",
+      "codes": [
+        "B50h"
+      ],
+      "burgessKiller": "true",
+      "group": "영원 [물딜]",
+      "description": "스플딜러 단일암브\n특강시 범위암브, 보잡추가",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "I50h",
+      "name": "레베카 💖✚ (깍38, 발동이감50, 약광보잡)",
+      "codes": [
+        "I50h"
+      ],
+      "burgessKiller": true,
+      "group": "제한됨 [물딜]",
+      "description": "방어력감소: 38\n발동이감: 50\n특강시 약광보잡추가\n\n바제스 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1745689336668_9114",
+      "name": "마르코 불사조폼 💖🚁✚ (스플딜, 이감60, 체젠3)",
+      "codes": [
+        "Q90h"
+      ],
+      "burgessKiller": "true",
+      "group": "제한됨 [물딜]",
+      "description": "*아이템 '불사조의 깃털' 필요\n\n특강시 봉리력 강화\n20초마다 자신과 450범위 내 전설 등급 이상 유닛 2명의 체력, 마나를 1초간 60 회복\n\n불사조폼[물딜]\n이감45(특강60)\n체젠오라3 스플딜러\n딜은 쎈데 방깎이 없어서 조합 맞추기 힘들기 때문에 뉴비에게 추천 안 함\n\n바제스 클리어 가능\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "Q80h",
+      "name": "알비다 💙 (깍25, 암브, 넉백, 발동공증33, 범잃퍼)",
+      "codes": [
+        "Q80h"
+      ],
+      "burgessKiller": true,
+      "group": "제한됨 [물딜]",
+      "description": "*조합에 특성포인트 4개 필요\n범위 잃은체력 퍼센트 데미지\n넉백 스킬보조딜러\n풀이감일 때 혼자 스턴 역할 가능(위치 선정 중요)\n[추천 조합 : 징베 초월, 킹 제한, 로져, 도플라밍고 초월 ]\n",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "I70h",
+      "name": "카타쿠리 💖✚ (깍30, 체젠2.85, 약광보잡)",
+      "codes": [
+        "I70h"
+      ],
+      "burgessKiller": "true",
+      "group": "제한됨 [물딜]",
+      "description": "스킬딜러 체젠버프\n스토리좋음 약한보잡\n\n\n[추천조합 : 모비딕호, 샤크 세라핌, 로빈초월]\n",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "F50h",
+      "name": "크로커다일 💖✚ (0.5스턴, 이감40, 깍25)",
+      "codes": [
+        "F50h"
+      ],
+      "burgessKiller": true,
+      "group": "제한됨 [물딜]",
+      "description": "약한스킬딜러\n이감, 스턴, 방깎을 챙겨줘서 물딜에서 두루두루 쓰기 좋음\n",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "IA0h",
+      "name": "킹 💙🚁✚ (발동깍35, 암브)",
+      "codes": [
+        "IA0h"
+      ],
+      "burgessKiller": true,
+      "group": "제한됨 [물딜]",
+      "description": "스플딜러 발동방깎\n*암브 필수\n아머브레이크가 쌓여야 쎄기 때문에 암브 필수\n뉴비에게 비추천\n[추천조합 : 징베 초월, 베르고, 스모커 전설]\n\n바제스 클리어 가능\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "090H",
+      "name": "검은수염 💖✚ (뎀증35, 범현퍼2.5, 발이감80)",
+      "codes": [
+        "090H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "*뉴비 절대 비추천\n모든피해증가: 10\n단일마법 데미지 증가(단일마뎀증폭): 10\n[특강시 모피증20 + 마뎀증15]\n범위 적 현재 체력 데미지(범위현퍼): 2.5%\n한마리씩 끌어당겨서 단일 유닛이랑 같이 공격\n광폭화 버프제거",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "690H",
+      "name": "로우 🤍🚁✚ (공폭뎀, 범현퍼, 광잡)",
+      "codes": [
+        "690H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "폭뎀 > 고뎀(특강)\n현재 체력 비례 범위딜\n발동이감(보통)\n\n1시 영혼해방미션 가능\n크립, 종, 폐문 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "W80H",
+      "name": "루치 🚁✚ (마뎀단일2, 광잡, 폭뎀증10)",
+      "codes": [
+        "W80H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "뉴비 단일 연습용으로 좋음\n\n1시 영혼해방미션 가능\n크립, 종, 폐문 가능\n",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "2B0H",
+      "name": "뱀초 💙🚁✚ (공폭뎀, 광보잡)",
+      "codes": [
+        "2B0H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "적 이동속도가 높을 수록 스킬 대미지 증가(이감 있어도 강함)\n광보잡(특성강화)\n\n[추천조합 : 센고쿠 불멸]\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "I90H",
+      "name": "브룩 💙🚁✚ (끝딜, 이감20, 마방깍3, 마뎀증10)",
+      "codes": [
+        "I90H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "끝딜 마뎀증\n이감15+맵전체이감5\n특상 시 미니라분 소환\n미니라분 : 이감7 발동공속25 발동마나회복5\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "H90H",
+      "name": "상디 💙🚁✚ (단일, 발동이감50)",
+      "codes": [
+        "H90H",
+        "G90H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "단일 라인딜 공중이동\n단일 안 쳐도 라인딜 좋은 편\n특강(제르마폼)필수\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "Z80H",
+      "name": "샹크스 💙✚ (2스턴)",
+      "codes": [
+        "Z80H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "라인딜, 우수한 스턴\n특강(보잡)\n단일을 칠 거면 검은수염 전설 필요함\n[추천조합 : 에이스 영원, 빅맘, 에넬 제한]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "U80H",
+      "name": "시라호시 💙🚁✚ (1.3스턴)",
+      "codes": [
+        "U80H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "특성강화시 해왕류 즉사\n스턴 잃퍼뎀\n만렙하려면 30라 안으로 빨리 뽑아야함(성장형)\n기록지침 항해목표를 깨면 경험치 얻음(미리 깨도 됨)\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "790H",
+      "name": "아오키지 💙🚁✚ (1.2스턴, 이감70, 폭뎀증10)",
+      "codes": [
+        "790H",
+        "1B0H"
+      ],
+      "burgessKiller": "true",
+      "group": "초월 [마딜]",
+      "description": "특성강화시 바다, 공중이동 가능\n스턴 이감 폭뎀증\n혼자 스턴 가능\n딜이 약해서 단끝과 조합이 좋음\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "590H",
+      "name": "아카이누 🤍✚ (발동이감12, 광보잡)",
+      "codes": [
+        "590H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "*뉴비 추천\n라인딜 광보잡",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "OC0H",
+      "name": "코비 💖🚁✚ (공폭뎀)",
+      "codes": [
+        "OC0H"
+      ],
+      "burgessKiller": "true",
+      "group": "초월 [마딜]",
+      "description": "*성장형이라 일찍 뽑아야함\n라인 폭뎀 10 감소\n라인딜 공폭딜\n버프 개수 비례 딜증가\n[추천조합 : 네코, 드래곤 전설, 피셔, 토키, 모비딕]\n*마나 리젠 버프는 안 받음\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "4B0H",
+      "name": "키드 💖✚ (0.2스턴, 이감33)",
+      "codes": [
+        "4B0H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "라인딜 이감 체력스킬\n체젠 4이상 되면 스턴필요x\n\n[추천조합 : 마르코제한됨, 베티, 아냐, 슈가, 모비딕호]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "5B0H",
+      "name": "키자루 💙🚁✚ (1스턴, 블링크)",
+      "codes": [
+        "5B0H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "*레일리 희귀함 필요\n라인딜 스턴 보잡\n특포를 사용해서 성장함\n[추천조합 : 항법-특성공학]\n\n1시 영혼해방미션 가능\n크립, 종, 폐문 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "N50H",
+      "name": "타시기 💙✚ (암브, 물마가능)",
+      "codes": [
+        "N50H"
+      ],
+      "burgessKiller": "true",
+      "group": "초월 [마딜]",
+      "description": "물딜/마딜 가능\n라인딜 보잡\n[추천조합(마딜) : 코알라, 베어 세라핌]\n\n*A급 물딜\n스킬딜러 암브 보잡",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "Y80H",
+      "name": "프랑키 💙🚁✚ (마젠5+써니호)",
+      "codes": [
+        "Y80H"
+      ],
+      "burgessKiller": true,
+      "group": "초월 [마딜]",
+      "description": "목재8개로 써니호 2대 소환\n써니호 마나 조절 필요(써니호 2대가 번갈아가면서 마나 스킬 사용하게 조절)\n마나스킬딜러 마나리젠\n\n[추천조합 : 코알라, 방주맥심, 에넬 제한, 반더데켄, 키쿠, 시류]\n\n크립, 종, 폐문, 해왕류 가능\n(써니호)",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "Q40h",
+      "name": "빅맘 💖🚁✚ (이감70->40*특강시)",
+      "codes": [
+        "Q40h"
+      ],
+      "burgessKiller": "true",
+      "group": "불멸 [마딜]",
+      "description": "라인딜러\n이감70 > 40(특강) + 딜증가\n쉽고 쎔\n[추천 조합 : 토키]\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "B40h",
+      "name": "시키 💙🚁✚ (1.9스턴, 암브)",
+      "codes": [
+        "B40h"
+      ],
+      "burgessKiller": true,
+      "group": "불멸 [마딜]",
+      "description": "공중이동 스턴\n마나스킬(마뎀증폭15)\n특강(발동이감+라인딜)\n마딜은 특강 안 해도 씀\n\n*물딜로 쓸 때는 특성강화 필수. '해적선'을 소모해 스킬 최대 3회 강화\n+발동이감 35%(믿음직)\n+범위 물딜\n물딜로 사용 시 S급\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "G40h",
+      "name": "제트 💙🚁✚ (이감35, 광보잡)",
+      "codes": [
+        "G40h"
+      ],
+      "burgessKiller": true,
+      "group": "불멸 [마딜]",
+      "description": "라인딜 보잡 이감\n특강 시 공속 필요\n\n[추천조합 : 로우 전설+발라티에, 토키]\n\n1시 영혼해방미션 가능\n크립, 종, 폐문 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "JC0h",
+      "name": "류마 💙✚ (단일+끝딜)",
+      "codes": [
+        "JC0h"
+      ],
+      "burgessKiller": "true",
+      "group": "영원 [마딜]",
+      "description": "*성장형 딜러라서 빨리 뽑아야 좋음\n폭뎀 끝딜 보잡\n토키까진 시너지 효율이 좋음\n아이템'슈스이'로 강화가능\n공증이 있어야 오니가르기 조건 충족함\n난이도가 있어서 뉴비에게 비추천\n[[오로성 -새턴일 때 매우 약해짐 ]]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "850h",
+      "name": "미호크 💙✚ (이감45, 공폭뎀, 폭뎀증10)",
+      "codes": [
+        "850h"
+      ],
+      "burgessKiller": true,
+      "group": "영원 [마딜]",
+      "description": "*해적선 2척 필요\n공폭딜 단일스턴\n보잡 성능 없어서 보잡 유닛 필요함\n\n[추천조합]\n1. 공폭딜 공증 조합\n네코마, 피셔\n2. 마나리젠 조합\n프랑키 초월, 베가펑크",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "750h",
+      "name": "비비 💙🚁✚ (끝딜, 강화)",
+      "codes": [
+        "750h"
+      ],
+      "burgessKiller": true,
+      "group": "영원 [마딜]",
+      "description": "강화 끝딜\n7강까지 권장함\n[추천조합 : 샹크스, 상디, 단일]\n\n크립, 종, 폐문 가능\n(5강부터 가능)",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "950h",
+      "name": "에이스 💙✚ (라인딜, 이감45)",
+      "codes": [
+        "950h"
+      ],
+      "burgessKiller": true,
+      "group": "영원 [마딜]",
+      "description": "라인딜 이감\n\n[추천 조합 : 샹크스 초월, 에넬 제함, 시키 불멸 ]\n",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "R80h",
+      "name": "오뎅 💙✚ (마뎀증1, 공증50)",
+      "codes": [
+        "R80h"
+      ],
+      "burgessKiller": true,
+      "group": "영원 [마딜]",
+      "description": "라인딜 보잡 광폭(특강)\n\n[추천조합 : 코알라, 발라티에, 모리아]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "760h",
+      "name": "우타 🤍✚ (0.4스턴, 물마가능, 공속15, 이감45, 공증30, 끝딜, 마방깍10, 폭뎀증10)",
+      "codes": [
+        "760h"
+      ],
+      "burgessKiller": true,
+      "group": "영원 [마딜]",
+      "description": "*아이템 '우타의 헤드셋'과 레일리 희귀함 필요\n \n체력이 10이하로 감소하면 수면",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1767356778906_9384",
+      "name": "테조로 💖✚ (1.3스턴, 공속25, 끝딜)",
+      "codes": [
+        "A60h"
+      ],
+      "burgessKiller": "true",
+      "group": "영원 [마딜]",
+      "description": "골드량 비례 딜 증가\n폭뎀 스턴 공속\n특강 필수, 빨리 뽑아야 좋음\n[추천조합 : 항법-바운티헌터, 검은수염 전설, 캐럿 변이 ]",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "C50h",
+      "name": "핸콕 💙✚ (0.9스턴, 깍45, 발동이감60, 물마가능)",
+      "codes": [
+        "C50h"
+      ],
+      "burgessKiller": true,
+      "group": "영원 [마딜]",
+      "description": "*레일리 희귀함 필요\n물딜/마딜 가능\n\n스턴(특강해야 혼자 스턴)\n라인딜 끝딜 발동이감 마방깍\n\n[추천조합(마딜) : 코알라+키쿠or베어 세라핌+방맥, 에넬 제한, 빅맘 ]\n\n\nA급 물딜러\n스킬딜러 스턴\n발동이감(못믿음)",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "G50h",
+      "name": "레드필드 💖🚁✚ (범전퍼, 끝딜, 41라이전조합)",
+      "codes": [
+        "G50h"
+      ],
+      "burgessKiller": true,
+      "group": "제한됨 [마딜]",
+      "description": "*41라운드 이전에만 조합 가능\n범위끝딜 끝딜 특강(잃퍼)\n특성강화시 체력재생스킬 활성화\n\n크립, 종, 폐문 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "O80h",
+      "name": "마르코 인간폼 💖🚁✚ (단일1.5, 이감60, 체젠3)",
+      "codes": [
+        "O80h"
+      ],
+      "burgessKiller": "true",
+      "group": "제한됨 [마딜]",
+      "description": "*아이템 '불사조의 깃털' 필요\n\n특강시 봉리력 강화\n20초마다 자신과 450범위 내 전설 등급 이상 유닛 2명의 체력, 마나를 1초간 60 회복\n\n인간폼 : 마딜\n단일 이감45(특강60)\n체잰3\n\n[추천조합 : 키드 초월, 빅맘, 캐럿]\n\n바제스 클리어 가능(불사조폼)\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ],
+      "condition": "Phoenix form"
+    },
+    {
+      "id": "E50h",
+      "name": "에넬 💙🚁✚ (마방깍18, 마젠1.5)",
+      "codes": [
+        "E50h"
+      ],
+      "burgessKiller": true,
+      "group": "제한됨 [마딜]",
+      "description": "라인딜 마나리젠 \n(약)광보잡\n특강시 발동이감\n\n[추천조합 : 프랑키 초월, 베가펑크]\n\n크립, 종, 폐문 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1761061102389_3",
+      "name": "센토 이스즈 (바제스)",
+      "codes": [
+        "X60h"
+      ],
+      "burgessKiller": "true",
+      "group": "랜덤유닛",
+      "description": "저격스킬 바제스, 보잡도움 가능\n(8000만 마법데미지, 쿨타임 250초)",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1761062338921_7460",
+      "name": "고죠사토루 💙 (0.6스턴, 이감30)",
+      "codes": [
+        "M90h"
+      ],
+      "burgessKiller": "true",
+      "group": "신비함 [마딜]",
+      "description": "마나스킬 발동시 5초동안 \n0.1초당 20만 마법데미지 + 전체체력 0.6% 마법데미지(= 총합 1000만 마법데미지 + 전체체력 30% 마법데미지)",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1761122598665_345",
+      "name": "바쿠야 💙 (이감20, 라인딜)",
+      "codes": [
+        "I80h"
+      ],
+      "burgessKiller": "true",
+      "group": "신비함 [마딜]",
+      "description": "이동속도 감소: 20\n800 범위 순간이동\n\n폐문 가능\n",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1761123072631_5561",
+      "name": "부릉냐 💙🚁 (끝딜, 발동마젠)",
+      "codes": [
+        "N90h"
+      ],
+      "burgessKiller": "true",
+      "group": "신비함 [마딜]",
+      "description": "스킬발동시 마나5회복\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1761124487227_5978",
+      "name": "유카리 💙🚁 (이감45, 유닛삭제, 폭뎀증10)",
+      "codes": [
+        "6A0h"
+      ],
+      "burgessKiller": "true",
+      "group": "신비함 [마딜]",
+      "description": "공격시 4% 확률로 일반 유닛삭제\n이동속도 감소 45\n\n1시 영혼해방미션 가능\n크립, 종, 폐문 가능",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1761126565030_3924",
+      "name": "히그마 ❤️ (이감30, 목재복사)",
+      "codes": [
+        "CA0h"
+      ],
+      "burgessKiller": "true",
+      "group": "신비함 [마딜]",
+      "description": "체력 스킬 발동시 60%확률로 500~1000골드 / 40% 확률로 1의 목재 획득",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1761065051171_5253",
+      "name": "료우기 시키 💙 (깍44)",
+      "codes": [
+        "2A0h"
+      ],
+      "burgessKiller": "true",
+      "group": "신비함 [물딜]",
+      "description": "스킬 발동 시마다 단일 적에게 144(x1~1.44)만의 고정 대미지 + 4초 스턴",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1761125103588_3868",
+      "name": "요우무 🤍 (단일깍40, 발동이감50)",
+      "codes": [
+        "CC0h"
+      ],
+      "burgessKiller": "true",
+      "group": "신비함 [물딜]",
+      "description": "체력스킬 = 분신소환\n마나스킬 = 전체체력 %물리데미지(시전시간동안 순차적으로적용)",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1761125536417_8071",
+      "name": "죠타로 🤍 (깍25, 암브1, 공증20)",
+      "codes": [
+        "R90h"
+      ],
+      "burgessKiller": "true",
+      "group": "신비함 [물딜]",
+      "description": "체력스킬 = 암브 + 암브중첩당 피해량 증가 물리데미지\n마나스킬 = 암브15 + 925만물리데미지 + 잃은체력 비례 물리데미지",
+      "roles": [
+        "burgess"
+      ]
+    },
+    {
+      "id": "unit_1761126198374_11",
+      "name": "타츠마키 🤍🚁 (1스턴, 이감50, 암브1, 위습생성)",
+      "codes": [
+        "CB0h"
+      ],
+      "burgessKiller": "true",
+      "group": "신비함 [물딜]",
+      "description": "1스턴, 이감50, 암브1, 위습 2개 생성(최대전설위습)\n\n크립, 종, 폐문, 해왕류 가능",
+      "roles": [
+        "burgess"
+      ]
+    }
+  ],
+  "identityAliases": {
+    "unit_1779054071704_519": "transcendence_vegapunk_shawk",
+    "unit_1779015720197_7602": "transcendence_vegapunk_ssnake",
+    "unit_1779054276300_5909": "transcendence_vegapunk_sbear",
+    "unit_1779054200606_9136": "transcendence_vegapunk_sshark",
+    "KB0H": "eternal_nikaluffy",
+    "KB0H_": "eternal_nikasnakeman"
+  },
+  "excluded": "Story: only explicit flags from 59096. Burgess: only explicit positives from 60366 across all rarities. No older Burgess labels, benchmark tables, tier-based defaults or numeric gameplay values are imported.",
+  "rawCodeAliases": {
+    "KB0H_": {
+      "_H0BK": "H0BK"
+    }
+  },
+  "aliasReview": {
+    "KB0H": "Source Nika (Luffy) has H099 Luffy Transcendence in its recipe and matches the reviewed H0BK Nika object.",
+    "KB0H_": "Source Nika (Snakeman) uses a synthetic underscore suffix and H0B2 Snakeman in its recipe; the reviewed playable Nika object is H0BK.",
+    "vegapunk": "The four reviewed source entries explicitly name Hawk, Snake, Bear and Shark variants while sharing H0AA. Their entry-specific aliases retain the existing app recipe variants."
+  }
+}

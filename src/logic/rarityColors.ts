@@ -9,6 +9,7 @@ export const RARITY_COLORS: Record<string, string> = {
   Alternate: "#14b8a6", // Teal
   Seraphim: "#22d3ee", // Cyan
   Special: "#f97316", // Orange
+  "Bonus Units": "#a3a355", // Olive
   Transcendence: "#eab308", // Yellow
   Limited: "#e11d48", // Crimson
   Immortal: "#ef4444", // Red

@@ -1,5 +1,6 @@
 import type { Capability } from "./capabilities";
 import type { DamageProfile } from "./damage";
+import type { CommunityRole } from "./communityRoles";
 import { getRecipeIndex } from "./recipeIndex.ts";
 
 export interface Unit {
@@ -13,6 +14,7 @@ export interface Unit {
   capabilities?: Capability[];
   abilityDetails?: string;
   damageProfile?: DamageProfile;
+  communityRoles?: CommunityRole[];
 }
 
 export interface Data {
@@ -116,6 +118,7 @@ function createCraftSimulation(
 
     const unit = unitsMap.get(id);
     if (!unit) return false;
+    if (unit.rarity === "Bonus Units") return false;
 
     // 2. Try to craft from recipe BEFORE using wisps.
     // We do this greedily: try to craft as many as possible using base materials.
@@ -177,6 +180,7 @@ export function calculateConsumption(
   count: number = 1,
   allowWisp: boolean = false,
 ): Inventory | null {
+  if (unitsMap.get(targetUnitId)?.rarity === "Bonus Units") return null;
   const { simInventory, fulfill } = createCraftSimulation(targetUnitId, unitsMap, inventory, bans, allowWisp);
   if (!fulfill(targetUnitId, count)) {
     return null;

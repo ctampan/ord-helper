@@ -20,6 +20,7 @@ def dispatch(page, key, **flags):
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome", headless=True)
     context = browser.new_context(viewport={"width": 1440, "height": 1000})
+    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.323'); localStorage.setItem('ord_version_notice', '2.331')")
     context.add_init_script("""if (!localStorage.getItem('shortcut_test_initialized')) {
       localStorage.setItem('shortcut_test_initialized', 'true');
       localStorage.setItem('ord_has_seen_help', 'true');

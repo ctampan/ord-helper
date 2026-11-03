@@ -1,0 +1,1962 @@
+{
+  "version": "2.331",
+  "mapSha256": "85de89b2963b39c7f0eb5b9042cd07ee65f13759aeb96dfa3a4c929a43074c72",
+  "sources": {
+    "story": {
+      "url": "https://tmo.gg/g/ord/build-helper/59096",
+      "title": "ORD SS2ver2.330-01 Eng🚩Story💖hp💙mana🚁Fly🏋🏾Burgess✚4point 신 악몽 🟢buff 🔴Nerf🟡Adjusted🔵FIXBUG",
+      "htmlSha256": "f11abce014fbf3bdd203dab5848ef564636127e57d7532545d1cf40c9057c01c",
+      "sourceVersion": "2.330"
+    },
+    "burgess": {
+      "url": "https://tmo.gg/g/ord/build-helper/60366",
+      "title": "원랜디 개인",
+      "htmlSha256": "d86340220e90d0a17be364f121cbf7e7ffca191a83fb2e288e8d9c95c889d717",
+      "sourceVersion": null
+    }
+  },
+  "policy": "Explicit positive markers only; conditional labels remain searchable. No performance ranking or numeric stat is imported.",
+  "selections": [
+    {
+      "unitId": "rare_xdrake",
+      "entryId": "X90h",
+      "name": "X-Drake🚩(10 slow,-5 armor)",
+      "rawUnitIds": [
+        "h09X"
+      ],
+      "sourceCodes": [
+        "X90h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "rare_garp",
+      "entryId": "Q10h",
+      "name": "Garp🚩",
+      "rawUnitIds": [
+        "h01Q"
+      ],
+      "sourceCodes": [
+        "Q10h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "rare_magellan",
+      "entryId": "Z10h",
+      "name": "Magellan🚩",
+      "rawUnitIds": [
+        "h01Z"
+      ],
+      "sourceCodes": [
+        "Z10h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "rare_momonga",
+      "entryId": "Y10h",
+      "name": "Momonga🚩",
+      "rawUnitIds": [
+        "h01Y"
+      ],
+      "sourceCodes": [
+        "Y10h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "rare_burgess",
+      "entryId": "V10h",
+      "name": "Burgess🚩",
+      "rawUnitIds": [
+        "h01V"
+      ],
+      "sourceCodes": [
+        "V10h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "rare_sanji",
+      "entryId": "I20h",
+      "name": "Sanji🚩",
+      "rawUnitIds": [
+        "h02I"
+      ],
+      "sourceCodes": [
+        "I20h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "rare_jozu",
+      "entryId": "E20h",
+      "name": "Jozu🚩",
+      "rawUnitIds": [
+        "h02E"
+      ],
+      "sourceCodes": [
+        "E20h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "rare_chopper",
+      "entryId": "K20h",
+      "name": "Chopper🚩atk25",
+      "rawUnitIds": [
+        "h02K"
+      ],
+      "sourceCodes": [
+        "K20h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_marco",
+      "entryId": "T20h",
+      "name": "Marco🚩🏋🏾🚁💖(30 Slow, fly)",
+      "rawUnitIds": [
+        "h02T"
+      ],
+      "sourceCodes": [
+        "T20h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_ulti",
+      "entryId": "S30h",
+      "name": "Ulti🚩🏋🏾💖(-27 armor)",
+      "rawUnitIds": [
+        "h03S"
+      ],
+      "sourceCodes": [
+        "S30h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_kalgara",
+      "entryId": "F30h",
+      "name": " kalgara 🚩🚁💙 (-15 armor, -25single)",
+      "rawUnitIds": [
+        "h03F"
+      ],
+      "sourceCodes": [
+        "F30h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_whitebeard",
+      "entryId": "B30h",
+      "name": "🔵White Beard🚩🏋🏾💖(-15 armor,35 slow)",
+      "rawUnitIds": [
+        "h03B"
+      ],
+      "sourceCodes": [
+        "B30h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_hibari",
+      "entryId": "MC0h",
+      "name": "🟢Hibari 🚩🏋🏾(-22 armor)",
+      "rawUnitIds": [
+        "h0CM"
+      ],
+      "sourceCodes": [
+        "MC0h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_laboon",
+      "entryId": "Q20h",
+      "name": "Laboon🚩🚁(0.9 stun,17 aspd)",
+      "rawUnitIds": [
+        "h02Q"
+      ],
+      "sourceCodes": [
+        "Q20h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_shanks",
+      "entryId": "530h",
+      "name": "🟡Shanks🚩(0.9 stun)",
+      "rawUnitIds": [
+        "h035"
+      ],
+      "sourceCodes": [
+        "530h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "hidden_ryokugyu",
+      "entryId": "N30h",
+      "name": "🔴Ryokugyu🚩🏋🏾💙(-25 armor)",
+      "rawUnitIds": [
+        "h03N"
+      ],
+      "sourceCodes": [
+        "N30h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "hidden_sabo",
+      "entryId": "M30h",
+      "name": "Sabo🚩🚩🏋🏾(-20 armor, 25 slow)",
+      "rawUnitIds": [
+        "h03M"
+      ],
+      "sourceCodes": [
+        "M30h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "hidden_tiger",
+      "entryId": "740h",
+      "name": "Tiger🚩🚩🚁(0.9 stun, atk 27)",
+      "rawUnitIds": [
+        "h047"
+      ],
+      "sourceCodes": [
+        "740h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "hidden_carrot",
+      "entryId": "J70h",
+      "name": "🟡Carrot🚩",
+      "rawUnitIds": [
+        "h07J"
+      ],
+      "sourceCodes": [
+        "J70h"
+      ],
+      "label": {
+        "role": "story",
+        "condition": "Throne form"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_blackbeard",
+      "entryId": "U20h",
+      "name": "Teach🚩💖 ",
+      "rawUnitIds": [
+        "h02U"
+      ],
+      "sourceCodes": [
+        "U20h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_neko",
+      "entryId": "Z90h",
+      "name": "Neko 🚩🏋🏾💖atk32",
+      "rawUnitIds": [
+        "h09Z"
+      ],
+      "sourceCodes": [
+        "Z90h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_lucci",
+      "entryId": "R20h",
+      "name": "Lucci 🚩(single)",
+      "rawUnitIds": [
+        "h02R"
+      ],
+      "sourceCodes": [
+        "R20h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_nightmare",
+      "entryId": "Y20h",
+      "name": "🟢Luffy Nightmare🚩🏋🏾",
+      "rawUnitIds": [
+        "h02Y"
+      ],
+      "sourceCodes": [
+        "Y20h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_sanji",
+      "entryId": "430h",
+      "name": "Sanji (single)🚩",
+      "rawUnitIds": [
+        "h034"
+      ],
+      "sourceCodes": [
+        "430h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_sugar",
+      "entryId": "730h",
+      "name": "🔴Sugar(1.2 HP)🚩 💙",
+      "rawUnitIds": [
+        "h037"
+      ],
+      "sourceCodes": [
+        "730h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_zoro",
+      "entryId": "S20h",
+      "name": "🟢Zoro🚩🏋🏾13% HP Kill",
+      "rawUnitIds": [
+        "h02S"
+      ],
+      "sourceCodes": [
+        "S20h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_jinbe",
+      "entryId": "G30h",
+      "name": "Jinbe🚩🏋🏾🚁💙(2.5 MP,swim)",
+      "rawUnitIds": [
+        "h03G"
+      ],
+      "sourceCodes": [
+        "G30h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "hidden_shiryu",
+      "entryId": "J30h",
+      "name": "Shiryu🚩(🏋🏾)💙",
+      "rawUnitIds": [
+        "h03J"
+      ],
+      "sourceCodes": [
+        "J30h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "hidden_akainu",
+      "entryId": "Z30h",
+      "name": "Akainu🚩🏋🏾💖",
+      "rawUnitIds": [
+        "h03Z"
+      ],
+      "sourceCodes": [
+        "Z30h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "distortion_queen",
+      "entryId": "IC0h",
+      "name": "Queen🚩💙(0.4 stun, AB, regen)",
+      "rawUnitIds": [
+        "h0CI"
+      ],
+      "sourceCodes": [
+        "IC0h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "distortion_koala",
+      "entryId": "V30h",
+      "name": "Koala🚩💙(3.25 MP,AB)",
+      "rawUnitIds": [
+        "h03V"
+      ],
+      "sourceCodes": [
+        "V30h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "distortion_burgess",
+      "entryId": "unit_1779017415072_3704",
+      "name": "🟡Burgess🚩🏋🏾🚁",
+      "rawUnitIds": [
+        "h09V"
+      ],
+      "sourceCodes": [
+        "V90h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "hidden_redforce",
+      "entryId": "U30h",
+      "name": "🔴Red Force🚩(-20 armor,25 atk)",
+      "rawUnitIds": [
+        "h03U"
+      ],
+      "sourceCodes": [
+        "U30h"
+      ],
+      "label": {
+        "role": "story"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/59096",
+      "basis": "Story flag"
+    },
+    {
+      "unitId": "legendary_rayleigh",
+      "entryId": "A30h",
+      "name": "레일리 💙 (깍20, 암브, 공증25)",
+      "rawUnitIds": [
+        "h03A"
+      ],
+      "sourceCodes": [
+        "A30h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "legendary_marco",
+      "entryId": "T20h",
+      "name": "마르코 💖🚁 (이감30)",
+      "rawUnitIds": [
+        "h02T"
+      ],
+      "sourceCodes": [
+        "T20h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "legendary_ulti",
+      "entryId": "S30h",
+      "name": "울티 🚩💖 (깍27)",
+      "rawUnitIds": [
+        "h03S"
+      ],
+      "sourceCodes": [
+        "S30h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "legendary_whitebeard",
+      "entryId": "B30h",
+      "name": "흰수염 💖 (깍15, 발동이감35)",
+      "rawUnitIds": [
+        "h03B"
+      ],
+      "sourceCodes": [
+        "B30h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "legendary_neko",
+      "entryId": "Z90h",
+      "name": "네코 💖 (공증32, 전퍼, 이감30, 약보잡, 광폭화)",
+      "rawUnitIds": [
+        "h09Z"
+      ],
+      "sourceCodes": [
+        "Z90h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "legendary_nightmare",
+      "entryId": "Y20h",
+      "name": "루나메 🚩🚩🚁 (광보잡)",
+      "rawUnitIds": [
+        "h02Y"
+      ],
+      "sourceCodes": [
+        "Y20h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "legendary_kuma",
+      "entryId": "030h",
+      "name": "쿠마 💙🚁 (0.5스턴, w자석)",
+      "rawUnitIds": [
+        "h030"
+      ],
+      "sourceCodes": [
+        "030h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "hidden_decken",
+      "entryId": "R30h",
+      "name": "반 더 데켄 💙🚁 (보조딜, 1시가능)",
+      "rawUnitIds": [
+        "h03R"
+      ],
+      "sourceCodes": [
+        "R30h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "hidden_maxim",
+      "entryId": "X30h",
+      "name": "방주맥심 💙🚁 (발동이감30, 마방깍10, 폭뎀증10)",
+      "rawUnitIds": [
+        "h03X"
+      ],
+      "sourceCodes": [
+        "X30h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "hidden_ryokugyu",
+      "entryId": "N30h",
+      "name": "료쿠규 🚩💙 (깍25, 발동깍15, 발동이감20)",
+      "rawUnitIds": [
+        "h03N"
+      ],
+      "sourceCodes": [
+        "N30h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "hidden_sabo",
+      "entryId": "M30h",
+      "name": "사보 (깍20, 이감25)",
+      "rawUnitIds": [
+        "h03M"
+      ],
+      "sourceCodes": [
+        "M30h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "hidden_shiryu",
+      "entryId": "J30h",
+      "name": "시류 🚩💙 (마뎀끝딜)",
+      "rawUnitIds": [
+        "h03J"
+      ],
+      "sourceCodes": [
+        "J30h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "hidden_akainu",
+      "entryId": "Z30h",
+      "name": "아카이누 🚩 (광보잡, 발이감10)",
+      "rawUnitIds": [
+        "h03Z"
+      ],
+      "sourceCodes": [
+        "Z30h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "distortion_perona",
+      "entryId": "840h",
+      "name": "페로나 💙🚁 (이감45, 폭뎀증10, 삭제)",
+      "rawUnitIds": [
+        "h048"
+      ],
+      "sourceCodes": [
+        "840h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_doflamingo",
+      "entryId": "E90H",
+      "name": "도플라밍고 💙🚁✚ (발동깍60, 발동이감, 범현퍼)",
+      "rawUnitIds": [
+        "H09E"
+      ],
+      "sourceCodes": [
+        "E90H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_robin",
+      "entryId": "890H",
+      "name": "로빈 💖✚ (1.2스턴,  깍45, 아군공증+20k)",
+      "rawUnitIds": [
+        "H098"
+      ],
+      "sourceCodes": [
+        "890H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_ryokugyu",
+      "entryId": "LB0H",
+      "name": "료쿠규 💙✚ (깍35, 발동깍15, 발동이감25)",
+      "rawUnitIds": [
+        "H0BL"
+      ],
+      "sourceCodes": [
+        "LB0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_luffy",
+      "entryId": "990H",
+      "name": "루피 💙✚ (0.4스턴, 발동이감33)",
+      "rawUnitIds": [
+        "H099"
+      ],
+      "sourceCodes": [
+        "990H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_bonney",
+      "entryId": "XB0H",
+      "name": "보니 🤍✚ (단일깍40)",
+      "rawUnitIds": [
+        "H0BX"
+      ],
+      "sourceCodes": [
+        "XB0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_sabo",
+      "entryId": "290H",
+      "name": "사보 🤍✚ (0.2스턴, 이감35, 깍35)",
+      "rawUnitIds": [
+        "H092"
+      ],
+      "sourceCodes": [
+        "290H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_yamato",
+      "entryId": "DB0H",
+      "name": "야마토 💖✚ (이감-10, 깍25)",
+      "rawUnitIds": [
+        "H0BD",
+        "H0BE"
+      ],
+      "sourceCodes": [
+        "DB0H",
+        "EB0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_usopp",
+      "entryId": "B90H",
+      "name": "우솝 💙✚ (깍30, 광보잡)",
+      "rawUnitIds": [
+        "H09B"
+      ],
+      "sourceCodes": [
+        "B90H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_zoro",
+      "entryId": "F90H",
+      "name": "조로 💙✚ (0.4스턴, 이감30, 깍30)",
+      "rawUnitIds": [
+        "H09F"
+      ],
+      "sourceCodes": [
+        "F90H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_zoro",
+      "entryId": "unit_1767356628978_5789",
+      "name": "조로 염왕 💙 (0.4스턴, 이감42, 깍42)",
+      "rawUnitIds": [
+        "H0BT"
+      ],
+      "sourceCodes": [
+        "TB0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_jinbe",
+      "entryId": "A90H",
+      "name": "징베 💙🚁✚ (공속20, 마젠3, 암브)",
+      "rawUnitIds": [
+        "H09A"
+      ],
+      "sourceCodes": [
+        "A90H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_chopper",
+      "entryId": "190H",
+      "name": "쵸파 💙✚ (깍50, 공속40, 공증80)",
+      "rawUnitIds": [
+        "H091"
+      ],
+      "sourceCodes": [
+        "190H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_chopper",
+      "entryId": "unit_1747756917990_920",
+      "name": "쵸파 몬스터포인트 (깍50, 공속40, 공증40)",
+      "rawUnitIds": [
+        "H093"
+      ],
+      "sourceCodes": [
+        "390H"
+      ],
+      "label": {
+        "role": "burgess",
+        "condition": "Reference form: Tony Tony Chopper - Transcendence"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_fujitora",
+      "entryId": "X80H",
+      "name": "후지토라 💙✚ (1.1스턴, 이감55, 암브)",
+      "rawUnitIds": [
+        "H08X"
+      ],
+      "sourceCodes": [
+        "X80H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_vegapunk_shawk",
+      "entryId": "unit_1779054071704_519",
+      "name": "베가펑크(호크) 💙✚ (공증40, 공속40, 이감40)",
+      "rawUnitIds": [
+        "H0AA"
+      ],
+      "sourceCodes": [
+        "AA0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_vegapunk_ssnake",
+      "entryId": "unit_1779015720197_7602",
+      "name": "베가펑크(스네이크) 💙✚ (공증40, 공속40, 이감40)",
+      "rawUnitIds": [
+        "H0AA"
+      ],
+      "sourceCodes": [
+        "AA0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_vegapunk_sbear",
+      "entryId": "unit_1779054276300_5909",
+      "name": "베가펑크(베어) 💙✚ (공증40, 공속40, 이감40)",
+      "rawUnitIds": [
+        "H0AA"
+      ],
+      "sourceCodes": [
+        "AA0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_vegapunk_sshark",
+      "entryId": "unit_1779054200606_9136",
+      "name": "베가펑크(샤크) 💙✚ (공증40, 공속40, 이감40)",
+      "rawUnitIds": [
+        "H0AA"
+      ],
+      "sourceCodes": [
+        "AA0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "immortal_garp",
+      "entryId": "C40h",
+      "name": "거프 💙✚ (1.1스턴,  깍-15)",
+      "rawUnitIds": [
+        "h04C"
+      ],
+      "sourceCodes": [
+        "C40h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "immortal_rayleigh",
+      "entryId": "940h",
+      "name": "레일리 💙✚ (깍20, 공속45, 암브, 흡수)",
+      "rawUnitIds": [
+        "h049"
+      ],
+      "sourceCodes": [
+        "940h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "immortal_roger",
+      "entryId": "J40h",
+      "name": "로져 💙✚ (이감50, 깍60, 공증60, 광잡)",
+      "rawUnitIds": [
+        "h04J"
+      ],
+      "sourceCodes": [
+        "J40h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "immortal_gaban",
+      "entryId": "F40h",
+      "name": "스코퍼가반 💙✚ (단일깍60, 광보잡)",
+      "rawUnitIds": [
+        "h04F"
+      ],
+      "sourceCodes": [
+        "F40h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "immortal_kaido",
+      "entryId": "M70h",
+      "name": "카이도 💖🚁✚ (이감30, 공증-60, 중첩깍)",
+      "rawUnitIds": [
+        "h07M",
+        "h0AD"
+      ],
+      "sourceCodes": [
+        "M70h",
+        "DA0h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "immortal_whitebeard",
+      "entryId": "A40h",
+      "name": "흰수염 💖✚ (0.6스턴, 깍45, 발동이감60)",
+      "rawUnitIds": [
+        "h04A"
+      ],
+      "sourceCodes": [
+        "A40h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_nikaluffy",
+      "entryId": "KB0H",
+      "name": "니카(루초) 🤍🚁 (1.1스턴, 깍35, 공속35)",
+      "rawUnitIds": [
+        "H0BK"
+      ],
+      "sourceCodes": [
+        "KB0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_nikasnakeman",
+      "entryId": "KB0H_",
+      "name": "니카(뱀초) 🤍🚁 (1.1스턴, 깍35, 공속35)",
+      "rawUnitIds": [
+        "H0BK"
+      ],
+      "sourceCodes": [
+        "KB0H_"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_buggy",
+      "entryId": "A50h",
+      "name": "버기 ✚ (0.5스턴, 이감25, 깍30, 공속65, 공증75)",
+      "rawUnitIds": [
+        "h05A"
+      ],
+      "sourceCodes": [
+        "A50h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_cavendish",
+      "entryId": "B50h",
+      "name": "카벤딧슈 💙✚ (1스턴, 깍35, 스플)",
+      "rawUnitIds": [
+        "h05B"
+      ],
+      "sourceCodes": [
+        "B50h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "limited_rebecca",
+      "entryId": "I50h",
+      "name": "레베카 💖✚ (깍38, 발동이감50, 약광보잡)",
+      "rawUnitIds": [
+        "h05I"
+      ],
+      "sourceCodes": [
+        "I50h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "limited_marco",
+      "entryId": "unit_1745689336668_9114",
+      "name": "마르코 불사조폼 💖🚁✚ (스플딜, 이감60, 체젠3)",
+      "rawUnitIds": [
+        "h09Q"
+      ],
+      "sourceCodes": [
+        "Q90h"
+      ],
+      "label": {
+        "role": "burgess",
+        "condition": "Phoenix form"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "limited_alvida",
+      "entryId": "Q80h",
+      "name": "알비다 💙 (깍25, 암브, 넉백, 발동공증33, 범잃퍼)",
+      "rawUnitIds": [
+        "h08Q"
+      ],
+      "sourceCodes": [
+        "Q80h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "limited_katakuri",
+      "entryId": "I70h",
+      "name": "카타쿠리 💖✚ (깍30, 체젠2.85, 약광보잡)",
+      "rawUnitIds": [
+        "h07I"
+      ],
+      "sourceCodes": [
+        "I70h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "limited_crocodile",
+      "entryId": "F50h",
+      "name": "크로커다일 💖✚ (0.5스턴, 이감40, 깍25)",
+      "rawUnitIds": [
+        "h05F"
+      ],
+      "sourceCodes": [
+        "F50h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "limited_king",
+      "entryId": "IA0h",
+      "name": "킹 💙🚁✚ (발동깍35, 암브)",
+      "rawUnitIds": [
+        "h0AI"
+      ],
+      "sourceCodes": [
+        "IA0h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_blackbeard",
+      "entryId": "090H",
+      "name": "검은수염 💖✚ (뎀증35, 범현퍼2.5, 발이감80)",
+      "rawUnitIds": [
+        "H090"
+      ],
+      "sourceCodes": [
+        "090H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_law",
+      "entryId": "690H",
+      "name": "로우 🤍🚁✚ (공폭뎀, 범현퍼, 광잡)",
+      "rawUnitIds": [
+        "H096"
+      ],
+      "sourceCodes": [
+        "690H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_lucci",
+      "entryId": "W80H",
+      "name": "루치 🚁✚ (마뎀단일2, 광잡, 폭뎀증10)",
+      "rawUnitIds": [
+        "H08W"
+      ],
+      "sourceCodes": [
+        "W80H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_snakeman",
+      "entryId": "2B0H",
+      "name": "뱀초 💙🚁✚ (공폭뎀, 광보잡)",
+      "rawUnitIds": [
+        "H0B2"
+      ],
+      "sourceCodes": [
+        "2B0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_brook",
+      "entryId": "I90H",
+      "name": "브룩 💙🚁✚ (끝딜, 이감20, 마방깍3, 마뎀증10)",
+      "rawUnitIds": [
+        "H09I"
+      ],
+      "sourceCodes": [
+        "I90H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_sanji",
+      "entryId": "H90H",
+      "name": "상디 💙🚁✚ (단일, 발동이감50)",
+      "rawUnitIds": [
+        "H09G",
+        "H09H"
+      ],
+      "sourceCodes": [
+        "H90H",
+        "G90H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_shanks",
+      "entryId": "Z80H",
+      "name": "샹크스 💙✚ (2스턴)",
+      "rawUnitIds": [
+        "H08Z"
+      ],
+      "sourceCodes": [
+        "Z80H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_shirahoshi",
+      "entryId": "U80H",
+      "name": "시라호시 💙🚁✚ (1.3스턴)",
+      "rawUnitIds": [
+        "H08U"
+      ],
+      "sourceCodes": [
+        "U80H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_aokiji",
+      "entryId": "790H",
+      "name": "아오키지 💙🚁✚ (1.2스턴, 이감70, 폭뎀증10)",
+      "rawUnitIds": [
+        "H097",
+        "H0B1"
+      ],
+      "sourceCodes": [
+        "790H",
+        "1B0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_akainu",
+      "entryId": "590H",
+      "name": "아카이누 🤍✚ (발동이감12, 광보잡)",
+      "rawUnitIds": [
+        "H095"
+      ],
+      "sourceCodes": [
+        "590H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_koby",
+      "entryId": "OC0H",
+      "name": "코비 💖🚁✚ (공폭뎀)",
+      "rawUnitIds": [
+        "H0CO"
+      ],
+      "sourceCodes": [
+        "OC0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_kid",
+      "entryId": "4B0H",
+      "name": "키드 💖✚ (0.2스턴, 이감33)",
+      "rawUnitIds": [
+        "H0B4"
+      ],
+      "sourceCodes": [
+        "4B0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_kizaru",
+      "entryId": "5B0H",
+      "name": "키자루 💙🚁✚ (1스턴, 블링크)",
+      "rawUnitIds": [
+        "H0B5"
+      ],
+      "sourceCodes": [
+        "5B0H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_tashigi",
+      "entryId": "N50H",
+      "name": "타시기 💙✚ (암브, 물마가능)",
+      "rawUnitIds": [
+        "H05N"
+      ],
+      "sourceCodes": [
+        "N50H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "transcendence_franky",
+      "entryId": "Y80H",
+      "name": "프랑키 💙🚁✚ (마젠5+써니호)",
+      "rawUnitIds": [
+        "H08Y"
+      ],
+      "sourceCodes": [
+        "Y80H"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "immortal_bigmom",
+      "entryId": "Q40h",
+      "name": "빅맘 💖🚁✚ (이감70->40*특강시)",
+      "rawUnitIds": [
+        "h04Q"
+      ],
+      "sourceCodes": [
+        "Q40h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "immortal_shiki",
+      "entryId": "B40h",
+      "name": "시키 💙🚁✚ (1.9스턴, 암브)",
+      "rawUnitIds": [
+        "h04B"
+      ],
+      "sourceCodes": [
+        "B40h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "immortal_z",
+      "entryId": "G40h",
+      "name": "제트 💙🚁✚ (이감35, 광보잡)",
+      "rawUnitIds": [
+        "h04G"
+      ],
+      "sourceCodes": [
+        "G40h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_ryuma",
+      "entryId": "JC0h",
+      "name": "류마 💙✚ (단일+끝딜)",
+      "rawUnitIds": [
+        "h0CJ"
+      ],
+      "sourceCodes": [
+        "JC0h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_mihawk",
+      "entryId": "850h",
+      "name": "미호크 💙✚ (이감45, 공폭뎀, 폭뎀증10)",
+      "rawUnitIds": [
+        "h058"
+      ],
+      "sourceCodes": [
+        "850h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_vivi",
+      "entryId": "750h",
+      "name": "비비 💙🚁✚ (끝딜, 강화)",
+      "rawUnitIds": [
+        "h057"
+      ],
+      "sourceCodes": [
+        "750h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_ace",
+      "entryId": "950h",
+      "name": "에이스 💙✚ (라인딜, 이감45)",
+      "rawUnitIds": [
+        "h059"
+      ],
+      "sourceCodes": [
+        "950h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_oden",
+      "entryId": "R80h",
+      "name": "오뎅 💙✚ (마뎀증1, 공증50)",
+      "rawUnitIds": [
+        "h08R"
+      ],
+      "sourceCodes": [
+        "R80h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_uta",
+      "entryId": "760h",
+      "name": "우타 🤍✚ (0.4스턴, 물마가능, 공속15, 이감45, 공증30, 끝딜, 마방깍10, 폭뎀증10)",
+      "rawUnitIds": [
+        "h067"
+      ],
+      "sourceCodes": [
+        "760h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_tesoro",
+      "entryId": "unit_1767356778906_9384",
+      "name": "테조로 💖✚ (1.3스턴, 공속25, 끝딜)",
+      "rawUnitIds": [
+        "h06A"
+      ],
+      "sourceCodes": [
+        "A60h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "eternal_hancock",
+      "entryId": "C50h",
+      "name": "핸콕 💙✚ (0.9스턴, 깍45, 발동이감60, 물마가능)",
+      "rawUnitIds": [
+        "h05C"
+      ],
+      "sourceCodes": [
+        "C50h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "limited_redfield",
+      "entryId": "G50h",
+      "name": "레드필드 💖🚁✚ (범전퍼, 끝딜, 41라이전조합)",
+      "rawUnitIds": [
+        "h05G"
+      ],
+      "sourceCodes": [
+        "G50h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "limited_marco",
+      "entryId": "O80h",
+      "name": "마르코 인간폼 💖🚁✚ (단일1.5, 이감60, 체젠3)",
+      "rawUnitIds": [
+        "h08O"
+      ],
+      "sourceCodes": [
+        "O80h"
+      ],
+      "label": {
+        "role": "burgess",
+        "condition": "Phoenix form"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "limited_enel",
+      "entryId": "E50h",
+      "name": "에넬 💙🚁✚ (마방깍18, 마젠1.5)",
+      "rawUnitIds": [
+        "h05E"
+      ],
+      "sourceCodes": [
+        "E50h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "random_sento",
+      "entryId": "unit_1761061102389_3",
+      "name": "센토 이스즈 (바제스)",
+      "rawUnitIds": [
+        "h06X"
+      ],
+      "sourceCodes": [
+        "X60h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "mystic_gojo",
+      "entryId": "unit_1761062338921_7460",
+      "name": "고죠사토루 💙 (0.6스턴, 이감30)",
+      "rawUnitIds": [
+        "h09M"
+      ],
+      "sourceCodes": [
+        "M90h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "mystic_byakuya",
+      "entryId": "unit_1761122598665_345",
+      "name": "바쿠야 💙 (이감20, 라인딜)",
+      "rawUnitIds": [
+        "h08I"
+      ],
+      "sourceCodes": [
+        "I80h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "mystic_bronya",
+      "entryId": "unit_1761123072631_5561",
+      "name": "부릉냐 💙🚁 (끝딜, 발동마젠)",
+      "rawUnitIds": [
+        "h09N"
+      ],
+      "sourceCodes": [
+        "N90h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "mystic_yukari",
+      "entryId": "unit_1761124487227_5978",
+      "name": "유카리 💙🚁 (이감45, 유닛삭제, 폭뎀증10)",
+      "rawUnitIds": [
+        "h0A6"
+      ],
+      "sourceCodes": [
+        "6A0h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "mystic_higuma",
+      "entryId": "unit_1761126565030_3924",
+      "name": "히그마 ❤️ (이감30, 목재복사)",
+      "rawUnitIds": [
+        "h0AC"
+      ],
+      "sourceCodes": [
+        "CA0h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "mystic_shiki",
+      "entryId": "unit_1761065051171_5253",
+      "name": "료우기 시키 💙 (깍44)",
+      "rawUnitIds": [
+        "h0A2"
+      ],
+      "sourceCodes": [
+        "2A0h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "mystic_youmu",
+      "entryId": "unit_1761125103588_3868",
+      "name": "요우무 🤍 (단일깍40, 발동이감50)",
+      "rawUnitIds": [
+        "h0CC"
+      ],
+      "sourceCodes": [
+        "CC0h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "mystic_jotaro",
+      "entryId": "unit_1761125536417_8071",
+      "name": "죠타로 🤍 (깍25, 암브1, 공증20)",
+      "rawUnitIds": [
+        "h09R"
+      ],
+      "sourceCodes": [
+        "R90h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    },
+    {
+      "unitId": "mystic_tatsumaki",
+      "entryId": "unit_1761126198374_11",
+      "name": "타츠마키 🤍🚁 (1스턴, 이감50, 암브1, 위습생성)",
+      "rawUnitIds": [
+        "h0BC"
+      ],
+      "sourceCodes": [
+        "CB0h"
+      ],
+      "label": {
+        "role": "burgess"
+      },
+      "source": "https://tmo.gg/g/ord/build-helper/60366",
+      "basis": "Burgess badge and/or explicit positive Burgess Killer flag"
+    }
+  ],
+  "unmatched": [
+    {
+      "entryId": "unit_1746119237460_7641",
+      "name": "풀이감 : 102(신/악몽)",
+      "rawUnitIds": [],
+      "reason": "No reviewed playable unit identity"
+    }
+  ],
+  "conflicts": []
+}

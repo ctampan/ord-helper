@@ -137,7 +137,7 @@ test('all bundled entries have audited damage metadata; real Sengoku does not be
   const data = await read('../public/data/2.323.json');
   const source = await read('../scripts/data/damage-profiles-2.323.json');
   const audit = await read('../docs/damage-profile-audit-2.323.json');
-  assert.equal(data.units.length, 278);
+  assert.equal(data.units.length, 277);
   assert.ok(isGameData(data));
   for (const unit of data.units) {
     assert.deepEqual(unit.damageProfile, source.units[unit.id].profile, unit.id);

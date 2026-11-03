@@ -18,7 +18,7 @@ test('all shipped datasets are discoverable and 2.323 has the complete validated
   const sources = Object.fromEntries(await Promise.all(files.map(async (file) => [file, await readJson(`../public/data/${file}`)])));
   assert.equal(createGameCatalog(sources).size, files.length);
   assert.equal(data.version, '2.323');
-  assert.equal(data.units.length, 278);
+  assert.equal(data.units.length, 277);
   assert.equal(data.rarities.length, 17);
   assert.equal(isGameData(data), true);
   assert.equal(units.has('alternate_ace'), false);
@@ -50,7 +50,8 @@ test('new recipes and all four independent Vegapunk variants use the source ingr
   assert.deepEqual(recipe('eternal_ace'), { legendary_marco: 1, distortion_ace: 1 });
   assert.deepEqual(recipe('transcendence_sabo'), { legendary_marco: 1, other_kuma: 1, distortion_burgess: 1 });
   assert.deepEqual(recipe('mystic_byakuya'), { rare_mihawk: 1, random_ichigo: 1, distortion_ace: 1 });
-  assert.deepEqual(recipe('transcendence_bonney'), { hidden_stussy: 1, legendary_kuma: 1, special_zoro: 1, special_capone: 1 });
+  // Preserve the shipped historical recipe; the 2.331 source removes other_kuma.
+  assert.deepEqual(recipe('transcendence_bonney'), { hidden_stussy: 1, legendary_kuma: 1, special_zoro: 1, special_capone: 1, other_kuma: 1 });
   for (const form of ['ssnake', 'shawk', 'sshark', 'sbear']) {
     const unit = units.get(`transcendence_vegapunk_${form}`);
     assert.deepEqual(recipe(unit.id), {
@@ -139,7 +140,7 @@ test('startup, migration and Custom switches work even when all fetch calls fail
     const savedCustom = JSON.stringify(custom);
     for (const version of ['', '2.220', 'Custom', '2.323', 'Custom']) {
       const loaded = resolveGameData(version, savedCustom, catalog);
-      assert.equal(loaded.data.units.length, version === 'Custom' ? 1 : 278);
+      assert.equal(loaded.data.units.length, version === 'Custom' ? 1 : 277);
       assert.equal(loaded.data instanceof Promise, false);
     }
   } finally {

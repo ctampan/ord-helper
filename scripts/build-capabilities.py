@@ -135,10 +135,10 @@ def compact_detail(category, clause):
     return f"{prefix}{value}{rest}"
 
 
-def migrate(data, soup, sions, previous):
+def migrate(data, soup, sions, previous, source_ids=None, ordsearch_ids=None, primary=None):
     units = {u["id"]: u for u in data["units"]}
     sions_items, sions_ids = {}, {}
-    for group in sions["groups"]:
+    for group in sions["groups"] if source_ids is None else []:
         if group["id"] not in GROUPS:
             continue
         items = [item for item in group["items"] if item["id"] not in [224, 225, 305]
@@ -148,6 +148,15 @@ def migrate(data, soup, sions, previous):
         for item, unit in zip(items, group_units):
             sions_items[unit["id"]] = item
             sions_ids[item["id"]] = unit["id"]
+    if source_ids is not None:
+        items = {item["id"]: item for group in sions["groups"] for item in group["items"]}
+        for uid, sid in source_ids.items():
+            item = items[sid] if sid is not None else {
+                "id": None, "name": units[uid]["name"], "recipes": []}
+            if item["name"].startswith("●●"):
+                raise ValueError(f"Source ID is a separator rather than a unit: {uid}")
+            sions_items[uid] = item
+            sions_ids[sid] = uid
     # Verify the positional match against every original recipe, not just names.
     for uid, item in sions_items.items():
         recipe = collections.Counter({sions_ids[int(key)]: count for key, count in item["recipes"] if int(key) in sions_ids})
@@ -155,16 +164,19 @@ def migrate(data, soup, sions, previous):
         if units[uid]["rarity"] != "Common":
             assert recipe == expected, (uid, recipe, expected)
 
-    filter_ids = [i["value"] for i in soup.select("#unitSkillBox input") if i["value"] != "all"]
+    filter_ids = primary["filterIds"] if primary else [i["value"] for i in soup.select("#unitSkillBox input") if i["value"] != "all"]
     assert len(filter_ids) == 25
-    mappings = {}
-    for row in soup.select("tr[data-unit-id]"):
+    mappings = primary["units"] if primary else {}
+    reviewed_ids = {str(oid): uid for uid, oid in (ordsearch_ids or {}).items() if oid is not None}
+    for row in [] if primary else soup.select("tr[data-unit-id]"):
         button = row.select_one(".deck-add-button")
         if not button:
             continue
         oid = row["data-unit-id"]
-        uid = ALIASES.get(oid)
-        if not uid and row.get("data-level") in LEVELS:
+        uid = reviewed_ids.get(oid) if ordsearch_ids is not None else ALIASES.get(oid)
+        if uid not in units:
+            uid = None
+        if not uid and ordsearch_ids is None and row.get("data-level") in LEVELS:
             name = normalize(button.get("data-origin-name", ""))
             candidates = [u["id"] for u in data["units"] if u["rarity"] == LEVELS[row["data-level"]]
                           and name and normalize(sions_items[u["id"]]["name"]).startswith(name)]
@@ -175,15 +187,16 @@ def migrate(data, soup, sions, previous):
             mappings[uid] = {"id": oid, "name": button.get("data-origin-name"),
                              "flags": [k for k in filter_ids if row.get("data-" + k) == "Y"]}
     unmatched = [u["id"] for u in data["units"] if u["rarity"] != "Common" and u["id"] not in mappings]
-    assert unmatched == ["other_seraphim"], unmatched
+    allowed_missing = {"other_seraphim"} | set((primary or {}).get("mapOnlyUnits", []))
+    assert set(unmatched) <= allowed_missing, unmatched
 
-    effects = {}
-    for script in soup.find_all("script"):
+    effects = primary["effects"] if primary else {}
+    for script in [] if primary else soup.find_all("script"):
         match = re.search(r"deckEffects\s*:\s*JSON\.parse\('\s*(.*?)'\)", script.string or script.get_text(), re.S)
         if match:
             effects = json.loads(json.loads('"' + match.group(1) + '"'))
             break
-    assert len(effects) == 157
+    assert len(effects) == 157 if source_ids is None else len(effects) > 0
     audit = {}
     for uid, unit in units.items():
         original = previous.get(uid, {}).get("originalNote", unit.get("note", ""))
@@ -345,6 +358,9 @@ def migrate(data, soup, sions, previous):
 
 
 def main():
+    from versioned_build import dispatch
+    if dispatch():
+        return
     data = json.loads(DATA.read_text(encoding="utf8"))
     previous = json.loads(AUDIT.read_text(encoding="utf8"))["units"] if AUDIT.exists() else {}
     html = (ROOT / "ref/ref.html").read_bytes()

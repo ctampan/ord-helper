@@ -18,9 +18,9 @@ NAMES = {
     "Kinemon": "Kin'emon", "Kid": "Eustass Kid", "Kuma": "Bartholomew Kumar?", "Koby": "Koby|Coby",
     "Nightmare Luffy": "Luffy Nightmare", "Kujo Jotaro": "Jotaro Kujo", "Ryogi Shiki": "Ryougi Shiki",
     "Namikaze Minato": "Minato Namikaze", "Kuchiki Byakuya": "Byakuya Kuchiki",
-    "Anya Forger": "Anya Poser", "Yujiro Hanma": "Hanma Yujiro", "Kamijou Touma": "Kamijo Touma",
+    "Anya Forger": "Anya (?:Poser|Forger)", "Yujiro Hanma": "Hanma Yujiro", "Kamijou Touma": "Kamijo Touma",
     "Yagami Light": "Light Yagami", "Yan": "Yen", "Bronya": "Bronya|Burungnya|Herrscher of Reason",
-    "Z": "Zephyr|Jet", "X Drake": "X-Drake",
+    "Z": "Zephyr|Jet", "X Drake": "X-Drake", "Ben Beckman": "Benn? Beckman",
 }
 # Reviewed identity aliases, not cross-site numeric IDs. Multi-object entries
 # permit only shared abilities until the form/upgrade route is established.
@@ -48,14 +48,15 @@ def fields(obj):
     return {change["field"]: change.get("text", change["value"]) for change in obj["modifications"]}
 
 
-def match_units(data, snapshot):
+def match_units(data, snapshot, explicit=None):
     objects = snapshot["files"]["war3map.w3u"]["objects"] + snapshot["files"]["war3map.w3t"]["objects"]
     by_id = {obj["id"]: obj for obj in objects}
     rows = [(obj, fields(obj)) for obj in objects]
     matches = {}
     for unit in data["units"]:
-        if unit["id"] in EXPLICIT:
-            candidates = [by_id[raw_id] for raw_id in EXPLICIT[unit["id"]]]
+        identities = EXPLICIT if explicit is None else explicit
+        if unit["id"] in identities:
+            candidates = [by_id[raw_id] for raw_id in identities[unit["id"]]]
             method = "reviewed identity/form alias"
         else:
             name = NAMES.get(unit["name"], re.escape(unit["name"]))
@@ -72,11 +73,11 @@ def match_units(data, snapshot):
     return matches
 
 
-def audit_map(data):
-    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf8"))
+def audit_map(data, snapshot=None, explicit=None):
+    snapshot = snapshot or json.loads(SNAPSHOT.read_text(encoding="utf8"))
     abilities = {obj["id"]: obj for obj in snapshot["files"]["war3map.w3a"]["objects"]}
     upgrades = {obj["id"]: obj for obj in snapshot["files"]["war3map.w3q"]["objects"]}
-    matched = match_units(data, snapshot)
+    matched = match_units(data, snapshot, explicit)
     audit = {"map": snapshot["map"], "sha256": snapshot["sha256"],
              "unavailable": snapshot["unavailable"], "upgradeObjects": upgrades, "units": {}}
     for unit in data["units"]:
@@ -249,7 +250,8 @@ REVIEWED = {
 }
 
 
-def apply_map(data, audit):
+def apply_map(data, audit, reviewed=None):
+    reviewed = REVIEWED if reviewed is None else reviewed
     for unit in data["units"]:
         record = audit["units"][unit["id"]]
         current = unit.get("capabilities", [])
@@ -257,9 +259,9 @@ def apply_map(data, audit):
         for ability in record["abilities"]:
             if ability["shared"]:
                 candidates.extend(extract_effects(ability))
-        reviewed_categories = {r[1] for r in REVIEWED.get(unit["id"], [])}
+        reviewed_categories = {r[1] for r in reviewed.get(unit["id"], [])}
         candidates = [(c, e) for c, e in candidates if c["category"] not in reviewed_categories]
-        for aid, category, detail, quote in REVIEWED.get(unit["id"], []):
+        for aid, category, detail, quote in reviewed.get(unit["id"], []):
             ability = next(a for a in record["abilities"] if a["rawId"] == aid and a["shared"])
             field = next(f for f in ability["textFields"] if f["field"] == "aub1" and f["level"] == 1 and quote in f["text"])
             candidates.append(({"category": category, "detail": detail, "source": "warcraft-map"},
@@ -294,6 +296,9 @@ def apply_map(data, audit):
 
 
 if __name__ == "__main__":
+    from versioned_build import dispatch
+    if dispatch():
+        raise SystemExit(0)
     data = json.loads((ROOT / "public/data/2.323.json").read_text(encoding="utf8"))
     audit = audit_map(data)
     MAP_AUDIT.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf8")

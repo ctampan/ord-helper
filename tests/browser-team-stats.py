@@ -19,6 +19,7 @@ def no_sources(panel):
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome", headless=True)
     context = browser.new_context(viewport={"width": 1440, "height": 1000})
+    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.323'); localStorage.setItem('ord_version_notice', '2.331')")
     context.add_init_script("""localStorage.setItem('ord_has_seen_help', 'true');
       if (!localStorage.getItem('ord_team_stats:2.323')) localStorage.setItem('ord_team_stats:2.323',
         JSON.stringify({profile:'Balanced', expanded:false, conditions:{}}));
@@ -294,8 +295,13 @@ with sync_playwright() as p:
         expect(panel.locator("[data-recommendation-id='plain']")).to_be_visible()
         wisp_number = panel.locator("[data-recommendation-id='plain']").get_by_text("1", exact=True)
         expect(wisp_number).to_be_visible()
-        for theme, color in [("light", "rgb(6, 95, 70)"), ("dark", "rgb(34, 197, 94)")]:
+        for theme in ["light", "dark"]:
             page.evaluate("theme => document.documentElement.setAttribute('data-theme', theme)", theme)
+            color = page.evaluate("""() => {
+              const probe = document.createElement('span');
+              probe.style.color = 'var(--status-green)'; document.body.append(probe);
+              const color = getComputedStyle(probe).color; probe.remove(); return color;
+            }""")
             expect(wisp_number).to_have_css("color", color)
         panel.locator("[data-recommendation-id='plain']").screenshot(path=str(ARTIFACTS / "recommendation-wisp.png"))
     for material in ["random", "item", "other"]:

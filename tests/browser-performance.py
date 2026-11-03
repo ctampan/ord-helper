@@ -51,16 +51,17 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(channel="chrome", headless=True)
     context = browser.new_context(viewport={"width": 1920, "height": 1080})
     context.add_init_script(HOOK)
+    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.323'); localStorage.setItem('ord_version_notice', '2.331')")
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto("http://127.0.0.1:4173/ord-helper/")
-    expect(page.locator("main [data-unit-id]")).to_have_count(278)
+    expect(page.locator("main [data-unit-id]")).to_have_count(len(DATA["units"]))
     shield_count = sum(any(capability["category"] == "shield" and not capability.get("condition")
                            for capability in unit.get("capabilities", [])) for unit in DATA["units"])
     shield = page.get_by_role("checkbox", name=re.compile(r"^Armor reduction\b"))
     expect(shield.locator("..").locator("span")).to_have_text(str(shield_count))
-    page.wait_for_function("window.__ordRenderSamples.some(sample => sample.rows >= 278)")
+    page.wait_for_function("expected => window.__ordRenderSamples.some(sample => sample.rows >= expected)", arg=len(DATA["units"]))
     page.mouse.move(0, 0)
     page.wait_for_timeout(200)
     page.evaluate("window.__ordRenderSamples = []")
@@ -80,7 +81,7 @@ with sync_playwright() as playwright:
     page.wait_for_function("JSON.parse(localStorage.getItem('ord_inventory')).rare_hawkins === 1")
     page.wait_for_timeout(200)
     edit_samples = page.evaluate("window.__ordRenderSamples")
-    assert max(sample["rows"] for sample in edit_samples) < 278, edit_samples
+    assert max(sample["rows"] for sample in edit_samples) < len(DATA["units"]), edit_samples
 
     # Native image caching replaces all generated Blob URLs. Decode a visible icon.
     icon = hawkins.locator("img").first

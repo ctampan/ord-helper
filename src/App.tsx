@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo, useCallback, useDeferredValue } from "react";
 import type { Data, Inventory, Bans, Unit } from "./logic/combination";
 import { consumeMaterials, getEffectiveBans } from "./logic/combination";
-import { isGameData, resolveGameData, retainValidState } from "./logic/data";
+import { isGameData, resolveGameData, resolveVersionPreference, retainValidState, VERSION_MODE_KEY, VERSION_NOTICE_KEY } from "./logic/data";
 import { bundledCatalog } from "./logic/bundledData";
 import { getDashboardDetails } from "./logic/dashboardDetails";
 import { createUnitOverlayStore } from "./logic/unitOverlays";
@@ -17,17 +17,36 @@ import {
 import { RecipeTreeModal } from "./components/RecipeTreeModal";
 import { useShortcuts } from "./hooks/useShortcuts";
 import { ShortcutSettingsModal } from "./components/ShortcutSettingsModal";
+import { NewVersionModal } from "./components/NewVersionModal";
+import { STORY_BADGES_KEY, BURGESS_BADGES_KEY } from "./logic/communityRoles";
+import { CommunityRolePreferencesContext } from "./logic/communityRolePreferences";
 import "./index.css";
 import "./App.css";
 
 function App() {
   const [initialLoad] = useState(() =>
-    resolveGameData(
+    resolveVersionPreference(
       localStorage.getItem("ord_version") || "",
+      localStorage.getItem(VERSION_MODE_KEY),
       localStorage.getItem("ord_custom_data"),
       bundledCatalog,
+      localStorage.getItem(VERSION_NOTICE_KEY),
     ),
   );
+  const [versionMode, setVersionMode] = useState(initialLoad.mode);
+  const [noticeVersion, setNoticeVersion] = useState(initialLoad.noticeVersion);
+  const [isHelpOpen, setIsHelpOpen] = useState(() => !localStorage.getItem("ord_has_seen_help"));
+  useEffect(() => { localStorage.setItem(VERSION_MODE_KEY, versionMode); }, [versionMode]);
+  useEffect(() => {
+    if (isHelpOpen) localStorage.setItem("ord_has_seen_help", "true");
+  }, [isHelpOpen]);
+  useEffect(() => {
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === VERSION_NOTICE_KEY && event.newValue === noticeVersion) setNoticeVersion(null);
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  }, [noticeVersion]);
   const [data, setData] = useState<Data>(initialLoad.data);
   const [teamVisibility, setTeamVisibility] = useState<Record<string, boolean>>({});
   const [inventory, setInventory] = useState<Inventory>(() => {
@@ -64,6 +83,12 @@ function App() {
   const [showRecipeButtons, setShowRecipeButtons] = useState(() => {
     return localStorage.getItem("ord_show_recipe_icons") !== "false";
   });
+  const [showStoryBadges, setShowStoryBadges] = useState(() => localStorage.getItem(STORY_BADGES_KEY) !== "false");
+  const [showBurgessBadges, setShowBurgessBadges] = useState(() => localStorage.getItem(BURGESS_BADGES_KEY) !== "false");
+  const communityRolePreferences = useMemo(() => ({ story: showStoryBadges, burgess: showBurgessBadges }),
+    [showStoryBadges, showBurgessBadges]);
+  useEffect(() => { localStorage.setItem(STORY_BADGES_KEY, String(showStoryBadges)); }, [showStoryBadges]);
+  useEffect(() => { localStorage.setItem(BURGESS_BADGES_KEY, String(showBurgessBadges)); }, [showBurgessBadges]);
   const [isShiftPressed, setIsShiftPressed] = useState(false);
   const [overlayStore] = useState(createUnitOverlayStore);
   const [showCapabilityFilters, setShowCapabilityFilters] = useState(() =>
@@ -196,6 +221,8 @@ function App() {
   }, [notification]);
 
   const handleVersionChange = (ver: string) => {
+    setVersionMode("manual");
+    setNoticeVersion(null);
     if (ver === currentVersion) return;
     const loaded = resolveGameData(
       ver,
@@ -282,6 +309,8 @@ function App() {
           setVersions([...versions, "Custom"]);
         }
         setCurrentVersion("Custom");
+        setVersionMode("manual");
+        setNoticeVersion(null);
         localStorage.setItem("ord_version", "Custom");
 
         setData(importedData);
@@ -345,6 +374,10 @@ function App() {
       }
 
       if (isRightClick) {
+        if (!isCtrlPressed && unitsMap.get(unitId)?.rarity === "Bonus Units") {
+          showNotification("Bonus units are obtained in game. Set the owned count instead.", "info");
+          return;
+        }
         if (isCtrlPressed) {
           // Ctrl + Right Click: Reduce quantity and refund recipe materials
           if (!data) return;
@@ -360,7 +393,7 @@ function App() {
             newInventory[unitId] = currentCount - 1;
 
             const unit = unitsMap.get(unitId);
-            if (unit && unit.recipe) {
+            if (unit && unit.rarity !== "Bonus Units" && unit.recipe) {
               // Refund materials
               unit.recipe.forEach((req) => {
                 newInventory[req.unitId] =
@@ -431,7 +464,7 @@ function App() {
   // Global Shortcut Listener
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      if (isShortcutsModalOpen || e.defaultPrevented || e.isComposing) return;
+      if (isShortcutsModalOpen || noticeVersion || e.defaultPrevented || e.isComposing) return;
       // Ignore if typing in an input
       const target = e.target as HTMLElement;
       if (
@@ -506,7 +539,7 @@ function App() {
     window.addEventListener("keydown", handleGlobalKeyDown);
     return () => window.removeEventListener("keydown", handleGlobalKeyDown);
   }, [getUnitIdByKey, getActionIdByKey, handleUnitClick, unitsMap, overlayStore,
-    isShortcutsModalOpen, currentVersion, teamVisibility]);
+    isShortcutsModalOpen, noticeVersion, currentVersion, teamVisibility]);
 
   const handleCountChange = useCallback((unitId: string, newCount: number) => {
     setInventory((prev) => ({
@@ -539,10 +572,16 @@ function App() {
   }, [data]);
 
   return (
+    <CommunityRolePreferencesContext.Provider value={communityRolePreferences}>
     <div className="container">
       <UnitOverlays store={overlayStore} unitsMap={unitsMap} inventory={inventory} bans={bans}
         isWispEnabled={isWispEnabled} isTooltipEnabled={isTooltipEnabled}
         isShiftPressed={isShiftPressed} visibleUnitIds={visibleUnitIds} />
+      {noticeVersion && !isHelpOpen && (
+        <NewVersionModal currentVersion={currentVersion} latestVersion={noticeVersion}
+          onDismiss={() => setNoticeVersion(null)}
+          onUseLatest={() => handleVersionChange(noticeVersion)} />
+      )}
       {notification && (
         <div
           style={{
@@ -612,6 +651,12 @@ function App() {
         {/* Column 1: Options + Common + Uncommon + Random */}
         <div className="column">
           <OptionsPanel
+            isHelpOpen={isHelpOpen}
+            onHelpOpenChange={setIsHelpOpen}
+            showStoryBadges={showStoryBadges}
+            showBurgessBadges={showBurgessBadges}
+            onToggleStoryBadges={() => setShowStoryBadges((previous) => !previous)}
+            onToggleBurgessBadges={() => setShowBurgessBadges((previous) => !previous)}
             globalShortcuts={globalShortcuts}
             showTeamStats={teamVisibility[currentVersion] ?? localStorage.getItem(`ord_team_stats_visible:${currentVersion}`) !== "false"}
             onToggleTeamStats={() => {
@@ -702,7 +747,7 @@ function App() {
 
         {/* Column 2: Special + Combination Item + Other */}
         <div className="column">
-          {["Special", "Combination Item", "Other"].map(
+          {["Special", "Combination Item", "Other", "Bonus Units"].map(
             (rarity) =>
               unitsByRarity[rarity] && (
                 <UnitGroup
@@ -857,6 +902,7 @@ function App() {
         </div>
       </main>
     </div>
+    </CommunityRolePreferencesContext.Provider>
   );
 }
 

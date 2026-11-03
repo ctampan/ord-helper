@@ -1,6 +1,7 @@
 import type { Bans, Data, Inventory } from "./combination";
 import { isCapability } from "./capabilities.ts";
 import { isDamageProfile } from "./damage.ts";
+import { isCommunityRole } from "./communityRoles.ts";
 
 /** Validate imported data before recipe traversal or treating Custom as available. */
 export function isGameData(value: unknown): value is Data {
@@ -24,6 +25,9 @@ export function isGameData(value: unknown): value is Data {
       (unit.note !== undefined && typeof unit.note !== "string") ||
       (unit.abilityDetails !== undefined && typeof unit.abilityDetails !== "string") ||
       (unit.damageProfile !== undefined && !isDamageProfile(unit.damageProfile)) ||
+      (unit.communityRoles !== undefined &&
+        (!Array.isArray(unit.communityRoles) || !unit.communityRoles.every(isCommunityRole))) ||
+      (unit.rarity === "Bonus Units" && unit.recipe !== undefined && (!Array.isArray(unit.recipe) || unit.recipe.length > 0)) ||
       (unit.capabilities !== undefined &&
         (!Array.isArray(unit.capabilities) || !unit.capabilities.every(isCapability))) ||
       (unit.subGroup !== undefined && typeof unit.subGroup !== "string") ||
@@ -105,5 +109,32 @@ export function resolveGameData(
     version,
     versions,
     migrated: !!requestedVersion && version !== requestedVersion,
+  };
+}
+
+export const VERSION_MODE_KEY = "ord_version_mode";
+export const VERSION_NOTICE_KEY = "ord_version_notice";
+export type VersionMode = "auto" | "manual";
+
+/** Legacy saved versions are choices; automatic users follow the newest bundle. */
+export function resolveVersionPreference(
+  savedVersion: string,
+  savedMode: string | null,
+  savedCustom: string | null,
+  catalog: ReadonlyMap<string, Data>,
+  lastNotice: string | null,
+) {
+  const available = resolveGameData(savedVersion, savedCustom, catalog);
+  const mode: VersionMode = savedMode !== "auto" && savedVersion && !available.migrated
+    ? "manual" : "auto";
+  const loaded = mode === "manual" ? available : resolveGameData("", savedCustom, catalog);
+  const latestVersion = catalog.keys().next().value!;
+  return {
+    ...loaded,
+    migrated: !!savedVersion && savedVersion !== loaded.version,
+    mode,
+    latestVersion,
+    noticeVersion: mode === "manual" && loaded.version !== latestVersion && lastNotice !== latestVersion
+      ? latestVersion : null,
   };
 }

@@ -1,4 +1,5 @@
 import type { Unit } from "./combination";
+import { COMMUNITY_ROLE_FILTERS, hasCommunityRole, type CommunityRoleFilterId } from "./communityRoles.ts";
 
 // Preserve ORDSearch IDs; additional activation/mobility categories use map evidence.
 export const CAPABILITY_GROUPS = ["Support", "Control", "Damage", "Specialist & mobility", "Skill activation"] as const;
@@ -34,6 +35,7 @@ export const CAPABILITIES = [
 ] as const;
 
 export type CapabilityId = typeof CAPABILITIES[number]["id"];
+export type UnitFilterId = CapabilityId | CommunityRoleFilterId;
 export interface CapabilityNumeric {
   value: number;
   unit: "armor" | "%" | "HP/s" | "mana/s" | "s" | "points";
@@ -57,7 +59,7 @@ export interface Capability {
 }
 export type FilterMode = "all" | "any";
 export interface CapabilityFilterPreferences {
-  selected: CapabilityId[];
+  selected: UnitFilterId[];
   mode: FilterMode;
 }
 export const CAPABILITY_FILTER_STORAGE_KEY = "ord_capability_filters";
@@ -98,6 +100,10 @@ export function isCapabilityId(value: unknown): value is CapabilityId {
   return CAPABILITIES.some(({ id }) => id === value);
 }
 
+export function isUnitFilterId(value: unknown): value is UnitFilterId {
+  return isCapabilityId(value) || COMMUNITY_ROLE_FILTERS.some(({ id }) => id === value);
+}
+
 export function isCapability(value: unknown): value is Capability {
   if (!value || typeof value !== "object") return false;
   const capability = value as Capability;
@@ -119,7 +125,7 @@ export function readCapabilityFilters(saved: string | null): CapabilityFilterPre
       const preferences = value as Partial<CapabilityFilterPreferences>;
       return {
         selected: Array.isArray(preferences.selected)
-          ? [...new Set(preferences.selected.filter(isCapabilityId))] : [],
+          ? [...new Set(preferences.selected.filter(isUnitFilterId))] : [],
         mode: preferences.mode === "any" ? "any" : "all",
       };
     }
@@ -133,10 +139,16 @@ export function hasBaseCapability(unit: Unit, category: CapabilityId): boolean {
 }
 
 export function filterUnitsByCapabilities(
-  units: Unit[], selected: readonly CapabilityId[], mode: FilterMode, enabled = true,
+  units: Unit[], selected: readonly UnitFilterId[], mode: FilterMode, enabled = true,
 ): Unit[] {
   if (!enabled || selected.length === 0) return units;
   return units.filter((unit) => mode === "all"
-    ? selected.every((category) => hasBaseCapability(unit, category))
-    : selected.some((category) => hasBaseCapability(unit, category)));
+    ? selected.every((category) => matchesUnitFilter(unit, category))
+    : selected.some((category) => matchesUnitFilter(unit, category)));
+}
+
+export function matchesUnitFilter(unit: Unit, category: UnitFilterId): boolean {
+  if (category === "community-story") return hasCommunityRole(unit, "story");
+  if (category === "community-burgess") return hasCommunityRole(unit, "burgess");
+  return hasBaseCapability(unit, category);
 }

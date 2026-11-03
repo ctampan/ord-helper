@@ -9,6 +9,7 @@ import { CachedImage } from "./CachedImage";
 import { CountFeedback } from "./CountFeedback";
 import styles from "./UnitListItem.module.css";
 import { Icon } from "./Icon";
+import { CommunityRoleBadges } from "./CommunityRoleBadges";
 
 interface UnitListItemProps {
   unit: Unit;
@@ -156,6 +157,7 @@ export const UnitListItem: React.FC<UnitListItemProps> = React.memo(
 
           <div className={styles.info}>
             <span className={styles.name}>{unit.name}</span>
+            <CommunityRoleBadges unit={unit} />
             {buildableCount > 0 && !isBanned && (
               <span className={styles.buildableBadge}>+{buildableCount}</span>
             )}

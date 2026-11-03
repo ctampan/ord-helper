@@ -65,7 +65,8 @@ def rank(source):
     return SOURCE_PRIORITY.index(source) if source in SOURCE_PRIORITY else len(SOURCE_PRIORITY)
 
 
-def resolve_sources(data, previous_audit=None, map_audit=None):
+def resolve_sources(data, previous_audit=None, map_audit=None, text_corrections=None):
+    text_corrections = TEXT_CORRECTIONS if text_corrections is None else text_corrections
     audit = {"priority": list(SOURCE_PRIORITY), "scope": "category and condition", "units": {}}
     if previous_audit and "tmoSnapshot" in previous_audit:
         audit["tmoSnapshot"] = deepcopy(previous_audit["tmoSnapshot"])
@@ -77,7 +78,7 @@ def resolve_sources(data, previous_audit=None, map_audit=None):
         before = {key: deepcopy(unit[key]) for key in DISPLAY_FIELDS if key in unit}
         prior = (previous_audit or {}).get("units", {}).get(unit["id"], {})
         text_selections = deepcopy(prior.get("textSelections", []))
-        correction = TEXT_CORRECTIONS.get(unit["id"])
+        correction = text_corrections.get(unit["id"])
         if correction and correction[0] in unit.get("note", ""):
             old, new, ability_id, quotes, unit_id = correction
             evidence = (map_audit or {}).get("units", {}).get(unit["id"])
@@ -179,6 +180,9 @@ def resolve_sources(data, previous_audit=None, map_audit=None):
 
 
 def main():
+    from versioned_build import dispatch
+    if dispatch():
+        return
     data_path = ROOT / "public/data/2.323.json"
     data = json.loads(data_path.read_text(encoding="utf8"))
     previous = json.loads(SOURCE_AUDIT.read_text(encoding="utf8")) if SOURCE_AUDIT.exists() else None

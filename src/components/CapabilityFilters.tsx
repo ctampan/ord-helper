@@ -2,15 +2,17 @@ import { useEffect, useMemo, useState } from "react";
 import {
   CAPABILITIES, CAPABILITY_GROUPS,
   CAPABILITY_PANEL_EXPANDED_STORAGE_KEY,
-  type CapabilityFilterPreferences, type CapabilityId,
+  type CapabilityFilterPreferences, type UnitFilterId,
+  matchesUnitFilter,
 } from "../logic/capabilities";
+import { COMMUNITY_ROLE_FILTERS } from "../logic/communityRoles";
 import type { Unit } from "../logic/combination";
 import styles from "./CapabilityFilters.module.css";
 import { Icon } from "./Icon";
 
-const groups = CAPABILITY_GROUPS.map((group) => ({
+const groups = [...CAPABILITY_GROUPS.map((group) => ({
   name: group, capabilities: CAPABILITIES.filter((capability) => capability.group === group),
-}));
+})), { name: "Roles", capabilities: COMMUNITY_ROLE_FILTERS }];
 
 interface Props {
   units: Unit[];
@@ -27,15 +29,18 @@ export function CapabilityFilters({ units, preferences, resultCount, onChange }:
     localStorage.setItem(CAPABILITY_PANEL_EXPANDED_STORAGE_KEY, JSON.stringify(expanded));
   }, [expanded]);
   const counts = useMemo(() => {
-    const totals = new Map<CapabilityId, number>();
+    const totals = new Map<UnitFilterId, number>();
     for (const unit of units) {
       const categories = new Set(unit.capabilities?.filter((capability) => !capability.condition)
         .map((capability) => capability.category));
       for (const category of categories) totals.set(category, (totals.get(category) || 0) + 1);
+      for (const { id } of COMMUNITY_ROLE_FILTERS) {
+        if (matchesUnitFilter(unit, id)) totals.set(id, (totals.get(id) || 0) + 1);
+      }
     }
     return totals;
   }, [units]);
-  const toggleCategory = (id: CapabilityId) => onChange({
+  const toggleCategory = (id: UnitFilterId) => onChange({
     ...preferences,
     selected: preferences.selected.includes(id)
       ? preferences.selected.filter((selected) => selected !== id)
@@ -64,6 +69,7 @@ export function CapabilityFilters({ units, preferences, resultCount, onChange }:
           </select>
         </label>
       <p className={styles.hint}>Base abilities only. Upgrade and form requirements appear in unit details.</p>
+      <p className={styles.hint}>Role filters include conditional labels; check unit details for requirements.</p>
         </div>
       <div className={styles.groups}>
         {groups.map(({ name, capabilities }) => (

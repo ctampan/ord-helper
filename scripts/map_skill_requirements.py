@@ -163,6 +163,9 @@ def supplement_skills(data, snapshot, map_audit=None, previous_audit=None, origi
 
 
 def main():
+    from versioned_build import dispatch
+    if dispatch():
+        return
     data_path = ROOT / "public/data/2.323.json"
     data = json.loads(data_path.read_text(encoding="utf8"))
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf8"))

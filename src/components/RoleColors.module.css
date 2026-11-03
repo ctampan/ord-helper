@@ -1,0 +1,4 @@
+.story { color: #fbbf24; }
+.burgess { color: #38bdf8; }
+[data-theme="light"] .story { color: #b45309; }
+[data-theme="light"] .burgess { color: #0369a1; }

@@ -46,7 +46,7 @@
 .iconBtn:hover { background: var(--card-hover); border-color: var(--border-color); }
 .iconBtn:active { background: var(--bg-input); }
 .iconBtn.active { border-color: var(--accent-color); }
-.iconBtn.active > svg { color: var(--accent-color); }
+.iconBtn.active > svg:not([data-role-icon]) { color: var(--accent-color); }
 .iconBtn.active .buttonStatus { color: var(--text-primary); }
 .iconBtn.danger { color: var(--status-red); }
 .iconBtn.danger.active { border-color: var(--status-red); background: color-mix(in srgb, var(--status-red) 12%, var(--bg-card)); }

@@ -123,7 +123,7 @@ def apply_tmo(data, map_audit, snapshot):
     return evidence
 
 
-def extract_armor_snapshot(map_path, output=ARMOR_SNAPSHOT):
+def extract_armor_snapshot(map_path, output=ARMOR_SNAPSHOT, data=None, audit=None):
     """Reviewable level-1 native armor-aura evidence, not tooltip guesses.
 
     AHad is Devotion Aura with a negative armor bonus and enemy targeting.
@@ -132,9 +132,9 @@ def extract_armor_snapshot(map_path, output=ARMOR_SNAPSHOT):
     can be deduplicated. Require matching targets, flat mode, native ability on
     every matched form and exact agreement with selected text.
     """
-    raw = json.loads(Path(map_path).read_text(encoding="utf8"))
-    data = json.loads((ROOT / "public/data/2.323.json").read_text(encoding="utf8"))
-    audit = json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8"))
+    raw = map_path if isinstance(map_path, dict) else json.loads(Path(map_path).read_text(encoding="utf8"))
+    data = data or json.loads((ROOT / "public/data/2.323.json").read_text(encoding="utf8"))
+    audit = audit or json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8"))
     if raw["sha256"] != audit["sha256"]:
         raise ValueError("Map hash does not match the reviewed unit identities")
     if not {"war3map.w3h", "war3mapMisc.txt"}.issubset(raw["files"]):
@@ -202,15 +202,15 @@ def extract_armor_snapshot(map_path, output=ARMOR_SNAPSHOT):
     return snapshot
 
 
-def extract_support_snapshot(map_path, output=SUPPORT_SNAPSHOT):
+def extract_support_snapshot(map_path, output=SUPPORT_SNAPSHOT, data=None, audit=None):
     """Annotate selected values offline; never parse Custom free text at runtime.
 
     Native field matching establishes units/context, not uptime. Unspecified
     scalar units stay points, and unrelated numbers in compound text are ignored.
     """
-    raw = json.loads(Path(map_path).read_text(encoding="utf8"))
-    data = json.loads((ROOT / "public/data/2.323.json").read_text(encoding="utf8"))
-    audit = json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8"))
+    raw = map_path if isinstance(map_path, dict) else json.loads(Path(map_path).read_text(encoding="utf8"))
+    data = data or json.loads((ROOT / "public/data/2.323.json").read_text(encoding="utf8"))
+    audit = audit or json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8"))
     if raw["sha256"] != audit["sha256"]:
         raise ValueError("Map hash does not match reviewed identities")
     abilities = {a["id"]: a for a in raw["files"]["war3map.w3a"]["objects"]}
@@ -328,16 +328,16 @@ def extract_support_snapshot(map_path, output=SUPPORT_SNAPSHOT):
     return result
 
 
-def enrich_team_data(data, map_audit, source_audit, snapshot):
+def enrich_team_data(data, map_audit, source_audit, snapshot, armor=None, support=None):
     before = {u["id"]: {key: deepcopy(u[key]) for key in FIELDS if key in u} for u in data["units"]}
     tmo_evidence = apply_tmo(data, map_audit, snapshot)
     source_audit["priority"] = ["warcraft-map", "tmo", "ordsearch", "sions"]
     source_audit["tmoSnapshot"] = {key: snapshot[key] for key in ("url", "version", "htmlSha256", "guideStatus")}
-    armor = json.loads(ARMOR_SNAPSHOT.read_text(encoding="utf8"))
+    armor = armor if armor is not None else json.loads(ARMOR_SNAPSHOT.read_text(encoding="utf8"))
     if armor["version"] != data["version"]:
         raise ValueError("Armor snapshot version mismatch")
     source_audit["armorStackingSnapshot"] = {k: v for k, v in armor.items() if k != "rules"}
-    support = json.loads(SUPPORT_SNAPSHOT.read_text(encoding="utf8"))
+    support = support if support is not None else json.loads(SUPPORT_SNAPSHOT.read_text(encoding="utf8"))
     if support["version"] != data["version"]:
         raise ValueError("Support snapshot version mismatch")
     source_audit["supportNumericSnapshot"] = {k: v for k, v in support.items() if k != "rules"}
@@ -419,6 +419,9 @@ def enrich_team_data(data, map_audit, source_audit, snapshot):
 
 
 def main():
+    from versioned_build import dispatch
+    if dispatch():
+        return
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--extract-html", type=Path)

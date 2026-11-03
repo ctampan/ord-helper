@@ -231,7 +231,7 @@ function teamCoverage(units: Map<string, Unit>, inventory: Inventory, conditions
 }
 const satisfies = (coverage: Set<CapabilityId>, category: CapabilityId) => coverage.has(category) ||
   (category === "stun" && coverage.has("sstun")) || (category === "boss" && coverage.has("berserk"));
-const recommendationExcludedRarities = new Set(["Common", "Uncommon", "Special", "Rare"]);
+const recommendationExcludedRarities = new Set(["Common", "Uncommon", "Special", "Rare", "Bonus Units"]);
 
 export interface Recommendation {
   unit: Unit;
@@ -294,7 +294,7 @@ export function getRecommendations(units: Map<string, Unit>, inventory: Inventor
   const results: Recommendation[] = [];
   // Stop at special ingredients even when Custom supplies a recipe for them.
   // The shared traversal respects quantities and already-owned intermediates.
-  const specialRarities = new Set(["Random", "Combination Item", "Combination Items", "Other"]);
+  const specialRarities = new Set(["Random", "Combination Item", "Combination Items", "Other", "Bonus Units"]);
   const materialStops = new Set([...bans, ...[...units.values()]
     .filter((u) => specialRarities.has(u.rarity)).map((u) => u.id)]);
   for (const unit of units.values()) {

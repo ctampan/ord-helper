@@ -11,12 +11,13 @@ URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:4173/ord-helper/"
 ARTIFACTS = ROOT / "node_modules/.tmp/config-browser"
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
 LABELS = ["Help", "Shortcuts", "Theme", "UI Size", "Team Stats", "Filters",
-          "Subgroups", "Sort", "Recipes", "Tooltips", "Ban Mode", "Wisp", "Export", "Import", "Reset"]
+          "Subgroups", "Sort", "Recipes", "Tooltips", "Ban Mode", "Wisp", "Story", "Burgess", "Export", "Import", "Reset"]
 
 
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome", headless=True)
     context = browser.new_context(viewport={"width": 1440, "height": 1000}, accept_downloads=True, color_scheme="dark")
+    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.323'); localStorage.setItem('ord_version_notice', '2.331')")
     context.add_init_script("""if (!localStorage.getItem('config_test_initialized')) {
       localStorage.setItem('config_test_initialized', 'true');
       localStorage.setItem('ord_has_seen_help', 'true');
@@ -32,9 +33,9 @@ with sync_playwright() as p:
     header = config.get_by_role("button", name="Config", exact=True)
     controls = config.locator("button[title]")
 
-    expect(controls).to_have_count(15)
+    expect(controls).to_have_count(len(LABELS))
     assert controls.evaluate_all("buttons => buttons.map(b => b.querySelector('span').textContent)") == LABELS
-    for i in range(15):
+    for i in range(len(LABELS)):
         button = controls.nth(i)
         expect(button.locator("svg[aria-hidden='true']")).to_be_visible()
         assert button.bounding_box()["height"] >= 44
@@ -175,7 +176,9 @@ with sync_playwright() as p:
                 scale = 0.9 + 0.2 * size / 100
                 assert config.bounding_box()["width"] >= 184 * scale - 0.1
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                assert config.bounding_box()["height"] < 380
+                # Two badge controls add a sixth row; preserve the compact row budget.
+                max_height = (80 + 50 * ((len(LABELS) + 2) // 3)) * scale
+                assert config.bounding_box()["height"] < max_height, (width, theme, size, config.bounding_box())
                 assert controls.evaluate_all("""(buttons, scale) => buttons.every(b =>
                   b.scrollWidth <= b.clientWidth && b.getBoundingClientRect().height >= 44 * scale - 0.1)
                 """, scale)

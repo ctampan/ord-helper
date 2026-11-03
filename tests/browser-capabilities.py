@@ -30,6 +30,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(channel="chrome", headless=True)
     context = browser.new_context(viewport={"width": 1920, "height": 1080})
     context.add_init_script("localStorage.setItem('ord_has_seen_help', 'true')")
+    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.323'); localStorage.setItem('ord_version_notice', '2.331')")
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -45,14 +46,14 @@ with sync_playwright() as playwright:
     def clear():
         panel.get_by_role("button", name="Clear", exact=True).click()
 
-    expect(rows).to_have_count(278)
+    expect(rows).to_have_count(len(DATA["units"]))
     expect(panel).to_be_visible()
-    expect(panel.get_by_role("checkbox")).to_have_count(28)
+    expect(panel.get_by_role("checkbox")).to_have_count(30)
     assert page.locator(".dashboard > .column").count() == 7
     assert page.locator("[data-rarity='Legendary'] h4").all_text_contents() == ["Stun", "Physical Damage", "Magic Damage", "Single Target", "Finisher"]
     page.screenshot(path=str(ARTIFACTS / "expanded.png"))
     expect(panel).to_be_visible()
-    expect(panel.get_by_role("checkbox")).to_have_count(28)
+    expect(panel.get_by_role("checkbox")).to_have_count(30)
     category("Armor reduction").check()
     expect(rows).to_have_count(expected(["shield"]))
     category("Area stun").check()
@@ -100,17 +101,17 @@ with sync_playwright() as playwright:
     expect(header).to_have_attribute("aria-expanded", "true")
     page.reload()
     expect(header).to_have_attribute("aria-expanded", "true")
-    expect(panel.get_by_role("checkbox")).to_have_count(28)
+    expect(panel.get_by_role("checkbox")).to_have_count(30)
     clear()
-    expect(rows).to_have_count(278)
+    expect(rows).to_have_count(len(DATA["units"]))
     category("Armor reduction").check()
     page.reload()
-    expect(panel.get_by_role("checkbox")).to_have_count(28)
+    expect(panel.get_by_role("checkbox")).to_have_count(30)
     expect(rows).to_have_count(expected(["shield"]))
     expect(category("Armor reduction")).to_be_checked()
     expect(mode).to_have_value("any")
     clear()
-    expect(rows).to_have_count(278)
+    expect(rows).to_have_count(len(DATA["units"]))
 
     # Resource activation is independent from regeneration and supports All/Any.
     for label, key in [("HP skill", "hp-skill"), ("Mana skill", "mana-skill"), ("Swimming", "swimming")]:
@@ -137,7 +138,7 @@ with sync_playwright() as playwright:
     expect(panel).to_have_count(0)
     toggle.click()
     clear()
-    expect(rows).to_have_count(278)
+    expect(rows).to_have_count(len(DATA["units"]))
 
     # A hidden group preserves its existing collapsed state and subgroup order.
     legendary = page.locator("[data-rarity='Legendary']")
@@ -260,7 +261,7 @@ with sync_playwright() as playwright:
     page.get_by_title("Select Game Version", exact=True).select_option("Custom")
     expect(rows).to_have_count(0)
     page.reload()
-    expect(panel.get_by_role("checkbox")).to_have_count(28)
+    expect(panel.get_by_role("checkbox")).to_have_count(30)
     expect(rows).to_have_count(0)
     clear()
     page.get_by_title("Select Game Version", exact=True).select_option("2.323")
@@ -334,7 +335,7 @@ with sync_playwright() as playwright:
     # Existing users with saved choices but no visibility preference see the panel.
     page.evaluate("localStorage.removeItem('ord_capability_filters_expanded')")
     page.reload()
-    expect(panel.get_by_role("checkbox")).to_have_count(28)
+    expect(panel.get_by_role("checkbox")).to_have_count(30)
     assert not errors, errors
     browser.close()
     print("Browser checks passed: layout, All/Any, persistence, empty states, modal/tooltip values, hidden-material crafting, bans/tree, export/Custom switching, light/narrow keyboard controls.")

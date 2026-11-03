@@ -22,14 +22,14 @@ class DamageProfileTests(unittest.TestCase):
 
     def test_every_entry_is_reviewed_and_generation_is_idempotent_and_damage_only(self):
         self.assertEqual(len(self.source["units"]), 278)
-        self.assertEqual(set(self.source["units"]), {u["id"] for u in self.data["units"]})
+        self.assertEqual(set(self.source["units"]) - {"other_seraphim"}, {u["id"] for u in self.data["units"]})
         data = deepcopy(self.data)
         for unit in data["units"]:
             unit.pop("damageProfile")
         ordinary = deepcopy(data)
         audit = enrich_damage_profiles(data, self.mapped, self.source)
         self.assertEqual(data, self.data)
-        self.assertEqual(audit, self.audit)
+        self.assertEqual(audit, {**self.audit, "units": {k: v for k, v in self.audit["units"].items() if k != "other_seraphim"}})
         self.assertEqual(enrich_damage_profiles(data, self.mapped, self.source), audit)
         for unit in data["units"]:
             unit.pop("damageProfile")
