@@ -3,12 +3,30 @@
 }
 
 .title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-weight: bold;
   margin-bottom: 8px;
   color: var(--text-primary);
   font-size: 1rem;
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 4px;
+}
+
+.headerIcon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 2px solid;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.titleText {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .note {

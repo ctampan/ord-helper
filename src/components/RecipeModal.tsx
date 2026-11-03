@@ -81,7 +81,7 @@ export const RecipeModal: React.FC<RecipeModalProps> = ({
             <Icon name="close" />
           </button>
         </div>
-        <RecipeHeader unit={currentUnit} size="large" />
+        <RecipeHeader unit={currentUnit} size="large" showIcon />
         <UnitCapabilities unit={currentUnit} />
         <RecipeContent
           unit={currentUnit}

@@ -22,9 +22,17 @@ interface RecipeContentProps {
   showHeader?: boolean;
 }
 
-export function RecipeHeader({ unit, size = "small" }: { unit: Unit; size?: "small" | "large" }) {
+export function RecipeHeader({ unit, size = "small", showIcon = false }: { unit: Unit; size?: "small" | "large"; showIcon?: boolean }) {
   return <div className={`${styles.recipeContent} ${size === "large" ? styles.large : ""}`}>
-    <div className={styles.title}>{unit.name}</div>
+    <div className={styles.title}>
+      {showIcon && <CachedImage
+        src={unit.image}
+        alt=""
+        className={styles.headerIcon}
+        style={{ borderColor: getRarityColor(unit.rarity) }}
+      />}
+      <span className={styles.titleText}>{unit.name}</span>
+    </div>
     {unit.note && <div className={styles.note}>{displayAbilityText(unit.note)}</div>}
   </div>;
 }
