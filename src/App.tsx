@@ -1,7 +1,20 @@
-import { useEffect, useState, useMemo, useCallback, useDeferredValue } from "react";
+import {
+  useEffect,
+  useState,
+  useMemo,
+  useCallback,
+  useDeferredValue,
+} from "react";
 import type { Data, Inventory, Bans, Unit } from "./logic/combination";
 import { consumeMaterials, getEffectiveBans } from "./logic/combination";
-import { isGameData, resolveGameData, resolveVersionPreference, retainValidState, VERSION_MODE_KEY, VERSION_NOTICE_KEY } from "./logic/data";
+import {
+  isGameData,
+  resolveGameData,
+  resolveVersionPreference,
+  retainValidState,
+  VERSION_MODE_KEY,
+  VERSION_NOTICE_KEY,
+} from "./logic/data";
 import { bundledCatalog } from "./logic/bundledData";
 import { getDashboardDetails } from "./logic/dashboardDetails";
 import { createUnitOverlayStore } from "./logic/unitOverlays";
@@ -11,8 +24,11 @@ import { OptionsPanel } from "./components/OptionsPanel";
 import { CapabilityFilters } from "./components/CapabilityFilters";
 import { TeamStatsPanel } from "./components/TeamStatsPanel";
 import {
-  CAPABILITY_FILTER_STORAGE_KEY, CAPABILITY_VISIBLE_STORAGE_KEY,
-  filterUnitsByCapabilities, readCapabilityFilters, readCapabilityVisible,
+  CAPABILITY_FILTER_STORAGE_KEY,
+  CAPABILITY_VISIBLE_STORAGE_KEY,
+  filterUnitsByCapabilities,
+  readCapabilityFilters,
+  readCapabilityVisible,
 } from "./logic/capabilities";
 import { RecipeTreeModal } from "./components/RecipeTreeModal";
 import { useShortcuts } from "./hooks/useShortcuts";
@@ -35,20 +51,27 @@ function App() {
   );
   const [versionMode, setVersionMode] = useState(initialLoad.mode);
   const [noticeVersion, setNoticeVersion] = useState(initialLoad.noticeVersion);
-  const [isHelpOpen, setIsHelpOpen] = useState(() => !localStorage.getItem("ord_has_seen_help"));
-  useEffect(() => { localStorage.setItem(VERSION_MODE_KEY, versionMode); }, [versionMode]);
+  const [isHelpOpen, setIsHelpOpen] = useState(
+    () => !localStorage.getItem("ord_has_seen_help"),
+  );
+  useEffect(() => {
+    localStorage.setItem(VERSION_MODE_KEY, versionMode);
+  }, [versionMode]);
   useEffect(() => {
     if (isHelpOpen) localStorage.setItem("ord_has_seen_help", "true");
   }, [isHelpOpen]);
   useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
-      if (event.key === VERSION_NOTICE_KEY && event.newValue === noticeVersion) setNoticeVersion(null);
+      if (event.key === VERSION_NOTICE_KEY && event.newValue === noticeVersion)
+        setNoticeVersion(null);
     };
     window.addEventListener("storage", handleStorage);
     return () => window.removeEventListener("storage", handleStorage);
   }, [noticeVersion]);
   const [data, setData] = useState<Data>(initialLoad.data);
-  const [teamVisibility, setTeamVisibility] = useState<Record<string, boolean>>({});
+  const [teamVisibility, setTeamVisibility] = useState<Record<string, boolean>>(
+    {},
+  );
   const [inventory, setInventory] = useState<Inventory>(() => {
     const saved = localStorage.getItem("ord_inventory");
     const previous = saved ? JSON.parse(saved) : {};
@@ -58,7 +81,9 @@ function App() {
   });
   const [bans, setBans] = useState<Bans>(() => {
     const saved = localStorage.getItem("ord_bans");
-    const previous = saved ? new Set<string>(JSON.parse(saved)) : new Set<string>();
+    const previous = saved
+      ? new Set<string>(JSON.parse(saved))
+      : new Set<string>();
     return initialLoad.migrated
       ? retainValidState(initialLoad.data, {}, previous).bans
       : previous;
@@ -83,12 +108,22 @@ function App() {
   const [showRecipeButtons, setShowRecipeButtons] = useState(() => {
     return localStorage.getItem("ord_show_recipe_icons") !== "false";
   });
-  const [showStoryBadges, setShowStoryBadges] = useState(() => localStorage.getItem(STORY_BADGES_KEY) !== "false");
-  const [showBurgessBadges, setShowBurgessBadges] = useState(() => localStorage.getItem(BURGESS_BADGES_KEY) !== "false");
-  const communityRolePreferences = useMemo(() => ({ story: showStoryBadges, burgess: showBurgessBadges }),
-    [showStoryBadges, showBurgessBadges]);
-  useEffect(() => { localStorage.setItem(STORY_BADGES_KEY, String(showStoryBadges)); }, [showStoryBadges]);
-  useEffect(() => { localStorage.setItem(BURGESS_BADGES_KEY, String(showBurgessBadges)); }, [showBurgessBadges]);
+  const [showStoryBadges, setShowStoryBadges] = useState(
+    () => localStorage.getItem(STORY_BADGES_KEY) !== "false",
+  );
+  const [showBurgessBadges, setShowBurgessBadges] = useState(
+    () => localStorage.getItem(BURGESS_BADGES_KEY) !== "false",
+  );
+  const communityRolePreferences = useMemo(
+    () => ({ story: showStoryBadges, burgess: showBurgessBadges }),
+    [showStoryBadges, showBurgessBadges],
+  );
+  useEffect(() => {
+    localStorage.setItem(STORY_BADGES_KEY, String(showStoryBadges));
+  }, [showStoryBadges]);
+  useEffect(() => {
+    localStorage.setItem(BURGESS_BADGES_KEY, String(showBurgessBadges));
+  }, [showBurgessBadges]);
   const [isShiftPressed, setIsShiftPressed] = useState(false);
   const [overlayStore] = useState(createUnitOverlayStore);
   const [showCapabilityFilters, setShowCapabilityFilters] = useState(() =>
@@ -99,10 +134,16 @@ function App() {
   );
 
   useEffect(() => {
-    localStorage.setItem(CAPABILITY_FILTER_STORAGE_KEY, JSON.stringify(capabilityFilters));
+    localStorage.setItem(
+      CAPABILITY_FILTER_STORAGE_KEY,
+      JSON.stringify(capabilityFilters),
+    );
   }, [capabilityFilters]);
   useEffect(() => {
-    localStorage.setItem(CAPABILITY_VISIBLE_STORAGE_KEY, JSON.stringify(showCapabilityFilters));
+    localStorage.setItem(
+      CAPABILITY_VISIBLE_STORAGE_KEY,
+      JSON.stringify(showCapabilityFilters),
+    );
   }, [showCapabilityFilters]);
 
   const [selectedUnitForTree, setSelectedUnitForTree] = useState<string | null>(
@@ -134,8 +175,11 @@ function App() {
         // Resolve the actual pointer target before enabling a Shift-only tooltip.
         // A pending handoff timer must never resurrect the previous unit.
         overlayStore.synchronizeHover(
-          document.querySelector<HTMLElement>("main [data-unit-id]:hover, [data-unit-preview-id]:hover"),
-          document.querySelector<HTMLElement>("[data-tooltip-unit-id]:hover")?.dataset.tooltipUnitId || null,
+          document.querySelector<HTMLElement>(
+            "main [data-unit-id]:hover, [data-unit-preview-id]:hover",
+          ),
+          document.querySelector<HTMLElement>("[data-tooltip-unit-id]:hover")
+            ?.dataset.tooltipUnitId || null,
         );
         setIsShiftPressed(true);
       }
@@ -184,10 +228,14 @@ function App() {
   const [notification, setNotification] = useState<{
     message: string;
     type: "success" | "error" | "info" | "warning";
-  } | null>(() => initialLoad.migrated ? {
-    message: `Updated to ${initialLoad.version}. Inventory and bans for available units were preserved.`,
-    type: "info",
-  } : null);
+  } | null>(() =>
+    initialLoad.migrated
+      ? {
+          message: `Updated to ${initialLoad.version}. Inventory and bans for available units were preserved.`,
+          type: "info",
+        }
+      : null,
+  );
 
   const showNotification = (
     message: string,
@@ -234,8 +282,9 @@ function App() {
     setCurrentVersion(loaded.version);
     setSelectedUnitForTree(null);
     overlayStore.clear();
-    setInventory((previous) =>
-      retainValidState(loaded.data, previous, new Set()).inventory,
+    setInventory(
+      (previous) =>
+        retainValidState(loaded.data, previous, new Set()).inventory,
     );
     setBans((previous) => retainValidState(loaded.data, {}, previous).bans);
   };
@@ -335,10 +384,17 @@ function App() {
 
   const deferredInventory = useDeferredValue(inventory);
   const deferredBans = useDeferredValue(bans);
-  const effectiveInventory = useMemo(() => isWispEnabled ? deferredInventory :
-    { ...deferredInventory, common_wisp: 0 }, [deferredInventory, isWispEnabled]);
-  const dashboardDetails = useMemo(() => getDashboardDetails(unitsMap, effectiveInventory, deferredBans),
-    [unitsMap, effectiveInventory, deferredBans]);
+  const effectiveInventory = useMemo(
+    () =>
+      isWispEnabled
+        ? deferredInventory
+        : { ...deferredInventory, common_wisp: 0 },
+    [deferredInventory, isWispEnabled],
+  );
+  const dashboardDetails = useMemo(
+    () => getDashboardDetails(unitsMap, effectiveInventory, deferredBans),
+    [unitsMap, effectiveInventory, deferredBans],
+  );
 
   const handleUnitClick = useCallback(
     (
@@ -375,7 +431,10 @@ function App() {
 
       if (isRightClick) {
         if (!isCtrlPressed && unitsMap.get(unitId)?.rarity === "Bonus Units") {
-          showNotification("Bonus units are obtained in game. Set the owned count instead.", "info");
+          showNotification(
+            "Bonus units are obtained in game. Set the owned count instead.",
+            "info",
+          );
           return;
         }
         if (isCtrlPressed) {
@@ -464,7 +523,13 @@ function App() {
   // Global Shortcut Listener
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      if (isShortcutsModalOpen || noticeVersion || e.defaultPrevented || e.isComposing) return;
+      if (
+        isShortcutsModalOpen ||
+        noticeVersion ||
+        e.defaultPrevented ||
+        e.isComposing
+      )
+        return;
       // Ignore if typing in an input
       const target = e.target as HTMLElement;
       if (
@@ -482,7 +547,8 @@ function App() {
       const actionId = getActionIdByKey(key);
       if (actionId) {
         // Global bindings are single keys; browser/system combinations keep their behavior.
-        if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey || e.repeat) return;
+        if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey || e.repeat)
+          return;
         e.preventDefault();
         switch (actionId) {
           case "TOGGLE_TOOLTIP":
@@ -498,9 +564,20 @@ function App() {
             showNotification("Wisp Mode toggled", "info");
             break;
           case "TOGGLE_TEAM_STATS": {
-            const next = !(teamVisibility[currentVersion] ?? localStorage.getItem(`ord_team_stats_visible:${currentVersion}`) !== "false");
-            localStorage.setItem(`ord_team_stats_visible:${currentVersion}`, String(next));
-            setTeamVisibility((previous) => ({ ...previous, [currentVersion]: next }));
+            const next = !(
+              teamVisibility[currentVersion] ??
+              localStorage.getItem(
+                `ord_team_stats_visible:${currentVersion}`,
+              ) !== "false"
+            );
+            localStorage.setItem(
+              `ord_team_stats_visible:${currentVersion}`,
+              String(next),
+            );
+            setTeamVisibility((previous) => ({
+              ...previous,
+              [currentVersion]: next,
+            }));
             showNotification("Team Stats toggled", "info");
             break;
           }
@@ -525,10 +602,16 @@ function App() {
       const unitId = getUnitIdByKey(key);
       if (unitId && unitsMap.has(unitId)) {
         // Recommendation previews only expose inspection, including while hovering their tooltip.
-        const hoveredPreview = overlayStore.getSnapshot().hovered?.anchor.closest("[data-unit-preview-id]");
-        if (document.querySelector("[data-unit-preview-id]:hover") ||
+        const hoveredPreview = overlayStore
+          .getSnapshot()
+          .hovered?.anchor.closest("[data-unit-preview-id]");
+        if (
+          document.querySelector("[data-unit-preview-id]:hover") ||
           target.closest("[data-unit-preview-id]") ||
-          (hoveredPreview && document.querySelector("[data-tooltip-unit-id]:hover"))) return;
+          (hoveredPreview &&
+            document.querySelector("[data-tooltip-unit-id]:hover"))
+        )
+          return;
         e.preventDefault();
         // Ctrl + Key = Remove (Right Click Logic with Ctrl)
         // Key = Add (Left Click Logic)
@@ -538,8 +621,17 @@ function App() {
 
     window.addEventListener("keydown", handleGlobalKeyDown);
     return () => window.removeEventListener("keydown", handleGlobalKeyDown);
-  }, [getUnitIdByKey, getActionIdByKey, handleUnitClick, unitsMap, overlayStore,
-    isShortcutsModalOpen, noticeVersion, currentVersion, teamVisibility]);
+  }, [
+    getUnitIdByKey,
+    getActionIdByKey,
+    handleUnitClick,
+    unitsMap,
+    overlayStore,
+    isShortcutsModalOpen,
+    noticeVersion,
+    currentVersion,
+    teamVisibility,
+  ]);
 
   const handleCountChange = useCallback((unitId: string, newCount: number) => {
     setInventory((prev) => ({
@@ -553,12 +645,22 @@ function App() {
   };
 
   // Memoize expensive computations
-  const visibleUnits = useMemo(() => filterUnitsByCapabilities(
-    data.units, capabilityFilters.selected, capabilityFilters.mode,
-  ), [data, capabilityFilters]);
-  const visibleUnitIds = useMemo(() => capabilityFilters.selected.length
-    ? new Set(visibleUnits.map((unit) => unit.id)) : undefined,
-  [visibleUnits, capabilityFilters.selected.length]);
+  const visibleUnits = useMemo(
+    () =>
+      filterUnitsByCapabilities(
+        data.units,
+        capabilityFilters.selected,
+        capabilityFilters.mode,
+      ),
+    [data, capabilityFilters],
+  );
+  const visibleUnitIds = useMemo(
+    () =>
+      capabilityFilters.selected.length
+        ? new Set(visibleUnits.map((unit) => unit.id))
+        : undefined,
+    [visibleUnits, capabilityFilters.selected.length],
+  );
 
   const unitsByRarity = useMemo(() => {
     if (!data) return {};
@@ -573,335 +675,376 @@ function App() {
 
   return (
     <CommunityRolePreferencesContext.Provider value={communityRolePreferences}>
-    <div className="container">
-      <UnitOverlays store={overlayStore} unitsMap={unitsMap} inventory={inventory} bans={bans}
-        isWispEnabled={isWispEnabled} isTooltipEnabled={isTooltipEnabled}
-        isShiftPressed={isShiftPressed} visibleUnitIds={visibleUnitIds} />
-      {noticeVersion && !isHelpOpen && (
-        <NewVersionModal currentVersion={currentVersion} latestVersion={noticeVersion}
-          onDismiss={() => setNoticeVersion(null)}
-          onUseLatest={() => handleVersionChange(noticeVersion)} />
-      )}
-      {notification && (
-        <div
-          style={{
-            position: "fixed",
-            top: "20px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            backgroundColor:
-              notification.type === "success"
-                ? "rgba(76, 175, 80, 0.9)"
-                : notification.type === "error"
-                  ? "rgba(244, 67, 54, 0.9)"
-                  : notification.type === "warning"
-                    ? "rgba(255, 152, 0, 0.9)"
-                    : "rgba(33, 150, 243, 0.9)",
-            color: "white",
-            padding: "10px 20px",
-            borderRadius: "5px",
-            zIndex: 1000,
-            pointerEvents: "none",
-            fontWeight: "500",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
-          }}
-        >
-          {notification.message}
-        </div>
-      )}
-
-      {selectedUnitForTree && (
-        <RecipeTreeModal
-          unitId={selectedUnitForTree}
+      <div className="container">
+        <UnitOverlays
+          store={overlayStore}
           unitsMap={unitsMap}
           inventory={inventory}
-          onClose={() => setSelectedUnitForTree(null)}
+          bans={bans}
+          isWispEnabled={isWispEnabled}
+          isTooltipEnabled={isTooltipEnabled}
+          isShiftPressed={isShiftPressed}
+          visibleUnitIds={visibleUnitIds}
         />
-      )}
-
-      <ShortcutSettingsModal
-        isOpen={isShortcutsModalOpen}
-        onClose={() => setIsShortcutsModalOpen(false)}
-        unitShortcuts={unitShortcuts}
-        globalShortcuts={globalShortcuts}
-        setUnitShortcut={setUnitShortcut}
-        setGlobalShortcut={setGlobalShortcut}
-        removeUnitShortcut={removeUnitShortcut}
-        removeGlobalShortcut={removeGlobalShortcut}
-        resetShortcuts={resetShortcuts}
-        unitsMap={unitsMap}
-      />
-
-      <TeamStatsPanel key={currentVersion} dataset={currentVersion} units={unitsMap} inventory={inventory}
-        bans={bans} allowWisp={isWispEnabled}
-        visible={teamVisibility[currentVersion] ?? localStorage.getItem(`ord_team_stats_visible:${currentVersion}`) !== "false"}
-        onRecipe={overlayStore.showRecipe} onHoverChange={overlayStore.hover} />
-      {showCapabilityFilters && (
-        <CapabilityFilters
-          units={data.units}
-          preferences={capabilityFilters}
-          resultCount={visibleUnits.length}
-          onChange={(preferences) => {
-            overlayStore.clear();
-            setCapabilityFilters(preferences);
-          }}
-        />
-      )}
-      <main className="dashboard">
-        {/* Column 1: Options + Common + Uncommon + Random */}
-        <div className="column">
-          <OptionsPanel
-            isHelpOpen={isHelpOpen}
-            onHelpOpenChange={setIsHelpOpen}
-            showStoryBadges={showStoryBadges}
-            showBurgessBadges={showBurgessBadges}
-            onToggleStoryBadges={() => setShowStoryBadges((previous) => !previous)}
-            onToggleBurgessBadges={() => setShowBurgessBadges((previous) => !previous)}
-            globalShortcuts={globalShortcuts}
-            showTeamStats={teamVisibility[currentVersion] ?? localStorage.getItem(`ord_team_stats_visible:${currentVersion}`) !== "false"}
-            onToggleTeamStats={() => {
-              const next = !(teamVisibility[currentVersion] ?? localStorage.getItem(`ord_team_stats_visible:${currentVersion}`) !== "false");
-              localStorage.setItem(`ord_team_stats_visible:${currentVersion}`, String(next));
-              setTeamVisibility((previous) => ({ ...previous, [currentVersion]: next }));
-            }}
-            showCapabilityFilters={showCapabilityFilters}
-            activeFilterCount={capabilityFilters.selected.length}
-            onToggleFilter={() => {
-              overlayStore.clear();
-              setShowCapabilityFilters((previous) => !previous);
-            }}
-            isBanMode={isBanMode}
-            onToggleBanMode={() => setIsBanMode(!isBanMode)}
-            onReset={() => {
-              if (confirm("Reset inventory and bans?")) {
-                setInventory({});
-                setBans(new Set());
-              }
-            }}
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            uiSize={uiSize}
-            onUiSizeChange={setUiSize}
-            isTooltipEnabled={isTooltipEnabled}
-            onToggleTooltip={() => setIsTooltipEnabled(!isTooltipEnabled)}
-            isWispEnabled={isWispEnabled}
-            onToggleWisp={() => setIsWispEnabled(!isWispEnabled)}
-            removeSubGroup={removeSubGroup}
-            onToggleRemoveSubGroup={() => setRemoveSubGroup(!removeSubGroup)}
-            sortByAlphabetical={sortByAlphabetical}
-            onToggleSortByAlphabetical={() =>
-              setSortByAlphabetical(!sortByAlphabetical)
-            }
-            showRecipeButtons={showRecipeButtons}
-            onToggleRecipeButtons={() =>
-              setShowRecipeButtons(!showRecipeButtons)
-            }
-            versions={versions}
+        {noticeVersion && !isHelpOpen && (
+          <NewVersionModal
             currentVersion={currentVersion}
-            onVersionChange={handleVersionChange}
-            onExport={handleExportData}
-            onImport={handleImportData}
-            onOpenShortcuts={() => setIsShortcutsModalOpen(true)}
+            latestVersion={noticeVersion}
+            onDismiss={() => setNoticeVersion(null)}
+            onUseLatest={() => handleVersionChange(noticeVersion)}
           />
-          {unitsByRarity["Common"] && (
-            <UnitGroup
-              title="Common"
-              units={unitsByRarity["Common"]}
-              visibleUnitIds={visibleUnitIds}
-              inventory={inventory}
-              effectiveBans={effectiveBans}
-              onUnitClick={handleUnitClick}
-              onCountChange={handleCountChange}
-              removeSubGroup={removeSubGroup}
-              sortByAlphabetical={false}
-              showRecipeButtons={showRecipeButtons}
-              unitShortcuts={unitShortcuts}
-              onHoverChange={overlayStore.hover}
-              onShowRecipe={overlayStore.showRecipe}
-              details={dashboardDetails}
-            />
-          )}
-          {["Uncommon", "Random"].map(
-            (rarity) =>
-              unitsByRarity[rarity] && (
-                <UnitGroup
-                  key={rarity}
-                  title={rarity}
-                  units={unitsByRarity[rarity]}
-                  visibleUnitIds={visibleUnitIds}
-                  inventory={inventory}
-                  effectiveBans={effectiveBans}
-                  onUnitClick={handleUnitClick}
-                  onCountChange={handleCountChange}
-                  removeSubGroup={removeSubGroup}
-                  sortByAlphabetical={sortByAlphabetical}
-                  showRecipeButtons={showRecipeButtons}
-                  unitShortcuts={unitShortcuts}
-                  onHoverChange={overlayStore.hover}
-                  onShowRecipe={overlayStore.showRecipe}
-                  details={dashboardDetails}
-                />
-              ),
-          )}
-        </div>
+        )}
+        {notification && (
+          <div
+            style={{
+              position: "fixed",
+              top: "20px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              backgroundColor:
+                notification.type === "success"
+                  ? "rgba(76, 175, 80, 0.9)"
+                  : notification.type === "error"
+                    ? "rgba(244, 67, 54, 0.9)"
+                    : notification.type === "warning"
+                      ? "rgba(255, 152, 0, 0.9)"
+                      : "rgba(33, 150, 243, 0.9)",
+              color: "white",
+              padding: "10px 20px",
+              borderRadius: "5px",
+              zIndex: 1000,
+              pointerEvents: "none",
+              fontWeight: "500",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
+            }}
+          >
+            {notification.message}
+          </div>
+        )}
 
-        {/* Column 2: Special + Combination Item + Other */}
-        <div className="column">
-          {["Special", "Combination Item", "Other", "Bonus Units"].map(
-            (rarity) =>
-              unitsByRarity[rarity] && (
-                <UnitGroup
-                  key={rarity}
-                  title={rarity}
-                  units={unitsByRarity[rarity]}
-                  visibleUnitIds={visibleUnitIds}
-                  inventory={inventory}
-                  effectiveBans={effectiveBans}
-                  onUnitClick={handleUnitClick}
-                  onCountChange={handleCountChange}
-                  removeSubGroup={removeSubGroup}
-                  sortByAlphabetical={sortByAlphabetical}
-                  showRecipeButtons={showRecipeButtons}
-                  unitShortcuts={unitShortcuts}
-                  onHoverChange={overlayStore.hover}
-                  onShowRecipe={overlayStore.showRecipe}
-                  details={dashboardDetails}
-                />
-              ),
-          )}
-        </div>
+        {selectedUnitForTree && (
+          <RecipeTreeModal
+            unitId={selectedUnitForTree}
+            unitsMap={unitsMap}
+            inventory={inventory}
+            onClose={() => setSelectedUnitForTree(null)}
+          />
+        )}
 
-        {/* Column 3: Rare */}
-        <div className="column">
-          {unitsByRarity["Rare"] && (
-            <UnitGroup
-              title="Rare"
-              units={unitsByRarity["Rare"]}
-              visibleUnitIds={visibleUnitIds}
-              inventory={inventory}
-              effectiveBans={effectiveBans}
-              onUnitClick={handleUnitClick}
-              onCountChange={handleCountChange}
+        <ShortcutSettingsModal
+          isOpen={isShortcutsModalOpen}
+          onClose={() => setIsShortcutsModalOpen(false)}
+          unitShortcuts={unitShortcuts}
+          globalShortcuts={globalShortcuts}
+          setUnitShortcut={setUnitShortcut}
+          setGlobalShortcut={setGlobalShortcut}
+          removeUnitShortcut={removeUnitShortcut}
+          removeGlobalShortcut={removeGlobalShortcut}
+          resetShortcuts={resetShortcuts}
+          unitsMap={unitsMap}
+        />
+
+        <TeamStatsPanel
+          key={currentVersion}
+          dataset={currentVersion}
+          units={unitsMap}
+          inventory={inventory}
+          bans={bans}
+          allowWisp={isWispEnabled}
+          visible={
+            teamVisibility[currentVersion] ??
+            localStorage.getItem(`ord_team_stats_visible:${currentVersion}`) !==
+              "false"
+          }
+          onRecipe={overlayStore.showRecipe}
+          onHoverChange={overlayStore.hover}
+        />
+        {showCapabilityFilters && (
+          <CapabilityFilters
+            units={data.units}
+            preferences={capabilityFilters}
+            resultCount={visibleUnits.length}
+            onChange={(preferences) => {
+              overlayStore.clear();
+              setCapabilityFilters(preferences);
+            }}
+          />
+        )}
+        <main className="dashboard">
+          {/* Column 1: Options + Common + Uncommon + Random */}
+          <div className="column">
+            <OptionsPanel
+              isHelpOpen={isHelpOpen}
+              onHelpOpenChange={setIsHelpOpen}
+              showStoryBadges={showStoryBadges}
+              showBurgessBadges={showBurgessBadges}
+              onToggleStoryBadges={() =>
+                setShowStoryBadges((previous) => !previous)
+              }
+              onToggleBurgessBadges={() =>
+                setShowBurgessBadges((previous) => !previous)
+              }
+              globalShortcuts={globalShortcuts}
+              showTeamStats={
+                teamVisibility[currentVersion] ??
+                localStorage.getItem(
+                  `ord_team_stats_visible:${currentVersion}`,
+                ) !== "false"
+              }
+              onToggleTeamStats={() => {
+                const next = !(
+                  teamVisibility[currentVersion] ??
+                  localStorage.getItem(
+                    `ord_team_stats_visible:${currentVersion}`,
+                  ) !== "false"
+                );
+                localStorage.setItem(
+                  `ord_team_stats_visible:${currentVersion}`,
+                  String(next),
+                );
+                setTeamVisibility((previous) => ({
+                  ...previous,
+                  [currentVersion]: next,
+                }));
+              }}
+              showCapabilityFilters={showCapabilityFilters}
+              activeFilterCount={capabilityFilters.selected.length}
+              onToggleFilter={() => {
+                overlayStore.clear();
+                setShowCapabilityFilters((previous) => !previous);
+              }}
+              isBanMode={isBanMode}
+              onToggleBanMode={() => setIsBanMode(!isBanMode)}
+              onReset={() => {
+                if (confirm("Reset inventory and bans?")) {
+                  setInventory({});
+                  setBans(new Set());
+                }
+              }}
+              theme={theme}
+              onToggleTheme={toggleTheme}
+              uiSize={uiSize}
+              onUiSizeChange={setUiSize}
+              isTooltipEnabled={isTooltipEnabled}
+              onToggleTooltip={() => setIsTooltipEnabled(!isTooltipEnabled)}
+              isWispEnabled={isWispEnabled}
+              onToggleWisp={() => setIsWispEnabled(!isWispEnabled)}
               removeSubGroup={removeSubGroup}
+              onToggleRemoveSubGroup={() => setRemoveSubGroup(!removeSubGroup)}
               sortByAlphabetical={sortByAlphabetical}
+              onToggleSortByAlphabetical={() =>
+                setSortByAlphabetical(!sortByAlphabetical)
+              }
               showRecipeButtons={showRecipeButtons}
-              unitShortcuts={unitShortcuts}
-              onHoverChange={overlayStore.hover}
-              onShowRecipe={overlayStore.showRecipe}
-              details={dashboardDetails}
+              onToggleRecipeButtons={() =>
+                setShowRecipeButtons(!showRecipeButtons)
+              }
+              versions={versions}
+              currentVersion={currentVersion}
+              onVersionChange={handleVersionChange}
+              onExport={handleExportData}
+              onImport={handleImportData}
+              onOpenShortcuts={() => setIsShortcutsModalOpen(true)}
             />
-          )}
-        </div>
+            {unitsByRarity["Common"] && (
+              <UnitGroup
+                title="Common"
+                units={unitsByRarity["Common"]}
+                visibleUnitIds={visibleUnitIds}
+                inventory={inventory}
+                effectiveBans={effectiveBans}
+                onUnitClick={handleUnitClick}
+                onCountChange={handleCountChange}
+                removeSubGroup={removeSubGroup}
+                sortByAlphabetical={false}
+                showRecipeButtons={showRecipeButtons}
+                unitShortcuts={unitShortcuts}
+                onHoverChange={overlayStore.hover}
+                onShowRecipe={overlayStore.showRecipe}
+                details={dashboardDetails}
+              />
+            )}
+            {["Uncommon", "Random", "Bonus Units"].map(
+              (rarity) =>
+                unitsByRarity[rarity] && (
+                  <UnitGroup
+                    key={rarity}
+                    title={rarity}
+                    units={unitsByRarity[rarity]}
+                    visibleUnitIds={visibleUnitIds}
+                    inventory={inventory}
+                    effectiveBans={effectiveBans}
+                    onUnitClick={handleUnitClick}
+                    onCountChange={handleCountChange}
+                    removeSubGroup={removeSubGroup}
+                    sortByAlphabetical={sortByAlphabetical}
+                    showRecipeButtons={showRecipeButtons}
+                    unitShortcuts={unitShortcuts}
+                    onHoverChange={overlayStore.hover}
+                    onShowRecipe={overlayStore.showRecipe}
+                    details={dashboardDetails}
+                  />
+                ),
+            )}
+          </div>
 
-        {/* Column 4: Legendary */}
-        <div className="column">
-          {unitsByRarity["Legendary"] && (
-            <UnitGroup
-              title="Legendary"
-              units={unitsByRarity["Legendary"]}
-              visibleUnitIds={visibleUnitIds}
-              inventory={inventory}
-              effectiveBans={effectiveBans}
-              onUnitClick={handleUnitClick}
-              onCountChange={handleCountChange}
-              subGroupBy="subGroup"
-              removeSubGroup={removeSubGroup}
-              sortByAlphabetical={sortByAlphabetical}
-              showRecipeButtons={showRecipeButtons}
-              unitShortcuts={unitShortcuts}
-              onHoverChange={overlayStore.hover}
-              onShowRecipe={overlayStore.showRecipe}
-              details={dashboardDetails}
-            />
-          )}
-        </div>
+          {/* Column 2: Special + Combination Item + Other */}
+          <div className="column">
+            {["Special", "Combination Item", "Other"].map(
+              (rarity) =>
+                unitsByRarity[rarity] && (
+                  <UnitGroup
+                    key={rarity}
+                    title={rarity}
+                    units={unitsByRarity[rarity]}
+                    visibleUnitIds={visibleUnitIds}
+                    inventory={inventory}
+                    effectiveBans={effectiveBans}
+                    onUnitClick={handleUnitClick}
+                    onCountChange={handleCountChange}
+                    removeSubGroup={removeSubGroup}
+                    sortByAlphabetical={sortByAlphabetical}
+                    showRecipeButtons={showRecipeButtons}
+                    unitShortcuts={unitShortcuts}
+                    onHoverChange={overlayStore.hover}
+                    onShowRecipe={overlayStore.showRecipe}
+                    details={dashboardDetails}
+                  />
+                ),
+            )}
+          </div>
 
-        {/* Column 5: Hidden + Distortion + Alternate + Seraphim */}
-        <div className="column">
-          {["Hidden", "Distortion", "Alternate", "Seraphim"].map(
-            (rarity) =>
-              unitsByRarity[rarity] && (
-                <UnitGroup
-                  key={rarity}
-                  title={rarity}
-                  units={unitsByRarity[rarity]}
-                  visibleUnitIds={visibleUnitIds}
-                  inventory={inventory}
-                  effectiveBans={effectiveBans}
-                  onUnitClick={handleUnitClick}
-                  onCountChange={handleCountChange}
-                  subGroupBy={
-                    rarity === "Alternate" || rarity === "Seraphim"
-                      ? undefined
-                      : "subGroup"
-                  }
-                  removeSubGroup={removeSubGroup}
-                  sortByAlphabetical={sortByAlphabetical}
-                  showRecipeButtons={showRecipeButtons}
-                  unitShortcuts={unitShortcuts}
-                  onHoverChange={overlayStore.hover}
-                  onShowRecipe={overlayStore.showRecipe}
-                  details={dashboardDetails}
-                />
-              ),
-          )}
-        </div>
+          {/* Column 3: Rare */}
+          <div className="column">
+            {unitsByRarity["Rare"] && (
+              <UnitGroup
+                title="Rare"
+                units={unitsByRarity["Rare"]}
+                visibleUnitIds={visibleUnitIds}
+                inventory={inventory}
+                effectiveBans={effectiveBans}
+                onUnitClick={handleUnitClick}
+                onCountChange={handleCountChange}
+                removeSubGroup={removeSubGroup}
+                sortByAlphabetical={sortByAlphabetical}
+                showRecipeButtons={showRecipeButtons}
+                unitShortcuts={unitShortcuts}
+                onHoverChange={overlayStore.hover}
+                onShowRecipe={overlayStore.showRecipe}
+                details={dashboardDetails}
+              />
+            )}
+          </div>
 
-        {/* Column 6: Transcendence + Limited */}
-        <div className="column">
-          {["Transcendence", "Limited"].map(
-            (rarity) =>
-              unitsByRarity[rarity] && (
-                <UnitGroup
-                  key={rarity}
-                  title={rarity}
-                  units={unitsByRarity[rarity]}
-                  visibleUnitIds={visibleUnitIds}
-                  inventory={inventory}
-                  effectiveBans={effectiveBans}
-                  onUnitClick={handleUnitClick}
-                  onCountChange={handleCountChange}
-                  subGroupBy="subGroup"
-                  removeSubGroup={removeSubGroup}
-                  sortByAlphabetical={sortByAlphabetical}
-                  showRecipeButtons={showRecipeButtons}
-                  unitShortcuts={unitShortcuts}
-                  onHoverChange={overlayStore.hover}
-                  onShowRecipe={overlayStore.showRecipe}
-                  details={dashboardDetails}
-                />
-              ),
-          )}
-        </div>
+          {/* Column 4: Legendary */}
+          <div className="column">
+            {unitsByRarity["Legendary"] && (
+              <UnitGroup
+                title="Legendary"
+                units={unitsByRarity["Legendary"]}
+                visibleUnitIds={visibleUnitIds}
+                inventory={inventory}
+                effectiveBans={effectiveBans}
+                onUnitClick={handleUnitClick}
+                onCountChange={handleCountChange}
+                subGroupBy="subGroup"
+                removeSubGroup={removeSubGroup}
+                sortByAlphabetical={sortByAlphabetical}
+                showRecipeButtons={showRecipeButtons}
+                unitShortcuts={unitShortcuts}
+                onHoverChange={overlayStore.hover}
+                onShowRecipe={overlayStore.showRecipe}
+                details={dashboardDetails}
+              />
+            )}
+          </div>
 
-        {/* Column 7: Immortal + Eternal + Mystic */}
-        <div className="column">
-          {["Immortal", "Eternal", "Mystic"].map(
-            (rarity) =>
-              unitsByRarity[rarity] && (
-                <UnitGroup
-                  key={rarity}
-                  title={rarity}
-                  units={unitsByRarity[rarity]}
-                  visibleUnitIds={visibleUnitIds}
-                  inventory={inventory}
-                  effectiveBans={effectiveBans}
-                  onUnitClick={handleUnitClick}
-                  onCountChange={handleCountChange}
-                  subGroupBy="subGroup"
-                  removeSubGroup={removeSubGroup}
-                  sortByAlphabetical={sortByAlphabetical}
-                  showRecipeButtons={showRecipeButtons}
-                  unitShortcuts={unitShortcuts}
-                  onHoverChange={overlayStore.hover}
-                  onShowRecipe={overlayStore.showRecipe}
-                  details={dashboardDetails}
-                />
-              ),
-          )}
-        </div>
-      </main>
-    </div>
+          {/* Column 5: Hidden + Distortion + Alternate + Seraphim */}
+          <div className="column">
+            {["Hidden", "Distortion", "Alternate", "Seraphim"].map(
+              (rarity) =>
+                unitsByRarity[rarity] && (
+                  <UnitGroup
+                    key={rarity}
+                    title={rarity}
+                    units={unitsByRarity[rarity]}
+                    visibleUnitIds={visibleUnitIds}
+                    inventory={inventory}
+                    effectiveBans={effectiveBans}
+                    onUnitClick={handleUnitClick}
+                    onCountChange={handleCountChange}
+                    subGroupBy={
+                      rarity === "Alternate" || rarity === "Seraphim"
+                        ? undefined
+                        : "subGroup"
+                    }
+                    removeSubGroup={removeSubGroup}
+                    sortByAlphabetical={sortByAlphabetical}
+                    showRecipeButtons={showRecipeButtons}
+                    unitShortcuts={unitShortcuts}
+                    onHoverChange={overlayStore.hover}
+                    onShowRecipe={overlayStore.showRecipe}
+                    details={dashboardDetails}
+                  />
+                ),
+            )}
+          </div>
+
+          {/* Column 6: Transcendence + Limited */}
+          <div className="column">
+            {["Transcendence", "Limited"].map(
+              (rarity) =>
+                unitsByRarity[rarity] && (
+                  <UnitGroup
+                    key={rarity}
+                    title={rarity}
+                    units={unitsByRarity[rarity]}
+                    visibleUnitIds={visibleUnitIds}
+                    inventory={inventory}
+                    effectiveBans={effectiveBans}
+                    onUnitClick={handleUnitClick}
+                    onCountChange={handleCountChange}
+                    subGroupBy="subGroup"
+                    removeSubGroup={removeSubGroup}
+                    sortByAlphabetical={sortByAlphabetical}
+                    showRecipeButtons={showRecipeButtons}
+                    unitShortcuts={unitShortcuts}
+                    onHoverChange={overlayStore.hover}
+                    onShowRecipe={overlayStore.showRecipe}
+                    details={dashboardDetails}
+                  />
+                ),
+            )}
+          </div>
+
+          {/* Column 7: Immortal + Eternal + Mystic */}
+          <div className="column">
+            {["Immortal", "Eternal", "Mystic"].map(
+              (rarity) =>
+                unitsByRarity[rarity] && (
+                  <UnitGroup
+                    key={rarity}
+                    title={rarity}
+                    units={unitsByRarity[rarity]}
+                    visibleUnitIds={visibleUnitIds}
+                    inventory={inventory}
+                    effectiveBans={effectiveBans}
+                    onUnitClick={handleUnitClick}
+                    onCountChange={handleCountChange}
+                    subGroupBy="subGroup"
+                    removeSubGroup={removeSubGroup}
+                    sortByAlphabetical={sortByAlphabetical}
+                    showRecipeButtons={showRecipeButtons}
+                    unitShortcuts={unitShortcuts}
+                    onHoverChange={overlayStore.hover}
+                    onShowRecipe={overlayStore.showRecipe}
+                    details={dashboardDetails}
+                  />
+                ),
+            )}
+          </div>
+        </main>
+      </div>
     </CommunityRolePreferencesContext.Provider>
   );
 }
