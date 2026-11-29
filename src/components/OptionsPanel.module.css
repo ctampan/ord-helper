@@ -44,6 +44,8 @@
 .buttonLabel { max-width: 100%; font: calc(10px * var(--config-scale))/1.1 Arial, sans-serif; white-space: nowrap; }
 .buttonStatus { max-width: 100%; font: calc(9px * var(--config-scale))/1.1 Arial, sans-serif; color: var(--text-secondary); white-space: nowrap; }
 .iconBtn:hover { background: var(--card-hover); border-color: var(--border-color); }
+.iconBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+.iconBtn:disabled:hover { background: var(--bg-card); border-color: transparent; }
 .iconBtn:active { background: var(--bg-input); }
 .iconBtn.active { border-color: var(--accent-color); }
 .iconBtn.active > svg:not([data-role-icon]) { color: var(--accent-color); }

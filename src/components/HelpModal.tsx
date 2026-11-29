@@ -97,6 +97,15 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
           </section>
 
           <section>
+            <h3><Icon name="back" /> Undo &amp; Redo</h3>
+            <p>
+              Use the Undo and Redo buttons in Config, or press Ctrl+Z to undo
+              and Ctrl+Shift+Z or Ctrl+Y to redo inventory and ban changes.
+              Reset clears the history.
+            </p>
+          </section>
+
+          <section>
             <h3>Status Colors</h3>
             <ul>
               <li>
@@ -203,6 +212,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
               </li>
               <li>
                 <strong><Icon name="reset" /> Reset:</strong> Clear all inventory and bans.
+                This also clears undo/redo history.
               </li>
             </ul>
           </section>

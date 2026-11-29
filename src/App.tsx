@@ -4,6 +4,7 @@ import {
   useMemo,
   useCallback,
   useDeferredValue,
+  useRef,
 } from "react";
 import type { Data, Inventory, Bans, Unit } from "./logic/combination";
 import { consumeMaterials, getEffectiveBans } from "./logic/combination";
@@ -38,6 +39,8 @@ import { STORY_BADGES_KEY, BURGESS_BADGES_KEY } from "./logic/communityRoles";
 import { CommunityRolePreferencesContext } from "./logic/communityRolePreferences";
 import "./index.css";
 import "./App.css";
+
+const HISTORY_LIMIT = 100;
 
 function App() {
   const [initialLoad] = useState(() =>
@@ -88,6 +91,81 @@ function App() {
       ? retainValidState(initialLoad.data, {}, previous).bans
       : previous;
   });
+  const inventoryRef = useRef(inventory);
+  const bansRef = useRef(bans);
+  const [history, setHistory] = useState<{
+    past: Array<{ inventory: Inventory; bans: Bans }>;
+    future: Array<{ inventory: Inventory; bans: Bans }>;
+  }>({ past: [], future: [] });
+
+  const rememberCurrentState = useCallback(() => {
+    const snapshot = {
+      inventory: inventoryRef.current,
+      bans: new Set(bansRef.current),
+    };
+    setHistory((current) => ({
+      past: [...current.past, snapshot].slice(-HISTORY_LIMIT),
+      future: [],
+    }));
+  }, []);
+
+  const updateInventory = useCallback((update: (current: Inventory) => Inventory) => {
+    const current = inventoryRef.current;
+    const next = update(current);
+    if (next === current) return;
+    rememberCurrentState();
+    inventoryRef.current = next;
+    setInventory(next);
+  }, [rememberCurrentState]);
+
+  const updateBans = useCallback((update: (current: Bans) => Bans) => {
+    const current = bansRef.current;
+    const next = update(current);
+    if (next === current) return;
+    rememberCurrentState();
+    bansRef.current = next;
+    setBans(next);
+  }, [rememberCurrentState]);
+
+  const replacePlannerState = useCallback((nextInventory: Inventory, nextBans: Bans) => {
+    inventoryRef.current = nextInventory;
+    bansRef.current = nextBans;
+    setInventory(nextInventory);
+    setBans(nextBans);
+    setHistory({ past: [], future: [] });
+  }, []);
+
+  const undo = useCallback(() => {
+    const previous = history.past.at(-1);
+    if (!previous) return;
+    const current = { inventory: inventoryRef.current, bans: new Set(bansRef.current) };
+    inventoryRef.current = previous.inventory;
+    bansRef.current = new Set(previous.bans);
+    setInventory(previous.inventory);
+    setBans(new Set(previous.bans));
+    setHistory((state) => ({
+      past: state.past.slice(0, -1),
+      future: [...state.future, current].slice(-HISTORY_LIMIT),
+    }));
+  }, [history.past]);
+
+  const redo = useCallback(() => {
+    const next = history.future.at(-1);
+    if (!next) return;
+    const current = { inventory: inventoryRef.current, bans: new Set(bansRef.current) };
+    inventoryRef.current = next.inventory;
+    bansRef.current = new Set(next.bans);
+    setInventory(next.inventory);
+    setBans(new Set(next.bans));
+    setHistory((state) => ({
+      past: [...state.past, current].slice(-HISTORY_LIMIT),
+      future: state.future.slice(0, -1),
+    }));
+  }, [history.future]);
+
+  const resetPlanner = useCallback(() => {
+    replacePlannerState({}, new Set());
+  }, [replacePlannerState]);
   const [isBanMode, setIsBanMode] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     return (localStorage.getItem("ord_theme") as "dark" | "light") || "dark";
@@ -282,11 +360,10 @@ function App() {
     setCurrentVersion(loaded.version);
     setSelectedUnitForTree(null);
     overlayStore.clear();
-    setInventory(
-      (previous) =>
-        retainValidState(loaded.data, previous, new Set()).inventory,
+    replacePlannerState(
+      retainValidState(loaded.data, inventoryRef.current, new Set()).inventory,
+      retainValidState(loaded.data, {}, bansRef.current).bans,
     );
-    setBans((previous) => retainValidState(loaded.data, {}, previous).bans);
   };
 
   const [uiSize, setUiSize] = useState<number>(() => {
@@ -365,6 +442,7 @@ function App() {
         setData(importedData);
         setSelectedUnitForTree(null);
         overlayStore.clear();
+        replacePlannerState(inventoryRef.current, bansRef.current);
         showNotification("Game Data imported!", "success");
       } catch (err) {
         console.error("Failed to import data:", err);
@@ -412,7 +490,7 @@ function App() {
 
       // Handle Ban Mode: Toggling bans takes precedence over other interactions.
       if (isBanMode) {
-        setBans((prev) => {
+        updateBans((prev) => {
           const newBans = new Set(prev);
           if (newBans.has(unitId)) {
             newBans.delete(unitId);
@@ -441,7 +519,7 @@ function App() {
           // Ctrl + Right Click: Reduce quantity and refund recipe materials
           if (!data) return;
 
-          setInventory((prev) => {
+          updateInventory((prev) => {
             const currentCount = prev[unitId] || 0;
             if (currentCount <= 0) {
               showNotification("Cannot reduce: Count is 0", "warning");
@@ -472,7 +550,7 @@ function App() {
           if (!data) return;
 
           try {
-            setInventory((prev) => {
+            updateInventory((prev) => {
               try {
                 const newInventory = consumeMaterials(unitId, unitsMap, prev);
                 return newInventory;
@@ -496,7 +574,7 @@ function App() {
       } else {
         if (isCtrlPressed) {
           // Ctrl + Left Click: Simply reduce quantity without refunding
-          setInventory((prev) => {
+          updateInventory((prev) => {
             const newCount = Math.max(0, (prev[unitId] || 0) - 1);
             if (newCount === (prev[unitId] || 0)) {
               showNotification("Cannot reduce: Count is 0", "warning");
@@ -510,14 +588,14 @@ function App() {
           });
         } else {
           // Left click: Add unit to inventory
-          setInventory((prev) => ({
+          updateInventory((prev) => ({
             ...prev,
             [unitId]: (prev[unitId] || 0) + 1,
           }));
         }
       }
     },
-    [isBanMode, data, effectiveBans, unitsMap],
+    [isBanMode, data, effectiveBans, unitsMap, updateBans, updateInventory],
   );
 
   // Global Shortcut Listener
@@ -542,6 +620,18 @@ function App() {
       }
 
       const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+        if ((key === "z" && e.shiftKey) || key === "y") {
+          e.preventDefault();
+          redo();
+          return;
+        }
+        if (key === "z") {
+          e.preventDefault();
+          undo();
+          return;
+        }
+      }
 
       // Check for Global Shortcuts
       const actionId = getActionIdByKey(key);
@@ -588,8 +678,7 @@ function App() {
             break;
           case "RESET_INVENTORY":
             if (confirm("Reset inventory and bans?")) {
-              setInventory({});
-              setBans(new Set());
+              resetPlanner();
               showNotification("Inventory and bans reset", "success");
             }
             break;
@@ -631,14 +720,18 @@ function App() {
     noticeVersion,
     currentVersion,
     teamVisibility,
+    redo,
+    undo,
+    resetPlanner,
   ]);
 
   const handleCountChange = useCallback((unitId: string, newCount: number) => {
-    setInventory((prev) => ({
-      ...prev,
-      [unitId]: Math.max(0, newCount),
-    }));
-  }, []);
+    updateInventory((prev) => {
+      const count = Math.max(0, newCount);
+      if ((prev[unitId] || 0) === count) return prev;
+      return { ...prev, [unitId]: count };
+    });
+  }, [updateInventory]);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
@@ -817,8 +910,7 @@ function App() {
               onToggleBanMode={() => setIsBanMode(!isBanMode)}
               onReset={() => {
                 if (confirm("Reset inventory and bans?")) {
-                  setInventory({});
-                  setBans(new Set());
+                  resetPlanner();
                 }
               }}
               theme={theme}
@@ -845,6 +937,10 @@ function App() {
               onExport={handleExportData}
               onImport={handleImportData}
               onOpenShortcuts={() => setIsShortcutsModalOpen(true)}
+              canUndo={history.past.length > 0}
+              canRedo={history.future.length > 0}
+              onUndo={undo}
+              onRedo={redo}
             />
             {unitsByRarity["Common"] && (
               <UnitGroup

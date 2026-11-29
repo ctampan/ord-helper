@@ -126,6 +126,13 @@ export const ShortcutSettingsModal: React.FC<ShortcutSettingsModalProps> = ({
             </div>
           </div>
 
+          <div className={styles.section}>
+            <div className={styles.sectionTitle}>Undo &amp; Redo</div>
+            <p>Undo the latest inventory or ban change: <strong>Ctrl+Z</strong>.</p>
+            <p>Redo an undone change: <strong>Ctrl+Shift+Z</strong> or <strong>Ctrl+Y</strong>.</p>
+            <p>These shortcuts are fixed and are not configurable here. Reset clears the history.</p>
+          </div>
+
           {/* Unit Shortcuts */}
           <div className={styles.section}>
             <div className={styles.sectionTitle}>Unit Shortcuts</div>

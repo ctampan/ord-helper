@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 import roleColors from "./RoleColors.module.css";
 import {
-  ArrowDownTrayIcon, ArrowUpTrayIcon, ArrowUturnLeftIcon, ArrowsPointingOutIcon,
+  ArrowDownTrayIcon, ArrowUpTrayIcon, ArrowUturnLeftIcon, ArrowUturnRightIcon, ArrowsPointingOutIcon,
   Bars3BottomLeftIcon, BarsArrowDownIcon, BookOpenIcon, ChartBarIcon,
   ChevronDownIcon, ChevronRightIcon, ChevronUpIcon, EyeIcon, FolderIcon,
   FunnelIcon, HeartIcon, LockClosedIcon, LockOpenIcon, MagnifyingGlassIcon, FlagIcon,
@@ -29,7 +29,7 @@ const icons = {
   groups: FolderIcon, flat: Bars3BottomLeftIcon, sort: BarsArrowDownIcon,
   recipe: BookOpenIcon, export: ArrowDownTrayIcon, import: ArrowUpTrayIcon,
   reset: TrashIcon, help: QuestionMarkCircleIcon, close: XMarkIcon,
-  back: ArrowUturnLeftIcon, down: ChevronDownIcon, up: ChevronUpIcon,
+  back: ArrowUturnLeftIcon, redo: ArrowUturnRightIcon, down: ChevronDownIcon, up: ChevronUpIcon,
   right: ChevronRightIcon, search: MagnifyingGlassIcon, support: HeartIcon,
   collection: Squares2X2Icon,
   story: FlagIcon, burgess: DumbbellIcon,

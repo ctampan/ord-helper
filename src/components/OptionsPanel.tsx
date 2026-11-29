@@ -18,6 +18,10 @@ interface OptionsPanelProps {
   isBanMode: boolean;
   onToggleBanMode: () => void;
   onReset: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
   theme: "dark" | "light";
   onToggleTheme: () => void;
   uiSize: number;
@@ -56,6 +60,10 @@ export const OptionsPanel: React.FC<OptionsPanelProps> = ({
   isBanMode,
   onToggleBanMode,
   onReset,
+  canUndo,
+  canRedo,
+  onUndo,
+  onRedo,
   theme,
   onToggleTheme,
   uiSize,
@@ -165,6 +173,8 @@ export const OptionsPanel: React.FC<OptionsPanelProps> = ({
             onClick={onToggleBurgessBadges} title="Show Burgess badges" />
           <ConfigButton icon="export" label="Export" onClick={onExport} title="Export Game Version" />
           <ConfigButton icon="import" label="Import" onClick={() => fileInputRef.current?.click()} title="Import Game Version" />
+          <ConfigButton icon="back" label="Undo" disabled={!canUndo} onClick={onUndo} title="Undo last action (Ctrl+Z)" />
+          <ConfigButton icon="redo" label="Redo" disabled={!canRedo} onClick={onRedo} title="Redo last undone action (Ctrl+Shift+Z or Ctrl+Y)" />
           <ConfigButton icon="reset" label="Reset" danger shortcut={globalShortcuts.RESET_INVENTORY}
             onClick={onReset} title="Reset Inventory & Bans" />
         </div>
