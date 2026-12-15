@@ -14,10 +14,10 @@ from map_skill_requirements import supplement_skills  # noqa: E402
 
 class TeamMetadataTests(unittest.TestCase):
     def fixture(self):
-        data = {"version": "2.323", "units": [{"id": "u", "rarity": "Rare", "capabilities": [
+        data = {"version": "2.331", "units": [{"id": "u", "rarity": "Rare", "capabilities": [
             {"category": "shield", "source": "ordsearch", "detail": "-5"}]}]}
         audit = {"units": {"u": {"objects": [{"rawId": "h001"}]}}}
-        snapshot = {"version": "2.323", "title": "2.323", "url": "fixture", "htmlSha256": "fixture", "guideStatus": "fixture",
+        snapshot = {"version": "2.331", "title": "2.331", "url": "fixture", "htmlSha256": "fixture", "guideStatus": "fixture",
                     "groups": [{"units": [{"id": "100h", "codes": ["100h"], "abilities": {"방어력 감소": 10}}]}]}
         return data, audit, snapshot
 
@@ -55,61 +55,68 @@ class TeamMetadataTests(unittest.TestCase):
 
     def test_complete_bundled_enrichment_is_idempotent_and_retains_audit_history(self):
         read = lambda path: json.loads((ROOT / path).read_text(encoding="utf8"))
-        data = read("public/data/2.323.json")
-        map_audit = read("docs/capability-map-audit-2.323.json")
-        audit = read("docs/capability-source-audit-2.323.json")
-        snapshot = read("scripts/data/tmo-2.323.json")
-        before = deepcopy((data, audit))
-        enrich_team_data(data, map_audit, audit, snapshot)
-        self.assertEqual((data, audit), before)
+        data = read("public/data/2.333.json")
+        map_audit = read("docs/capability-map-audit-2.333.json")
+        audit = read("docs/capability-source-audit-2.333.json")
+        snapshot = {"version": "2.333", "title": "2.333", "url": "fixture", "htmlSha256": "fixture",
+                    "groups": [], "guideStatus": "Unversioned helper adapter; no numeric replacements."}
+        armor = read("scripts/data/armor-stacking-2.333.json")
+        support = read("scripts/data/support-numeric-2.333.json")
+        enrich_team_data(data, map_audit, audit, snapshot, armor, support)
+        first = deepcopy((data, audit))
+        enrich_team_data(data, map_audit, audit, snapshot, armor, support)
+        self.assertEqual((data, audit), first)
 
     def test_skill_supplement_does_not_duplicate_conditions_with_team_metadata(self):
         read = lambda path: json.loads((ROOT / path).read_text(encoding="utf8"))
-        snapshot_path = ROOT / "ref/map-2.323.json"
+        snapshot_path = ROOT / "ref/map-2.333.json"
         if not snapshot_path.exists():
             self.skipTest("Optional extracted map snapshot is unavailable")
-        data = read("public/data/2.323.json")
+        data = read("public/data/2.333.json")
         before = deepcopy(data)
         supplement_skills(data, json.loads(snapshot_path.read_text(encoding="utf8")),
-            map_audit=read("docs/capability-map-audit-2.323.json"),
-            previous_audit=read("docs/capability-map-skills-2.323.json"),
-            original_notes=read("docs/capability-audit-2.323.json")["units"])
+            map_audit=read("docs/capability-map-audit-2.333.json"),
+            previous_audit=read("docs/capability-map-skills-2.333.json"),
+            original_notes=read("docs/capability-audit-2.333.json")["units"])
         self.assertEqual(data, before)
 
     def test_native_armor_rules_match_raw_map_and_regenerate_exactly(self):
-        path = ROOT / "ref/map-2.323.json"
+        path = ROOT / "ref/map-2.333.json"
         if not path.exists():
             self.skipTest("Optional extracted map snapshot is unavailable")
-        expected = json.loads((ROOT / "scripts/data/armor-stacking-2.323.json").read_text(encoding="utf8"))
+        data = json.loads((ROOT / "public/data/2.333.json").read_text(encoding="utf8"))
+        audit = json.loads((ROOT / "docs/capability-map-audit-2.333.json").read_text(encoding="utf8"))
+        expected = json.loads((ROOT / "scripts/data/armor-stacking-2.333.json").read_text(encoding="utf8"))
         with tempfile.TemporaryDirectory() as directory:
-            actual = extract_armor_snapshot(path, Path(directory) / "armor.json")
-        self.assertEqual(actual, expected)
-        self.assertEqual(len(actual["rules"]), 28)
+            actual = extract_armor_snapshot(path, Path(directory) / "armor.json", data, audit)
+        self.assertEqual(actual["rules"], expected["rules"])
+        self.assertEqual(len(actual["rules"]), 45)
         self.assertTrue(all(r["stacking"] == "once" for r in actual["rules"]))
-        self.assertEqual(len(actual["review"]["buffObjects"]), 24)
+        self.assertEqual(len(actual["review"]["buffObjects"]), 36)
         self.assertEqual(actual["review"]["movementSpeedBounds"], {"MinUnitSpeed": 89, "MaxUnitSpeed": 490})
         self.assertEqual({r["stackGroup"] for r in actual["review"]["sameBuffConflicts"]},
-                         {"armor-aura:B011", "armor-aura:B025", "armor-aura:B02B"})
+                         {"armor-aura:B011", "armor-aura:B01L", "armor-aura:B025", "armor-aura:B02I", "armor-aura:B02B"})
         rules = {r["unitId"]: r for r in actual["rules"]}
         self.assertNotEqual(rules["rare_sabo"]["stackGroup"], rules["hidden_sabo"]["stackGroup"])
         self.assertEqual(rules["hidden_sabo"]["stackGroup"], rules["transcendence_sabo"]["stackGroup"])
-        self.assertNotIn("legendary_rayleigh", rules)
+        self.assertIn("legendary_rayleigh", rules)
 
     def test_support_numeric_snapshot_regenerates_and_preserves_explicit_units_and_contexts(self):
-        path = ROOT / "ref/map-2.323.json"
+        path = ROOT / "ref/map-2.333.json"
         if not path.exists():
             self.skipTest("Optional extracted map snapshot is unavailable")
-        expected = json.loads((ROOT / "scripts/data/support-numeric-2.323.json").read_text(encoding="utf8"))
+        data = json.loads((ROOT / "public/data/2.333.json").read_text(encoding="utf8"))
+        audit = json.loads((ROOT / "docs/capability-map-audit-2.333.json").read_text(encoding="utf8"))
+        expected = json.loads((ROOT / "scripts/data/support-numeric-2.333.json").read_text(encoding="utf8"))
         with tempfile.TemporaryDirectory() as directory:
-            actual = extract_support_snapshot(path, Path(directory) / "support.json")
+            actual = extract_support_snapshot(path, Path(directory) / "support.json", data, audit)
         self.assertEqual(actual, expected)
         records = {(r["unitId"], r["category"]): r for r in actual["rules"]}
-        self.assertEqual(records["rare_chopper", "damageb"]["numeric"]["unit"], "%")
-        self.assertEqual(records["rare_sugar", "regen"]["numeric"]["unit"], "mana/s")
+        self.assertEqual(records["rare_chopper", "damageb"]["numeric"]["unit"], "points")
+        self.assertEqual(records["rare_sugar", "life"]["numeric"]["unit"], "HP/s")
         self.assertEqual(records["hidden_ivankov", "life"]["numeric"]["value"], 1)
         self.assertEqual(records["hidden_ivankov", "life"]["numeric"]["target"], "single")
-        self.assertEqual(records["legendary_dragon", "speedb"]["numeric"]["unit"], "%")
-        self.assertEqual(records["legendary_dragon", "slow"]["numeric"]["target"], "area")
+        self.assertEqual(records["hidden_mobydick", "slow"]["numeric"]["target"], "area")
 
 
 if __name__ == "__main__":

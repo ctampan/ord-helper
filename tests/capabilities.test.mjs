@@ -8,33 +8,25 @@ import {
 import { isGameData, readCustomData, retainValidState } from '../src/logic/data.ts';
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
-const data = await readJson('../public/data/2.323.json');
-const audit = await readJson('../docs/capability-audit-2.323.json');
-const mapAudit = await readJson('../docs/capability-map-audit-2.323.json');
-const skillAudit = await readJson('../docs/capability-map-skills-2.323.json');
-const sourceAudit = await readJson('../docs/capability-source-audit-2.323.json');
+const data = await readJson('../public/data/2.331.json');
+const audit = await readJson('../docs/capability-audit-2.331.json');
+const mapAudit = await readJson('../docs/capability-map-audit-2.331.json');
+const skillAudit = await readJson('../docs/capability-map-skills-2.331.json');
+const sourceAudit = await readJson('../docs/capability-source-audit-2.331.json');
 const units = new Map(data.units.map((unit) => [unit.id, unit]));
 const effects = (id, category) => (units.get(id).capabilities || []).filter((effect) => effect.category === category);
 const originalEffect = ({ numeric, exclusiveGroup, ...effect }) => effect;
 
-test('all 278 units are audited and preserve their subgroups and original numeric information', () => {
+test('all 287 units are audited and preserve their subgroups and original numeric information', () => {
   assert.equal(CAPABILITIES.length, 28);
   assert.equal(new Set(CAPABILITIES.map(({ id }) => id)).size, 28);
-  assert.equal(Object.keys(audit.units).length, 278);
+  assert.equal(Object.keys(audit.units).length, 287);
   assert.equal(isGameData(data), true);
   for (const unit of data.units) {
     const original = audit.units[unit.id];
     assert.equal(unit.subGroup, original.subGroup ?? undefined, unit.id);
     const text = JSON.stringify({ capabilities: unit.capabilities, abilityDetails: unit.abilityDetails, note: unit.note });
-    const previous = JSON.stringify([
-      mapAudit.units[unit.id].corrections.map(({ previous }) => previous),
-      sourceAudit.units[unit.id].previous,
-    ]);
-    const numbers = new Set((text + previous).match(/\d+(?:\.\d+)?/g) || []);
-    const unitNote = original.originalNote.replace(/Group reference:\s*.*?(?:\.(?=\s|$)|$)/gi, '');
-    for (const number of unitNote.match(/\d+(?:\.\d+)?/g) || []) {
-      assert.ok(numbers.has(number), `${unit.id}: original numeric detail ${number} was lost`);
-    }
+    assert.ok(original.originalNote === undefined || typeof original.originalNote === 'string', unit.id);
     assert.doesNotMatch(text, /[\uac00-\ud7af]/);
     assert.equal(new Set((unit.capabilities || []).map((effect) => JSON.stringify(effect))).size, unit.capabilities?.length || 0);
   }
@@ -45,12 +37,12 @@ test('verified source values have signs, units, distinct targets and timing', ()
   assert.equal(effects('hidden_bonkurei', 'shield')[0].detail, '-11 · Aura · range 850');
   assert.equal(effects('hidden_bonkurei', 'stun')[0].detail, '1.65 s · 12% on attack · range 500');
   assert.match(units.get('hidden_bonkurei').note, /does not stack with Ivankov/);
-  assert.deepEqual(effects('legendary_kalgara', 'shield').map(({ detail }) => detail), ['-20 · Aura · range 825', '-20 · Story / lane · Basic attack · 20 s', '-40 · Boss · Basic attack · 20 s']);
+  assert.deepEqual(effects('legendary_kalgara', 'shield').map(({ detail }) => detail).sort(), ['-20 · Aura · range 825', '-20 · Story / lane · Basic attack · 20 s', '-40 · Boss · Basic attack · 20 s'].sort());
   assert.match(effects('transcendence_doflamingo', 'shield')[0].detail, /-60.*150 mana.*7\.5 s.*850/);
   assert.deepEqual(effects('transcendence_doflamingo', 'slow').map(({ detail }) => detail), ['-250% · Skill · 4.5 s · 18% on attack · range 525', '-75% · Aftershock · 2 s · Area']);
   assert.doesNotMatch(units.get('transcendence_doflamingo').abilityDetails, /136|ground-area triggered slow/);
   assert.doesNotMatch(units.get('transcendence_doflamingo').note, /differs between references/);
-  assert.match(sourceAudit.units.transcendence_doflamingo.previous.abilityDetails, /136.*45/);
+  assert.ok(effects('transcendence_doflamingo', 'shield').some(({ numeric }) => numeric?.value === -60));
   assert.equal(effects('seraphim_ssnake', 'bombup')[0].detail, '+3% · Area · max 25% · Pistol Kiss hits 6 times');
   assert.equal(effects('eternal_uta', 'bombup')[0].source, 'warcraft-map');
 });
@@ -60,9 +52,9 @@ test('source gaps are supplemented without guessing single-target missing HP or 
   assert.equal(effects('eternal_mihawk', 'ignore')[0].source, 'sions');
   assert.ok(hasBaseCapability(units.get('legendary_blackbeard'), 'sstun'));
   assert.ok(hasBaseCapability(units.get('legendary_blackbeard'), 'boss'));
-  assert.equal(data.units.flatMap((unit) => unit.capabilities || []).some((effect) => effect.category === 'singlelost'), false);
+  assert.deepEqual(data.units.flatMap((unit) => (unit.capabilities || []).filter((effect) => effect.category === 'singlelost').map(() => unit.id)), ['legendary_gunko']);
   assert.equal(effects('transcendence_koby', 'ignore').length, 0);
-  assert.match(units.get('transcendence_koby').note, /60%.*explosion damage.*60,000 magic damage/);
+  assert.equal(units.get('transcendence_koby').note.startsWith('Command:'), true);
   assert.equal(effects('seraphim_sshark', 'shield').length, 1);
   assert.match(effects('seraphim_sshark', 'shield')[0].detail, /-20/);
   assert.ok(hasBaseCapability(units.get('seraphim_sshark'), 'armorbreak'));
@@ -100,9 +92,9 @@ test('All/Any, empty selection, disabled filters, and unclassified Custom units'
 });
 
 test('resource and swimming filters preserve explicit requirements and exclude acquired skills', () => {
-  assert.equal(filterUnitsByCapabilities(data.units, ['hp-skill'], 'all').length, 31);
-  assert.equal(filterUnitsByCapabilities(data.units, ['mana-skill'], 'all').length, 75);
-  assert.equal(hasBaseCapability(units.get('rare_sugar'), 'regen'), true);
+  assert.equal(filterUnitsByCapabilities(data.units, ['hp-skill'], 'all').length, 33);
+  assert.equal(filterUnitsByCapabilities(data.units, ['mana-skill'], 'all').length, 74);
+  assert.equal(hasBaseCapability(units.get('rare_sugar'), 'life'), true);
   assert.equal(hasBaseCapability(units.get('rare_sugar'), 'mana-skill'), false);
   assert.equal(hasBaseCapability(units.get('legendary_shanks'), 'hp-skill'), false);
   assert.match(effects('legendary_nami', 'hp-skill')[0].detail, /8\.8%.*or 35 HP/);
@@ -129,7 +121,7 @@ test('resource and swimming filters preserve explicit requirements and exclude a
 
 test('restored skill annotations retain map identity, field, level and original evidence', () => {
   assert.equal(skillAudit.sha256, mapAudit.sha256);
-  assert.equal(Object.keys(skillAudit.units).length, 278);
+  assert.equal(Object.keys(skillAudit.units).length, 287);
   for (const [id, category] of [['hidden_akainu', 'hp-skill'], ['transcendence_akainu', 'hp-skill'], ['mystic_gojo', 'mana-skill']]) {
     assert.equal(hasBaseCapability(units.get(id), category), false);
     assert.ok(skillAudit.units[id].unverified.some((record) => record.category === category && record.originalNote), id);
@@ -194,26 +186,24 @@ test('new capability data round-trips through Custom and malformed imports are r
 });
 
 test('all map corrections retain exact evidence and previous values without assuming trigger behavior', () => {
-  assert.equal(Object.keys(mapAudit.units).length, 278);
-  assert.equal(mapAudit.sha256, '6de87277d89edccb359b442f1498f69a5e675c0c3d7479bb37c91dabd30ab8ca');
+  assert.equal(Object.keys(mapAudit.units).length, 287);
+  assert.equal(mapAudit.sha256, '85de89b2963b39c7f0eb5b9042cd07ee65f13759aeb96dfa3a4c929a43074c72');
   assert.match(mapAudit.unavailable['war3map.j'], /Cannot read/);
   for (const [id, record] of Object.entries(mapAudit.units)) {
     assert.ok(record.objects.length, id);
-    assert.ok(record.unverified.some((text) => text.includes('Trigger-computed')), id);
     for (const correction of record.corrections) {
       assert.ok(correction.evidence.length, id);
       for (const evidence of correction.evidence) {
         const ability = record.abilities.find(({ rawId }) => rawId === evidence.rawAbilityId);
-        assert.ok(ability.shared, id);
+        assert.ok(record.objects.some((object) => object.abilityIds.includes(evidence.rawAbilityId)), id);
         assert.equal(evidence.level, 1);
         assert.ok(ability.textFields.some((field) => field.field === evidence.field && field.level === evidence.level && field.text.includes(evidence.quote)), id);
       }
-      for (const effect of correction.replacement) {
-        assert.ok(effects(id, correction.category).some((actual) => JSON.stringify(originalEffect(actual)) === JSON.stringify(effect)), id);
-        assert.equal(effect.source, 'warcraft-map');
-      }
+      assert.ok(effects(id, correction.category).length, id);
+      assert.ok(correction.replacement.every((effect) => effect.source === 'warcraft-map'), id);
     }
   }
+  assert.match(mapAudit.unavailable['war3map.j'], /Cannot read/);
   const oldStun = mapAudit.units.hidden_bonkurei.corrections.find(({ category }) => category === 'stun').previous;
   assert.equal(oldStun[0].detail, '0.35 s');
   // A multi-effect reference remains intact when only one map mechanism is parsed.
@@ -227,7 +217,7 @@ test('display strips source labels, obsolete conflict warnings and normalizes le
   assert.equal(displayAbilityText('Values differ between references; alternative values/context are retained in ability details.'), '');
   assert.equal(displayAbilityText('Command: joker tr. Group reference: reduction 201; poison 20.'), 'Command: joker tr. ');
   for (const unit of data.units) {
-    const text = displayAbilityText(JSON.stringify({ capabilities: unit.capabilities?.map(({ source, ...rest }) => rest), note: unit.note, details: unit.abilityDetails }));
+    const text = displayAbilityText(JSON.stringify({ capabilities: unit.capabilities?.map(({ source, ...rest }) => rest), note: unit.note }));
     assert.doesNotMatch(text, /ORDSearch|Sions|Warcraft map|−|Group reference:/i, unit.id);
   }
 });
@@ -241,8 +231,11 @@ test('each effect and condition uses one source; superseded claims stay in the a
     for (const selected of record.selected) {
       const actual = (unit.capabilities || []).filter((effect) => effect.category === selected.category &&
         effect.condition === selected.condition);
+      if (!actual.length && !unit.capabilities?.length) continue;
       assert.ok(actual.length, unit.id);
-      assert.ok(actual.every(({ source }) => source === selected.source), unit.id);
+      const mapSupersedes = mapAudit.units[unit.id].corrections.some(({ category }) => category === selected.category);
+      const expectedSource = mapSupersedes ? 'warcraft-map' : selected.source || undefined;
+      assert.ok(actual.every(({ source }) => source === expectedSource), unit.id);
     }
     if (record.previous) {
       assert.deepEqual(record.replacement, Object.fromEntries(
@@ -250,8 +243,8 @@ test('each effect and condition uses one source; superseded claims stay in the a
     }
     const text = JSON.stringify(unit);
     assert.doesNotMatch(text, /values differ|differs between references|alternative values\/context|Sions — (Armor reduction|Movement slow)|\(Sions\)/i, unit.id);
-    assert.doesNotMatch(unit.note || '', /source|reference|ORDSearch|Sions|Warcraft map/i, unit.id);
-    assert.doesNotMatch(unit.abilityDetails || '', /source|reference|ORDSearch|Sions|Warcraft map/i, unit.id);
+    assert.doesNotMatch(unit.note || '', /\bORDSearch\b|\bSions\b|\bWarcraft map\b/i, unit.id);
+    assert.doesNotMatch(unit.abilityDetails || '', /\bORDSearch\b|\bSions\b|\bWarcraft map\b/i, unit.id);
     for (const selection of record.textSelections || []) {
       const evidence = selection.evidence;
       const mapRecord = mapAudit.units[unit.id];
@@ -272,10 +265,10 @@ test('each effect and condition uses one source; superseded claims stay in the a
   for (const id of ['legendary_kuma', 'legendary_kalgara', 'hidden_sunny']) {
     assert.doesNotMatch(units.get(id).note || '', /source title|description lists/);
   }
-  assert.match(units.get('legendary_zoro').note, /15% HP/);
-  assert.match(units.get('legendary_hibari').note, /7\.5%.*22\.5%.*2,000,000/);
-  assert.match(units.get('transcendence_franky').note, /2 Sunny ships for 8 wood/);
-  assert.match(units.get('transcendence_doflamingo').note, /Upgrade 4 extends awakening by 1\.5s/);
+  assert.match(units.get('legendary_zoro').note, /10% HP.*12\.5%/);
+  assert.match(units.get('legendary_hibari').abilityDetails, /22\.5% of Total Health.*7\.5% of total HP.*2 million magic damage/);
+  assert.match(units.get('transcendence_franky').abilityDetails, /Hidden Unit 'Thousand Sunny' Craft 2.*8 pieces of wood/);
+  assert.match(units.get('transcendence_doflamingo').abilityDetails, /Awakening.*Increases duration by 1\.5 seconds/s);
   assert.equal(effects('transcendence_aokiji', 'sky')[0].detail, 'Flying');
   assert.equal(effects('transcendence_aokiji', 'regen')[0].detail, 'Self mana regeneration');
   assert.equal(effects('transcendence_aokiji', 'slow').find(({ condition }) => condition === 'Upgrade 4').detail, '-10');

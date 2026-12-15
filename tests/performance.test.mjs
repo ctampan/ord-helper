@@ -6,7 +6,7 @@ import { getDashboardDetails } from '../src/logic/dashboardDetails.ts';
 import { getRecipeIndex } from '../src/logic/recipeIndex.ts';
 import { createUnitOverlayStore } from '../src/logic/unitOverlays.ts';
 
-const data = JSON.parse(await readFile(new URL('../public/data/2.323.json', import.meta.url), 'utf8'));
+const data = JSON.parse(await readFile(new URL('../public/data/2.331.json', import.meta.url), 'utf8'));
 const makeUnits = () => new Map(data.units.map((unit) => [unit.id, unit]));
 
 test('incremental statuses match fresh calculations after inventory, bans, Wisp, and interrupted snapshots', () => {

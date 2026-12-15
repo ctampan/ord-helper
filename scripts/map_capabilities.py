@@ -4,8 +4,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SNAPSHOT = ROOT / "ref/map-2.323.json"
-MAP_AUDIT = ROOT / "docs/capability-map-audit-2.323.json"
+SNAPSHOT = ROOT / "ref/map-2.331.json"
+MAP_AUDIT = ROOT / "docs/capability-map-audit-2.331.json"
 RARITIES = {
     "Common": "Common", "Uncommon": "Uncommon", "Random": "Random Only", "Special": "Special",
     "Rare": "Rare", "Legendary": "Legend(?:ary)?", "Hidden": "Hidden", "Distortion": "Distortion",
@@ -299,7 +299,7 @@ if __name__ == "__main__":
     from versioned_build import dispatch
     if dispatch():
         raise SystemExit(0)
-    data = json.loads((ROOT / "public/data/2.323.json").read_text(encoding="utf8"))
+    data = json.loads((ROOT / "public/data/2.331.json").read_text(encoding="utf8"))
     audit = audit_map(data)
     MAP_AUDIT.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     print({status: sum(record["status"] == status for record in audit["units"].values())

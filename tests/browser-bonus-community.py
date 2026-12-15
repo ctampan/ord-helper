@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:4173/ord-helper/'
 ARTIFACTS = ROOT / 'node_modules/.tmp/bonus-community-browser'
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
-DATA = json.loads((ROOT / 'public/data/2.331.json').read_text(encoding='utf8'))
+DATA = json.loads((ROOT / 'public/data/2.333.json').read_text(encoding='utf8'))
 BONUS_IDS = {u['id'] for u in DATA['units'] if u['rarity'] == 'Bonus Units'}
 
 
@@ -37,7 +37,7 @@ with sync_playwright() as p:
     burgess = community.get_by_role('checkbox', name=re.compile('^Burgess'))
     story_toggle = config.get_by_role('button', name='Toggle Story badges', exact=True)
     burgess_toggle = config.get_by_role('button', name='Toggle Burgess badges', exact=True)
-    expect(page.get_by_role('combobox', name='Game version', exact=True)).to_have_value('2.331')
+    expect(page.get_by_role('combobox', name='Game version', exact=True)).to_have_value('2.333')
     expect(rows).to_have_count(287)
     expect(page.locator('main [data-rarity="Bonus Units"] [data-unit-id]')).to_have_count(10)
     expect(page.locator('main [data-rarity="Special"] [data-unit-id="special_goldenweek"]')).to_have_count(0)
@@ -126,7 +126,7 @@ with sync_playwright() as p:
     invalid_path.write_text(json.dumps(invalid), encoding='utf8')
     page.locator('input[type=file]').set_input_files(invalid_path)
     expect(page.get_by_text('Failed to import data', exact=True)).to_be_visible()
-    expect(page.get_by_role('combobox', name='Game version', exact=True)).to_have_value('2.331')
+    expect(page.get_by_role('combobox', name='Game version', exact=True)).to_have_value('2.333')
     with page.expect_download() as download:
         config.get_by_title('Export Game Version', exact=True).click()
     exported = ARTIFACTS / 'exported-bonus-roles.json'

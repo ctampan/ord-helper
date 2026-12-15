@@ -5,7 +5,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import { getUnitDetails } from '../src/logic/combination.ts';
 import { getDashboardDetails } from '../src/logic/dashboardDetails.ts';
 
-const data = JSON.parse(await readFile(new URL('../public/data/2.323.json', import.meta.url), 'utf8'));
+const data = JSON.parse(await readFile(new URL('../public/data/2.331.json', import.meta.url), 'utf8'));
 const units = new Map(data.units.map((unit) => [unit.id, unit]));
 const bans = new Set();
 const calculators = { current: getUnitDetails };

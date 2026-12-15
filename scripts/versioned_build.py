@@ -1,16 +1,10 @@
-"""Deterministic versioned data build from reviewed, committed source evidence.
-
-The 2.323 entrypoints retain their historical defaults. New releases share the
-same conversion/validation functions but have independent identities, notes,
-native fields, damage review and source snapshots. No network or map is needed.
-"""
+"""Deterministic data build from the current release's reviewed snapshots."""
 import argparse
 from copy import deepcopy
 import importlib.util
 import json
 from pathlib import Path
 import re
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,17 +21,14 @@ def write(path, value):
 def dispatch():
     """Handle --version without altering legacy CLI options or imported functions."""
     parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument("--version", default="2.323")
+    parser.add_argument("--version", default="2.333")
     args, remaining = parser.parse_known_args()
-    if args.version == "2.323":
-        sys.argv[1:] = remaining
-        return False
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extract-html", type=Path)
     parser.add_argument("--extract-armor", type=Path)
     parser.add_argument("--extract-support", type=Path)
     options = parser.parse_args(remaining)
-    if args.version != "2.331":
+    if args.version != "2.333":
         parser.error(f"No reviewed sources for version {args.version}")
     if options.extract_html:
         parser.error("The unversioned TMO reference is audit-only; do not label its title as a game version.")
@@ -109,11 +100,11 @@ def validate_reviews(mapped, review):
                     for key, value in selection["nativeUnit"].items()):
                     raise ValueError(f"Release capability lacks native unit evidence: {uid}")
                 continue
-            ability = next(a for a in record["abilities"] if a["rawId"] == selection["abilityId"])
             if selection.get("basis") == "changelog":
                 if selection["quote"] not in review["changelog"]:
                     raise ValueError(f"Release capability lacks patch evidence: {uid}")
                 continue
+            ability = next(a for a in record["abilities"] if a["rawId"] == selection["abilityId"])
             if "native" in selection:
                 if not ability["shared"] or not all(any(m["field"] == key and m["level"] in (0, 1) and m["value"] == value
                     for m in native["abilities"][selection["abilityId"]]) for key, value in selection["native"].items()):
@@ -124,7 +115,7 @@ def validate_reviews(mapped, review):
                 raise ValueError(f"Release capability lacks exact map evidence: {uid}")
 
 
-def build(version="2.331", extracted_map=None):
+def build(version="2.333", extracted_map=None):
     from map_capabilities import apply_map
     from map_skill_requirements import supplement_skills
     from capability_sources import resolve_sources
@@ -143,7 +134,7 @@ def build(version="2.331", extracted_map=None):
         record["unverified"] = [x for x in record["unverified"]
             if "multiple existing selection conditions; no automatic correction." not in x
             and "multiple previous effects; retained pending a complete comparison." not in x]
-    data = read("public/data/2.323.json")
+    data = read(refs["baseDataPath"])
     data["version"] = version
     data["units"] = [u for u in data["units"] if u["id"] != "alternate_carrot"]
     data["units"].extend(deepcopy(review["newUnits"]))

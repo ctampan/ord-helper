@@ -12,7 +12,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:4173/ord-helper/"
-DATA = json.loads((ROOT / "public/data/2.323.json").read_text(encoding="utf8"))
+DATA = json.loads((ROOT / "public/data/2.331.json").read_text(encoding="utf8"))
 ARTIFACTS = ROOT / "node_modules/.tmp/capability-browser"
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
 
@@ -30,7 +30,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(channel="chrome", headless=True)
     context = browser.new_context(viewport={"width": 1920, "height": 1080})
     context.add_init_script("localStorage.setItem('ord_has_seen_help', 'true')")
-    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.323'); localStorage.setItem('ord_version_notice', '2.331')")
+    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.331'); localStorage.setItem('ord_version_notice', '2.333')")
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -256,7 +256,7 @@ with sync_playwright() as playwright:
     clear()
     expect(rows).to_have_count(2)
     category("Armor-ignoring damage").check()
-    page.get_by_title("Select Game Version", exact=True).select_option("2.323")
+    page.get_by_title("Select Game Version", exact=True).select_option("2.331")
     expect(rows).to_have_count(1)
     page.get_by_title("Select Game Version", exact=True).select_option("Custom")
     expect(rows).to_have_count(0)
@@ -264,7 +264,7 @@ with sync_playwright() as playwright:
     expect(panel.get_by_role("checkbox")).to_have_count(30)
     expect(rows).to_have_count(0)
     clear()
-    page.get_by_title("Select Game Version", exact=True).select_option("2.323")
+    page.get_by_title("Select Game Version", exact=True).select_option("2.331")
 
     # Existing appearance settings and narrow screens do not break the panel.
     page.get_by_title("Switch to Light Mode", exact=True).click()

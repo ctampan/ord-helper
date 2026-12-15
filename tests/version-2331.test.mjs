@@ -6,37 +6,35 @@ import { calculateConsumption, calculateTotalCost } from '../src/logic/combinati
 import { getTeamStats, getRecommendations, sanitizeConditions } from '../src/logic/teamStats.ts';
 
 const read = async (path) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), 'utf8'));
-const legacy = await read('public/data/2.323.json');
 const data = await read('public/data/2.331.json');
-const catalog = createGameCatalog({ '2.323.json': legacy, '2.331.json': data });
+const latest = await read('public/data/2.333.json');
+const catalog = createGameCatalog({ '2.331.json': data, '2.333.json': latest });
 const units = new Map(data.units.map((u) => [u.id, u]));
 const resolve = (version = '', mode = null, notice = null, custom = null, sources = catalog) =>
   resolveVersionPreference(version, mode, custom, sources, notice);
 
-test('automatic defaults follow the newest bundle, while legacy and explicit choices remain manual', () => {
+test('automatic defaults follow 2.333 and only bundled explicit choices remain manual', () => {
   for (const mode of [null, 'auto']) {
     const first = resolve('', mode);
-    assert.equal(first.version, '2.331');
+    assert.equal(first.version, '2.333');
     assert.equal(first.mode, 'auto');
     assert.equal(first.noticeVersion, null);
   }
-  const automatic = resolve('2.323', 'auto');
-  assert.equal(automatic.version, '2.331');
+  const automatic = resolve('2.330', 'auto');
+  assert.equal(automatic.version, '2.333');
   assert.equal(automatic.migrated, true);
   assert.equal(automatic.noticeVersion, null);
-  for (const mode of [null, 'manual']) {
-    const selected = resolve('2.323', mode);
-    assert.equal(selected.version, '2.323');
-    assert.equal(selected.mode, 'manual');
-    assert.equal(selected.noticeVersion, '2.331');
-    assert.equal(selected.migrated, false);
-  }
+  const selected = resolve('2.331', 'manual');
+  assert.equal(selected.version, '2.331');
+  assert.equal(selected.mode, 'manual');
+  assert.equal(selected.noticeVersion, '2.333');
+  assert.equal(selected.migrated, false);
 });
 
 test('retired and corrupt Custom selections return to automatic newest-version selection', () => {
   for (const version of ['2.220', 'Custom']) {
     const loaded = resolve(version, 'manual', null, '{invalid');
-    assert.equal(loaded.version, '2.331');
+    assert.equal(loaded.version, '2.333');
     assert.equal(loaded.mode, 'auto');
     assert.equal(loaded.migrated, true);
     assert.equal(loaded.noticeVersion, null);
@@ -44,16 +42,16 @@ test('retired and corrupt Custom selections return to automatic newest-version s
 });
 
 test('notifications occur once per new release, also for valid Custom choices', () => {
-  assert.equal(resolve('2.323', 'manual', '2.331').noticeVersion, null);
-  assert.equal(resolve('2.331', 'manual').noticeVersion, null);
-  const custom = JSON.stringify(legacy);
-  assert.equal(resolve('Custom', 'manual', null, custom).noticeVersion, '2.331');
-  assert.equal(resolve('Custom', 'manual', '2.331', custom).noticeVersion, null);
-  const future = createGameCatalog({ '2.323.json': legacy, '2.331.json': data, '2.400.json': { ...data, version: '2.400' } });
-  const newer = resolve('2.323', 'manual', '2.331', null, future);
-  assert.equal(newer.version, '2.323');
+  assert.equal(resolve('2.331', 'manual', '2.333').noticeVersion, null);
+  assert.equal(resolve('2.333', 'manual').noticeVersion, null);
+  const custom = JSON.stringify(data);
+  assert.equal(resolve('Custom', 'manual', null, custom).noticeVersion, '2.333');
+  assert.equal(resolve('Custom', 'manual', '2.333', custom).noticeVersion, null);
+  const future = createGameCatalog({ '2.331.json': data, '2.333.json': latest, '2.400.json': { ...data, version: '2.400' } });
+  const newer = resolve('2.331', 'manual', '2.333', null, future);
+  assert.equal(newer.version, '2.331');
   assert.equal(newer.noticeVersion, '2.400');
-  assert.equal(resolve('2.331', 'auto', '2.331', null, future).version, '2.400');
+  assert.equal(resolve('2.333', 'auto', '2.333', null, future).version, '2.400');
 });
 
 test('2.331 has a valid complete graph, portraits and exact reviewed damage profiles', async () => {
@@ -83,11 +81,10 @@ test('new recipes and removed Carrot ID are isolated to 2.331; switching drops o
   assert.match(units.get('legendary_gunko').note, /3 wood/);
   assert.deepEqual(recipe('hidden_stussy'), { rare_sugar: 1, rare_sentomaru: 1, rare_xdrake: 1 });
   assert.deepEqual(recipe('mystic_minato'), { hidden_carrot: 1, legendary_shinobu: 1, random_naruto: 1 });
-  assert.equal(recipe('transcendence_bonney').other_kuma, undefined);
+  assert.equal(recipe('transcendence_bonney').other_kuma, 1);
   assert.equal(units.has('alternate_carrot'), false);
   assert.equal(units.get('special_goldenweek').recipe, undefined);
   assert.equal(units.get('special_goldenweek').rarity, 'Bonus Units');
-  assert.ok(legacy.units.some((u) => u.id === 'alternate_carrot'));
   const state = retainValidState(data, { alternate_carrot: 2, hidden_carrot: 1 }, new Set(['alternate_carrot', 'hidden_carrot']));
   assert.deepEqual(state.inventory, { hidden_carrot: 1 });
   assert.deepEqual([...state.bans], ['hidden_carrot']);

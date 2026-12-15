@@ -1,6 +1,6 @@
 """Restore explicit resource requirements and swimming from local map objects.
 
-Run after extracting ref/map-2.323.json. No network or map script execution.
+Run after extracting ref/map-2.331.json. No network or map script execution.
 Existing numerical corrections, notes, recipes and subgroup ordering are preserved.
 """
 import json
@@ -8,7 +8,7 @@ import re
 
 from map_capabilities import ROOT, SNAPSHOT, audit_map, fields
 
-SKILL_AUDIT = ROOT / "docs/capability-map-skills-2.323.json"
+SKILL_AUDIT = ROOT / "docs/capability-map-skills-2.331.json"
 MAP_SHA256 = "6de87277d89edccb359b442f1498f69a5e675c0c3d7479bb37c91dabd30ab8ca"
 # Reviewed playable starting objects. Other matched objects include permanent
 # upgrades, transformed models and Aloc-only visual shells. These selections
@@ -166,13 +166,13 @@ def main():
     from versioned_build import dispatch
     if dispatch():
         return
-    data_path = ROOT / "public/data/2.323.json"
+    data_path = ROOT / "public/data/2.331.json"
     data = json.loads(data_path.read_text(encoding="utf8"))
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf8"))
     if snapshot["sha256"] != MAP_SHA256:
-        raise ValueError("Review form identities against the new map before applying this 2.323 supplement")
+        raise ValueError("Review form identities against the new map before applying this 2.331 supplement")
     previous = json.loads(SKILL_AUDIT.read_text(encoding="utf8")) if SKILL_AUDIT.exists() else None
-    original = json.loads((ROOT / "docs/capability-audit-2.323.json").read_text(encoding="utf8"))["units"]
+    original = json.loads((ROOT / "docs/capability-audit-2.331.json").read_text(encoding="utf8"))["units"]
     audit = supplement_skills(data, snapshot, previous_audit=previous, original_notes=original)
     for path, value in [(data_path, data), (SKILL_AUDIT, audit)]:
         newline = "\r\n" if path.exists() and b"\r\n" in path.read_bytes() else "\n"

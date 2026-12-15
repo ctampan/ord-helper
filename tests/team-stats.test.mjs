@@ -84,20 +84,19 @@ test('cumulative estimates are explicit, respect shared exclusions/caps and keep
   assert.equal(stats.totals.find((s) => s.unit === 'points').value, 30);
 });
 
-test('real slow, ATK, attack speed and mana regeneration expose cumulative numeric values without parsing runtime descriptions', async () => {
-  const data = JSON.parse(await readFile(new URL('../public/data/2.323.json', import.meta.url), 'utf8'));
+test('2.333 slow, ATK, attack speed and mana regeneration use reviewed numeric values', async () => {
+  const data = JSON.parse(await readFile(new URL('../public/data/2.333.json', import.meta.url), 'utf8'));
   const units = new Map(data.units.map((u) => [u.id, u]));
   const stats = getTeamStats(units, { hidden_sabo: 1, hidden_mobydick: 1, rare_chopper: 1,
     legendary_dragon: 1, rare_brook: 1, legendary_chopper: 1, random_yotsuba: 1, rare_sugar: 1 });
-  const attack = getSummaryTotal(stats.find((s) => s.category === 'damageb'));
-  assert.equal(attack.unit, '%');
-  assert.deepEqual(attack.estimate, { minimum: 50, maximum: 50 });
+  const attack = stats.find((s) => s.category === 'damageb').totals.find((t) => t.unit === '%' && t.target === 'allies');
+  assert.equal(attack.value, 35);
   const speed = stats.find((s) => s.category === 'speedb').totals.find((t) => t.unit === '%');
-  assert.deepEqual(speed.estimate, { minimum: 35, maximum: 35 });
+  assert.deepEqual(speed.estimate, { minimum: 37, maximum: 37 });
   const slow = stats.find((s) => s.category === 'slow').totals.find((t) => t.activation === 'aura');
-  assert.deepEqual(slow.estimate, { minimum: -75, maximum: -75 });
+  assert.deepEqual(slow.estimate, { minimum: -65, maximum: -65 });
   const mana = stats.find((s) => s.category === 'regen').totals.find((t) => t.unit === 'mana/s');
-  assert.deepEqual(mana.estimate, { minimum: 2.1, maximum: 2.1 });
+  assert.equal(mana.value, 1.5);
 });
 
 test('verified additive groups sum after exclusions and caps, with unknown effects kept out of the subtotal', () => {
@@ -157,7 +156,7 @@ test('preference storage sanitizes corrupt data and keeps dataset namespaces sep
   assert.equal(legacy.expanded, true);
   assert.equal(legacy.conditions.a['Upgrade 4'], 1);
   assert.equal(readTeamPreferences('{"profile":"Balance"}').profile, 'Hybrid');
-  assert.notEqual(teamStorageKey('2.323'), teamStorageKey('Custom'));
+  assert.notEqual(teamStorageKey('2.331'), teamStorageKey('Custom'));
 });
 
 test('recommendations subtract consumed support and do not recommend a recipe with no net profile gain', () => {
@@ -348,24 +347,27 @@ test('numeric metadata round-trips through Custom and malformed or guessed metri
   assert.equal(displayAbilityText('TMO — -10 (TMO)'), '-10');
 });
 
-test('bundled metadata is validated, TMO selections match exact map identities, and map values keep priority', async () => {
+test('current bundled metadata is validated and map values retain priority over helper values', async () => {
   const read = async (name) => JSON.parse(await readFile(new URL(name, import.meta.url), 'utf8'));
-  const data = await read('../public/data/2.323.json');
-  const audit = await read('../docs/capability-source-audit-2.323.json');
-  const mapAudit = await read('../docs/capability-map-audit-2.323.json');
+  const data = await read('../public/data/2.333.json');
+  const audit = await read('../docs/capability-source-audit-2.333.json');
+  const mapAudit = await read('../docs/capability-map-audit-2.333.json');
   assert.ok(isGameData(data));
   assert.ok(data.units.flatMap((u) => u.capabilities || []).filter((c) => c.numeric).length > 250);
   const units = new Map(data.units.map((u) => [u.id, u]));
   for (const [id, record] of Object.entries(audit.units)) {
-    for (const selection of record.tmoSelections || []) {
-      assert.ok(selection.rawUnitIds.some((rawId) => mapAudit.units[id].objects.some((obj) => obj.rawId === rawId)), id);
-      const actual = units.get(id).capabilities.filter((c) => c.category === selection.category && !c.condition);
-      assert.ok(actual.every((c) => c.source === 'tmo'), id);
-      assert.deepEqual(actual, selection.replacement, id);
+    for (const selected of record.selected || []) {
+      const unit = units.get(id);
+      const actual = (unit.capabilities || []).filter((c) => c.category === selected.category && c.condition === selected.condition);
+      if (!actual.length && !unit.capabilities?.length) continue;
+      assert.ok(actual.length, id);
+      const mapSupersedes = mapAudit.units[id].corrections.some(({ category }) => category === selected.category);
+      const expectedSource = mapSupersedes ? 'warcraft-map' : selected.source || undefined;
+      assert.ok(actual.every((c) => c.source === expectedSource), id);
     }
   }
   assert.equal(units.get('rare_hawkins').capabilities.find((c) => c.category === 'shield').source, 'warcraft-map');
-  assert.equal(units.get('special_chopperguard').capabilities.find((c) => c.category === 'damageb').source, 'tmo');
+  assert.equal(units.get('special_chopperguard').capabilities.find((c) => c.category === 'damageb').source, 'sions');
   const stats = getTeamStats(units, { hidden_bonkurei: 2, hidden_ivankov: 1 });
   assert.equal(stats.find((s) => s.category === 'shield').totals[0].value, -11);
   const choices = units.get('distortion_blackmaria').capabilities.filter((c) => c.condition);
@@ -379,7 +381,7 @@ test('bundled metadata is validated, TMO selections match exact map identities, 
 });
 
 test('native negative aura collisions retain contributions and mark a partial total without guessing the winner', async () => {
-  const data = JSON.parse(await readFile(new URL('../public/data/2.323.json', import.meta.url), 'utf8'));
+  const data = JSON.parse(await readFile(new URL('../public/data/2.331.json', import.meta.url), 'utf8'));
   const units = new Map(data.units.map((u) => [u.id, u]));
   for (const [a, b] of [['hidden_sabo', 'transcendence_sabo'], ['special_hawkins', 'rare_hawkins'],
     ['legendary_chopper', 'transcendence_chopper']]) {

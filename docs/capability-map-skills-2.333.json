@@ -1,6 +1,6 @@
 {
-  "map": "ORDR_S2_2.323[R]_english.w3x",
-  "sha256": "6de87277d89edccb359b442f1498f69a5e675c0c3d7479bb37c91dabd30ab8ca",
+  "map": "ORDR_S2_2.333[R]_english.w3x",
+  "sha256": "fc20996553f0e207ee39d47977fd2d9dce8c474c38287043c0405dbca46561b2",
   "unavailable": {
     "war3map.j": "[Errno 1392] Cannot read war3map.j"
   },
@@ -277,7 +277,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 100 Mana",
-              "originalText": "|cffFAED7DThis is Paimon's special move, burning with motivation.|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D9180 million Magic Damage|r\n|cffffdead◎Additional Effect|r : Target range |cff87cefaMagic damage amplified by 10%|r"
+              "originalText": "|cffFAED7DThis is Paimon's special move, burning with motivation.|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D91,800,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : Target range |cff87cefaMagic damage amplified by 10%|r"
             }
           ]
         }
@@ -788,16 +788,6 @@
       ],
       "baseUnitIds": [
         "h0A4"
-      ],
-      "additions": [],
-      "unverified": []
-    },
-    "other_seraphim": {
-      "rawUnitIds": [
-        "h0AN"
-      ],
-      "baseUnitIds": [
-        "h0AN"
       ],
       "additions": [],
       "unverified": []
@@ -1346,7 +1336,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 115",
-              "originalText": "|cffFAED7DGathers air with both arms, compresses it, and then explodes it to release a powerful shockwave.|r\n\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D9245 million + 4% of missing health magic damage|r\n|cffffdead◎Additional Effect|r : 1.05 second stun in the affected area"
+              "originalText": "|cffFAED7DGathers air with both arms, compresses it, and then explodes it to release a powerful shockwave.|r\n\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D92,250,000 + 1% Lost HP Magic Damage|r\n|cffffdead◎Additional Effect|r : 1.05 second stun in the affected area"
             }
           ]
         }
@@ -1365,7 +1355,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "Mana 115 · Pluto's Haunting Spirit :: Lv.1",
+            "detail": "Mana 115 · Dark King's Haunting Spirit :: Lv.1",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -1375,7 +1365,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 115",
-              "originalText": "|cffFAED7DUses a powerful Haki that even ordinary people find difficult to handle.|r\n\n|cffffdead◎Basic Effect|r: Reduces enemy defense by 20 within a 900 range\n\n|cffc68a12Empowerment|r\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎Range|r : 600 range centered on the enemy\n|cffffdead◎Damage|r : |cffF15F5F1 million(x1~1.5) physical damage|r + |cff4374D91.2 million magical damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the affected area and |cffff8c003's Armor Break|r (stacks up to 75)"
+              "originalText": "|cffFAED7DUses a powerful Haki that even ordinary people find difficult to handle.|r\n\n|cffffdead◎Basic Effect|r : Reduces enemy defense by 20 within a 900 range\n\n|cffc68a12Empowerment|r\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎Range|r : 600 range centered on the enemy\n|cffffdead◎Damage|r : |cffF15F5F1 million(x1~1.5) physical damage|r + |cff4374D91.2 million magical damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the affected area and |cffff8c003's Armor Break|r (stacks up to 75)"
             }
           ]
         }
@@ -1406,7 +1396,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 25 (Base healing 0.5 / +1 on attack)",
-              "originalText": "|cffFAED7D Bombards with Phoenix Feathers.|r\n\n|cffffdead◎Activation Condition|r : Health 25 (Base healing 0.5 / +1 on attack)\n|cffffdead◎range|r : 525\n|cffffdead◎Damage|r : 4.75 times basic attack damage + |cffF15F5F475,000 physical damage|r\n|cffffdead　▶|r Deals |cffA566FF 40% of this skill's damage as additional true damage to a single enemy|r\n|cffffdead◎Additional Effect|r : When activated, deals |cff4374D9.4 million magic damage|r to up to 7 additional enemies\n|cffffdead　▶|r Critical hits may apply.|r"
+              "originalText": "|cffFAED7DBombards with Phoenix Feathers.|r\n\n|cffffdead◎Activation Condition|r : Health 25 (Base healing 0.5 / +1 on attack)\n|cffffdead◎Range|r : 525\n|cffffdead◎Damage|r : 4.75 times basic attack damage + |cffF15F5F475,000 physical damage|r\n|cffffdead　▶|r Deals |cffA566FF40% of this skill's damage as additional true damage to a single enemy|r\n|cffffdead◎Additional Effect|r : When activated, deals |cff4374D9400,000 magic damage|r to up to 7 additional enemies\n|cffffdead　▶|r Critical hits may apply.|r"
             }
           ]
         }
@@ -1445,7 +1435,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 50 (Base recovery 0.5 / Attack +0.5)",
-              "originalText": "|cffFAED7DBinds enemies with visualized smoke.|r\n\n|cffffdead◎Activation Condition|r : Mana 50 (Base recovery 0.5 / Attack +0.5)\n|cffffdead◎range|r : 500\n|cffffdead◎Damage|r : |cff4374D945 million(x1~1.5) Magic Damage|r\n|cffffdead　▶|r Double damage to single enemy + 0.5 second stagger\n|cffffdead◎Additional Effect|r : Armor Break of the corresponding range |cffff8c003|r"
+              "originalText": "|cffFAED7DBinds enemies with visualized smoke.|r\n\n|cffffdead◎Activation Condition|r : Mana 50 (Base recovery 0.5 / Attack +0.5)\n|cffffdead◎Range|r : 500\n|cffffdead◎Damage|r : |cff4374D9450,000(x1~1.5) Magic Damage|r\n|cffffdead　▶|r Double damage to single enemy + 0.5 second stagger\n|cffffdead◎Additional Effect|r : Armor Break of the corresponding range |cffff8c003|r"
             }
           ]
         }
@@ -1494,7 +1484,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 35 (Base healing 0.5 / +1 on attack)",
-              "originalText": "|cffFAED7DPerforms a headbutt attack filled with spirit.|r\n\n|cffffdead◎Activation Condition|r : 15% chance on attack\n|cffffdead◎range|r : 425\n|cffffdead◎Damage|r : |cffF15F5F85% of base attack damage + 115,000 physical damage|r\n\n|cffc68a12Meteor Wool Hood|r\n|cffffdead◎Activation Condition|r : Health 35 (Base healing 0.5 / +1 on attack)\n|cffffdead◎range|r : 450\n|cffffdead◎Damage|r : |cffA566FF170% of base attack damage + 230,000 fixed damage|r\n|cffffdead　▶|r 2x damage to bosses / 3x damage to story\n|cffffdead◎Additional Effect|r : |cffff8c001's Armor Break|r (Stacks up to 75)"
+              "originalText": "|cffFAED7DPerforms a headbutt attack filled with Haki.|r\n\n|cffffdead◎Activation Condition|r : 15% chance on attack\n|cffffdead◎Range|r : 425\n|cffffdead◎Damage|r : |cffF15F5F85% of base attack damage + 115,000 physical damage|r\n\n|cffc68a12Meteor Wool Hood|r\n|cffffdead◎Activation Condition|r : Health 35 (Base healing 0.5 / +1 on attack)\n|cffffdead◎Range|r : 450\n|cffffdead◎Damage|r : |cffA566FF170% of base attack damage + 230,000 fixed damage|r\n|cffffdead　▶|r 2x damage to bosses / 3x damage to story\n|cffffdead◎Additional Effect|r : |cffff8c001's Armor Break|r (Stacks up to 75)"
             }
           ]
         }
@@ -1572,7 +1562,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 115 (Base healing 0.8 / +1 on attack)",
-              "originalText": "|cffFAED7D Strikes the enemy first with a fist imbued with the power of an earthquake.|r\n\n|cffffdead◎Activation Condition|r : Health 115 (Base healing 0.8 / +1 on attack)\n|cffffdead◎Quick: |r Bosses and Berserk Units |cffff69b41 times limited condition-ignoring activation|r\n|cffffdead　▶|r Does not overlap with other fast breaks.\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cffF15F5F1.25 million + 2% of total HP physical damage|r\n|cffffdead　▶|r Deals 50% additional fixed damage to a single enemy |cffA566FF skill damage|r\n|cffffdead◎Additional Effect|r : Stun for 3 seconds in the affected area (ignores 50% resistance)"
+              "originalText": "|cffFAED7DStrikes the enemy first with a fist imbued with the power of an earthquake.|r\n\n|cffffdead◎Activation Condition|r : Health 115 (Base healing 0.8 / +1 on attack)\n|cffffdead◎Quick: |r Bosses and Berserk Units |cffff69b41 times limited condition-ignoring activation|r\n|cffffdead　▶|r Does not overlap with other fast breaks. \n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cffF15F5F1.25 million + 2% of total HP physical damage|r\n|cffffdead　▶|r Deals 50% additional fixed damage to a single enemy |cffA566FFskill damage|r\n|cffffdead◎Additional Effect|r : Stun for 3 seconds in the affected area (ignores 50% resistance)"
             }
           ]
         }
@@ -1631,7 +1621,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 40 (Base healing 0.5 / +1 on attack)",
-              "originalText": "|cffFAED7D Deals massive damage to enemies within range using the power of the Dark-Dark Fruit.|r\n\n|cffffdead◎Activation Condition|r : Health 40 (Base healing 0.5 / +1 on attack)\n|cffffdead◎Range|r : 700 range centered on the enemy\n|cffffdead◎Damage|r : |cff4374D91% of current HP Magic Damage + 500,000 Magic Damage|r"
+              "originalText": "|cffFAED7DDeals massive damage to enemies within range using the power of the Dark-Dark Fruit.|r\n\n|cffffdead◎Activation Condition|r : Health 40 (Base healing 0.5 / +1 on attack)\n|cffffdead◎Range|r : 700 range centered on the enemy\n|cffffdead◎Damage|r : |cff4374D91% of current HP Magic Damage + 500,000 Magic Damage|r"
             }
           ]
         }
@@ -1660,7 +1650,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 8.8% chance on attack or 35 Health (+1 on attack)",
-              "originalText": "|cffFAED7DUses a Clima Tact modified with a Sky Island dial.|r\n\n|cffffdead◎Activation Condition|r : 8.8% chance on attack or 35 Health (+1 on attack)\n|cffffdead◎range|r : 575\n|cffffdead◎Damage|r : |cff4374D9225000(x1~1.5) Magic Damage|r\n|cffffdead◎Additional Effect|r : Increases magic damage by 1% against enemies in the affected area|r\n|cffffdead◎Aftershock|r : Reduces movement speed by 42% for 3 seconds within the affected area."
+              "originalText": "|cffFAED7DUses a Clima Tact modified with a Sky Island dial.|r\n\n|cffffdead◎Activation Condition|r : 8.8% chance on attack or 35 Health (+1 on attack)\n|cffffdead◎Range|r : 575\n|cffffdead◎Damage|r : |cff4374D9225000(x1~1.5) Magic Damage|r\n|cffffdead◎Additional Effect|r : Enemies in the affected area take |cff87cefa1% Magic Damage Amplification|r\n|cffffdead◎Aftershock|r : Reduces movement speed by 42% for 3 seconds within the affected area."
             }
           ]
         }
@@ -1689,7 +1679,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 30 (Base Recovery 2)",
-              "originalText": "|cffFAED7D You are angry.|r\n\n|cffffdead◎Activation Condition|r : Health 30 (Base Recovery 2)\n|cffffdead◎Target|r : Use Frenzy immediately upon attacking a boss\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cffA566FF2 million + 5% of total HP fixed damage|r\n|cffffdead　▶|r Target range |cff4374D9.5 million + 0.25% of total HP magic damage|r"
+              "originalText": "|cffFAED7DYou are angry.|r \n\n|cffffdead◎Activation Condition|r : Health 30 (Base Recovery 2)\n|cffffdead◎Target|r : Use Frenzy immediately upon attacking a boss\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cffA566FF2 million + 5% of total HP fixed damage|r\n|cffffdead　▶|r Target range |cff4374D9500,000 + 0.25% of total HP magic damage|r"
             }
           ]
         }
@@ -1743,7 +1733,26 @@
       "baseUnitIds": [
         "h037"
       ],
-      "additions": [],
+      "additions": [
+        {
+          "previous": [],
+          "replacement": {
+            "category": "hp-skill",
+            "detail": "HP 100 (base recovery 0.5 / +1 on attack) · Habi Habi Fruit :: Lv.2",
+            "source": "warcraft-map"
+          },
+          "evidence": [
+            {
+              "file": "war3map.w3a",
+              "rawAbilityId": "A06Z",
+              "field": "aub1",
+              "level": 1,
+              "quote": "◎Activation Condition : HP 100 (base recovery 0.5 / +1 on attack)",
+              "originalText": "|cffFAED7DIt is the ability of a fruit that turns people into toys.|r\n\n|cffffdead◎Activation Condition|r : HP 100 (base recovery 0.5 / +1 on attack)\n|cffffdead◎Quick: |r Bosses and Berserk Units |cffff69b41 times limited condition-ignoring activation|r\n|cffffdead　▶|r Does not overlap with other fast breaks. \n|cffffdead◎Range|r : 400\n|cffffdead◎Damage|r : |cff4374D9500,000 magic damage|r\n|cffffdead　▶|r Delete one random line monster within range and summon 'Toy No. 31'\n|cffffdead　▶|r The summoned 'Toy No. 31' attacks the target that Sugar is attacking."
+            }
+          ]
+        }
+      ],
       "unverified": []
     },
     "legendary_z": {
@@ -1778,7 +1787,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 85 Mana",
-              "originalText": "|cffFAED7DAttacks the enemy with Fishman Karate that has reached the ultimate level.|r\n\n|cffffdead◎Activation Condition|r : 85 Mana\n|cffffdead◎range|r : 750\n|cffffdead◎Damage|r : |cff4374D9120 million Magic Damage|r\n|cffffdead　▶|r Deals |cff4374D9.6 million additional magic damage to a single enemy|r\n|cffffdead◎Additional Effect|r : Target area |cffff8c00Armor Break|r Enemies with 10 or more |cffff69b4Defense reduced by 25|r\n|cffffdead　▶|r This effect applies only once and does not stack with Jinbe Transcendence."
+              "originalText": "|cffFAED7DAttacks the enemy with Fishman Karate that has reached the ultimate level.|r\n\n|cffffdead◎Activation Condition|r : 85 Mana\n|cffffdead◎Range|r : 750\n|cffffdead◎Damage|r : |cff4374D91,200,000 Magic Damage|r\n|cffffdead　▶|r Deals |cff4374D9600,000 additional magic damage to a single enemy|r\n|cffffdead◎Additional Effect|r : Target area |cffff8c00Armor Break|r Enemies with 10 or more |cffff69b4Defense reduced by 25|r \n|cffffdead　▶|r This effect applies only once."
             }
           ]
         },
@@ -1807,10 +1816,12 @@
     },
     "legendary_toki": {
       "rawUnitIds": [
-        "h087"
+        "h087",
+        "h0B7"
       ],
       "baseUnitIds": [
-        "h087"
+        "h087",
+        "h0B7"
       ],
       "additions": [],
       "unverified": []
@@ -1857,7 +1868,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 115",
-              "originalText": "|cffFAED7D Increases the attack power of allies with a courageous shout that changed the fate of the world.|r\n\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎Range|r : 900 range around itself\n|cffffdead◎Rage|r : Increases friendly unit attack power by 20% + increases health and mana regeneration by 1\n|cffffdead　▶|r Cannot stack with other Rage skills\n|cffffdead◎Duration|r : 5 seconds"
+              "originalText": "|cffFAED7DIncreases the attack power of allies with a courageous shout that changed the fate of the world.|r\n\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎Range|r : 900 range around itself\n|cffffdead◎Rage|r : Increases friendly unit attack power by 20% + increases health and mana regeneration by 1\n|cffffdead　▶|r Cannot stack with other Rage skills\n|cffffdead◎Duration|r : 5 seconds"
             }
           ]
         }
@@ -1960,7 +1971,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "Move ignoring terrain",
-              "originalText": "|cffFAED7D He is a legendary figure who climbed the Red Line with his bare hands.|r\n\n|cffffdead◎Basic Effect|r : Move ignoring terrain\n|cffffdead◎Activation Condition|r : 22% chance on attack to stun a single enemy for 0.75 seconds (ignores resistance)",
+              "originalText": "|cffFAED7DHe is a legendary figure who climbed the Red Line with his bare hands.|r\n\n|cffffdead◎Basic Effect|r : Move ignoring terrain\n|cffffdead◎Activation Condition|r : 22% chance on attack to stun a single enemy for 0.75 seconds (ignores resistance)",
               "classification": "Flying classification confirmed by user; map verifies terrain-ignoring movement"
             }
           ]
@@ -2000,7 +2011,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 85 Mana",
-              "originalText": "|cffFAED7DCover the area with forest to deform the ground and bury enemies.|r\n\n|cffffdead◎Activation Condition|r : 85 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cffF15F5F1.5 million(x1~1.5) physical damage|r\n|cffffdead　▶|r Adds |cffA566FF225% additional fixed damage to story|r\n\n|cffc68a12Forestry Lv.1|r\n|cffffdead◎Activation Condition|r : When Gold Forest is activated\n|cffffdead◎range|r : 600\n|cffffdead◎Basic Effect|r: Reduces defense by 15 for 3.5 seconds within the targeted area."
+              "originalText": "|cffFAED7DCover the area with forest to deform the ground and bury enemies.|r\n\n|cffffdead◎Activation Condition|r : 85 Mana\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cffF15F5F1.5 million(x1~1.5) physical damage|r\n|cffffdead　▶|r Adds |cffA566FF225% additional fixed damage to story|r\n\n|cffc68a12Forestry Lv.1|r\n|cffffdead◎Activation Condition|r : When Gold Forest is activated\n|cffffdead◎Range|r : 600\n|cffffdead◎Basic Effect|r : Reduces defense by 15 for 3 seconds within the targeted area"
             }
           ]
         }
@@ -2039,7 +2050,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 100 Mana",
-              "originalText": "|cffFAED7DPours all his strength into delivering a powerful swing.|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D9125 million Magic Damage|r\n|cffffdead◎Additional Effect|r : 2.5 second stun in the affected area and |cffff8c004's Armor Break|r\n|cffffdead　▶|r 800 range reduces armor by 18 for 5 seconds"
+              "originalText": "|cffFAED7DPours all his strength into delivering a powerful swing.|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D91,250,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : 2.5 second stun in the affected area and |cffff8c004's Armor Break|r\n|cffffdead　▶|r 800 range reduces armor by 18 for 5 seconds"
             }
           ]
         }
@@ -2108,7 +2119,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 100 Mana",
-              "originalText": "|cffFAED7DIt is the Strike of the Rain Current, named because blood pours down like rain.|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D9225 million Magic Damage|r\n|cffffdead　▶|r Exclude Story |cff4374D9 1.75% of Total Health Bonus Magic Damage|r"
+              "originalText": "|cffFAED7DIt is the strike of Shiryu of the Rain, named because blood pours down like rain.|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D92,250,000 Magic Damage|r\n|cffffdead　▶|r Exclude Story |cff4374D91.75% of Total Health Bonus Magic Damage|r"
             }
           ]
         }
@@ -2133,10 +2144,12 @@
     },
     "hidden_carrot": {
       "rawUnitIds": [
-        "h07L"
+        "h07L",
+        "h07J"
       ],
       "baseUnitIds": [
-        "h07L"
+        "h07L",
+        "h07J"
       ],
       "additions": [],
       "unverified": []
@@ -2163,7 +2176,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 35 Mana",
-              "originalText": "|cffFAED7D Fires multiple circular slashes to cut down the enemy.|r\n\n|cffffdead◎Activation Condition|r : 35 Mana\n|cffffdead◎Damage|r : |cff4374D945 million Magic Damage|r\n|cffffdead◎Additional Effect|r : Damage proportional to total HP of a single enemy of that type |cff4374D9Magic Damage|r\n|cffffdead　▶|r Normal, Enraged : |cff4374D935% of total health magic damage|r\n|cffffdead　▶|r Boss : |cff4374D97% of total health magic damage|r"
+              "originalText": "|cffFAED7DFires multiple circular slashes to cut down the enemy.|r\n\n|cffffdead◎Activation Condition|r : 35 Mana\n|cffffdead◎Damage|r : |cff4374D9450,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : Damage proportional to total HP of a single enemy of that type |cff4374D9Magic Damage|r\n|cffffdead　▶|r Normal, Enraged : |cff4374D935% of total health magic damage|r\n|cffffdead　▶|r Boss : |cff4374D97% of total health magic damage|r"
             }
           ]
         }
@@ -2212,7 +2225,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 95",
-              "originalText": "|cffFAED7DUsing the power of the Target Target Fruit, throw Noir to target and attack enemies wherever they are.|r\n\n|cffffdead◎Activation Condition|r : Mana 95\n|cffffdead◎range|r : 800\n|cffffdead◎Damage|r : |cff4374D93 million + 4% of missing health magic damage|r\n|cffffdead◎Additional Effect|r : 1.5 second stun in the affected area"
+              "originalText": "|cffFAED7DUsing the power of the Target Target Fruit, throw Noir to target and attack enemies wherever they are.|r\n\n|cffffdead◎Activation Condition|r : Mana 95\n|cffffdead◎Range|r : 800\n|cffffdead◎Damage|r : |cff4374D93 million + 4% of missing health magic damage|r\n|cffffdead◎Additional Effect|r : 1.5 second stun in the affected area"
             }
           ]
         },
@@ -2261,7 +2274,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "150 Mana · Brain Spirit",
+            "detail": "Mana 150 · Brain Spirit",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -2270,8 +2283,8 @@
               "rawAbilityId": "A0BG",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7DGod Enel's power combines with the massive engine of Ark Maxim to generate a thundercloud that falls to the ground.|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead◎range|r : 800\n|cffffdead◎Damage|r : |cff4374D92150,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : 1.2 second stun in the affected area and |cff4374D9reduce Magic Defense by 10%|r + |cff66cdaaAmplify Explosive Damage by 10%|r"
+              "quote": "◎Activation Condition : Mana 150",
+              "originalText": "|cffFAED7DGod Enel's power combines with the massive engine of Ark Maxim to generate a thundercloud that falls to the ground.|r\n\n|cffffdead◎Activation Condition|r : Mana 150\n|cffffdead◎Range|r : 800\n|cffffdead◎Damage|r : |cff4374D92150,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : 1.2-second stun in the affected area, |cffc58affMagic Defense reduced by 10%|r + |cff66cdaaExplosive Damage amplified by 10%|r"
             }
           ]
         }
@@ -2301,7 +2314,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 100 Mana while Vegapunk's Knowledge is active",
-              "originalText": "|cffFAED7DFill the Sunny with the maximum amount of cola and fire the Roar Cannon.|r\n\n|cffffdead◎Activation Condition|r : 10% on attack when not knowing Vegapunk\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D920 million Magic Damage|r\n|cffffdead◎Additional Effect|r : 1.4 second stun in the affected area\n\n|cffc68a12Roar Cannon MAX|r\n|cffFAED7D Roar Cannon that gets stronger when with Franky|r\n\n|cffffdead◎Activation Condition|r : 100 Mana while Vegapunk's Knowledge is active\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D9185 million Magic Damage|r\n|cffffdead◎Additional Effect|r: Stuns a single enemy for 3 seconds and stuns the area for 3 seconds (ignores 70% resistance)"
+              "originalText": "|cffFAED7DFill the Sunny with the maximum amount of cola and fire the Roar Cannon.|r\n\n|cffffdead◎Activation Condition|r : 10% on attack when not knowing Vegapunk\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D9200,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : 1.4 second stun in the affected area\n\n|cffc68a12Roar Cannon MAX|r\n|cffFAED7DRoar Cannon that gets stronger when with Franky|r\n\n|cffffdead◎Activation Condition|r : 100 Mana while Vegapunk's Knowledge is active\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D91,850,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : Stuns a single enemy for 3 seconds and stuns the area for 3 seconds (ignores 70% resistance)"
             }
           ]
         }
@@ -2340,7 +2353,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 135 Mana",
-              "originalText": "|cffFAED7DAlthough it is less polished than Jinbe's, he still uses the powerful Fishman Karate Secret Technique, Muraikan.|r\n\n|cffffdead◎Activation Condition|r : 135 Mana\n|cffffdead◎range|r : 625\n|cffffdead◎Damage|r : |cffA566FF600,000 Fixed Damage|rx 6 times + |cff4374D91,000,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : 1.25 second stun in the affected area"
+              "originalText": "|cffFAED7DAlthough it is less polished compared to Jinbe, he still uses the powerful Fishman Karate Secret Technique, Muraikan.|r\n\n|cffffdead◎Activation Condition|r : 135 Mana\n|cffffdead◎Range|r : 625\n|cffffdead◎Damage|r : |cffA566FF600,000 Fixed Damage|r x 6 times + |cff4374D91,000,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : 1.25 second stun in the affected area"
             }
           ]
         }
@@ -2369,7 +2382,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 65",
-              "originalText": "|cffFAED7D Diving Headbutt, delivers a powerful headbutt in mid-air as a massive Brachiosaurus.|r\n\n|cffffdead◎Activation Condition|r : Mana 65\n|cffffdead◎Quick: |r Bosses and Berserk Units |cffff69b41 times limited condition-ignoring activation|r\n|cffffdead　▶|r Does not overlap with other fast breaks.\n|cffffdead◎Range|r : 600 range centered on the enemy\n|cffffdead◎Damage|r : |cffF15F5F1.65 million(x1~1.2) Physical Damage|r + |cff4374D9.65 million Magical Damage|r\n|cffffdead◎Additional Effect|r : |cffff8c003's Armor Break|r"
+              "originalText": "|cffFAED7DDiving Headbutt, delivers a powerful headbutt in mid-air as a massive Brachiosaurus.|r\n\n|cffffdead◎Activation Condition|r : Mana 65\n|cffffdead◎Quick: |r Bosses and Berserk Units |cffff69b41 times limited condition-ignoring activation|r\n|cffffdead　▶|r Does not overlap with other fast breaks. \n|cffffdead◎Range|r : 600 range centered on the enemy\n|cffffdead◎Damage|r : |cffF15F5F1.65 million(x1~1.2) Physical Damage|r + |cff4374D9650,000 Magical Damage|r\n|cffffdead◎Additional Effect|r : |cffff8c003's Armor Break|r"
             }
           ]
         }
@@ -2400,7 +2413,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 100 Mana",
-              "originalText": "|cffFAED7DCreates a giant phantom and self-destructs.|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎range|r : 500\n|cffffdead◎Damage|r : |cff66cdaa225k Explosive Damage|r\n|cffffdead◎Additional Effect|r : 1.5 second stun in the affected area"
+              "originalText": "|cffFAED7DCreates a giant phantom and self-destructs.|r \n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎Range|r : 500\n|cffffdead◎Damage|r : |cff66cdaa2,250,000 Explosive Damage|r\n|cffffdead◎Additional Effect|r : 1.5 second stun in the affected area"
             }
           ]
         }
@@ -2478,16 +2491,6 @@
       "additions": [],
       "unverified": []
     },
-    "alternate_carrot": {
-      "rawUnitIds": [
-        "h07J"
-      ],
-      "baseUnitIds": [
-        "h07J"
-      ],
-      "additions": [],
-      "unverified": []
-    },
     "alternate_kaku": {
       "rawUnitIds": [
         "h0CK"
@@ -2540,7 +2543,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 60 (Base healing 1 / +1 on attack)",
-              "originalText": "|cffFAED7DReplaces the ground with ocean currents to create massive waves and deliver a powerful shock to enemies.|r\n\n|cffffdead◎Activation Condition|r : Health 60 (Base healing 1 / +1 on attack)\n|cffffdead◎Cast Time|r : 0.8 seconds\n|cffffdead◎range|r : 625\n|cffffdead◎Damage|r : |cffF15F5F210 million physical damage|r\n|cffffdead　▶|r Deals |cffA566FF250% fixed damage to a single enemy|r\n|cffffdead◎Additional Effect|r : |cffff8c003's Armor Break|r (Stacks up to 75)"
+              "originalText": "|cffFAED7DReplaces the ground with ocean currents to create massive waves and deliver a powerful shock to enemies.|r\n\n|cffffdead◎Activation Condition|r : Health 60 (Base healing 1 / +1 on attack)\n|cffffdead◎Cast Time|r : 0.8 seconds\n|cffffdead◎Range|r : 625\n|cffffdead◎Damage|r : |cffF15F5F2,100,000 physical damage|r\n|cffffdead　▶|r Deals |cffA566FF250% fixed damage to a single enemy|r\n|cffffdead◎Additional Effect|r : |cffff8c003's Armor Break|r (Stacks up to 75)"
             }
           ]
         }
@@ -2569,7 +2572,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "Awaken for 4.5 seconds when mana reaches 150 · Awakening",
+            "detail": "Awakens for 4.5 seconds when mana reaches 150 · Awakening",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -2578,8 +2581,8 @@
               "rawAbilityId": "A0BM",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition: Awaken for 4.5 seconds when mana reaches 150",
-              "originalText": "|cffFAED7D Awaken the fruit to use even more powerful abilities.|r\n\n|cffffdead◎Activation Condition|r: Awaken for 4.5 seconds when mana reaches 150\n|cffffdead　▶|r Change attack type to Barrage and reduce base attack speed by 0.03 seconds\n|cffffdead　▶|r Change skill from String-String Fruit - Rainbow Thread → Deadly Bullet\n|cffffdead　▶|r String String Fruit - Spiderweb → Changed to Haewon White Snake\n|cffffdead　▶|r Increase Multi-Slice skill activation chance by 20%\n|cffffdead　▶|r Reduces enemy armor by 60 in an 850 radius for 7.5 seconds\n|cffffdead◎Penalty|r : Removes mana recovery on basic attacks"
+              "quote": "◎Activation Condition : Awakens for 4.5 seconds when mana reaches 150",
+              "originalText": "|cffFAED7DAwaken the fruit to use even more powerful abilities.|r\n\n|cffffdead◎Activation Condition|r : Awakens for 4.5 seconds when mana reaches 150\n|cffffdead　▶|r Change attack type to Barrage and reduce base attack speed by 0.03 seconds\n|cffffdead　▶|r Change skill from String-String Fruit - Rainbow Thread → Deadly Bullet\n|cffffdead　▶|r String String Fruit - Spiderweb → Changed to Haewon White Snake\n|cffffdead　▶|r Increase Multi-Slice skill activation chance by 20%\n|cffffdead　▶|r Reduces enemy armor by 60 in an 850 radius for 7.5 seconds\n|cffffdead◎Penalty|r : Removes mana recovery on basic attacks "
             }
           ]
         }
@@ -2610,7 +2613,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 40 (Base healing 0.5 / +1 on attack)",
-              "originalText": "|cffFAED7DRobin attacks the opponent with his giant foot.|r\n|cffa0a0a0- \"I think... it's going to come out a little... the 'devil' part of me!!\"|r\n\n|cffffdead◎Activation Condition|r : Health 40 (Base healing 0.5 / +1 on attack)\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cffF15F5F2.25 million + 1% of total HP physical damage|r\n|cffffdead◎Additional Effect|r : 1.15 second stun in the affected area (ignores resistance)"
+              "originalText": "|cffFAED7DRobin attacks the opponent with his giant foot.|r\n|cffa0a0a0- \"I think... it's going to come out a little... the 'devil' part of me!!\"|r\n\n|cffffdead◎Activation Condition|r : Health 40 (Base healing 0.5 / +1 on attack)\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cffF15F5F2.25 million + 1% of total HP physical damage|r\n|cffffdead◎Additional Effect|r : 1.15 second stun in the affected area (ignores resistance)"
             }
           ]
         }
@@ -2641,7 +2644,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 130 (Base recovery 0.25 / +1 on attack)",
-              "originalText": "|cffFAED7DA giant forest takes on a human form and rapidly transforms the surrounding nature into a forest.|r\n\n|cffffdead◎Activation Condition|r : Mana 130 (Base recovery 0.25 / +1 on attack)\n|cffffdead◎Basic Effect|r : Transform into a forest human and cast Forest Transformation|r\n|cffffdead◎Additional Effect|r : Base Attack Damage, Attack Speed Change|r\n|cffffdead　▶|r Basic attack 400 range splash\n|cffffdead　▶|r Duration 7 seconds\n|cffffdead◎Additional Effect 2|r : When triggered |cffff69b4 Gain 1 stack of Nutrient|r\n\n|cffc68a12Forestry|r\n|cffffdead◎Range|r : Self-centered 600 range + straight line 405 range\n|cffffdead◎Damage|r : Every 1 second |cffF15F5F1.45 million (x1~1.5) physical damage per second|r\n|cffffdead　▶|r Duration 3 seconds\n|cffffdead　▶|r Damage increased by 14,500 per 1 Intelligence / Damage increased by 10,000 per Nutrient stack"
+              "originalText": "|cffFAED7DA giant forest takes on a human form and rapidly transforms the surrounding nature into a forest.|r\n\n|cffffdead◎Activation Condition|r : Mana 130 (Base recovery 0.25 / +1 on attack)\n|cffffdead◎Basic Effect|r : Transform into a forest human and cast Forest Transformation|r\n|cffffdead◎Additional Effect|r : Base Attack Damage, Attack Speed Change|r\n|cffffdead　▶|r Basic attack 400 range splash\n|cffffdead　▶|r Duration 7 seconds\n|cffffdead◎Additional Effect 2|r : When triggered |cffff69b4Gain 1 stack of Nutrient|r\n\n|cffc68a12Forestry|r\n|cffffdead◎Range|r : Self-centered 600 range + straight line 405 range\n|cffffdead◎Damage|r : Every 1 second |cffF15F5F1.45 million (x1~1.5) physical damage per second|r\n|cffffdead　▶|r Duration 3 seconds\n|cffffdead　▶|r Damage increased by 14,500 per 1 Intelligence / Damage increased by 10,000 per Nutrient stack"
             }
           ]
         }
@@ -2672,7 +2675,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 160 Mana",
-              "originalText": "|cffFAED7DAfter wrapping himself in Armament Haki, he surrounds himself with flames generated by high-speed friction to deliver a powerful punch.|r\n|cffa0a0a0- \"I won't lose anyone again!\"|r\n\n|cffffdead◎Activation Condition|r : 160 Mana\n|cffffdead◎Cast Time|r : 0.625 seconds\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cffF15F5F2.25 million (x1~1.5) physical damage|r + |cff4374D94.25 million (x1~1.5) + 1.5% of total HP magical damage|r\n|cffffdead　▶|r Deals |cff4374D9 damage plus 200% of bonus magic damage|r to a single target\n|cffffdead　▶|r Increases Redhawk base damage by 30,000 per 1 Strength|r\n|cffffdead◎Additional Effect|r : 2.5 second stun in the affected area\n|cffffdead◎Additional Effect 2|r : |cffff8c007's Armor Break|r"
+              "originalText": "|cffFAED7DAfter wrapping himself in Armament Haki, he surrounds himself with flames generated by high-speed friction to deliver a powerful punch.|r\n|cffa0a0a0- \"I won't lose anyone again!\"|r\n\n|cffffdead◎Activation Condition|r : 160 Mana\n|cffffdead◎Cast Time|r : 0.625 seconds\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cffF15F5F2.25 million (x1~1.5) physical damage|r + |cff4374D94.25 million (x1~1.5) + 1.5% of total HP magical damage|r\n|cffffdead　▶|r Deals |cff4374D9damage plus 200% of bonus magic damage|r to a single target\n|cffffdead　▶|r Increases Redhawk base damage by 30,000 per 1 Strength|r\n|cffffdead◎Additional Effect|r : 2.5 second stun in the affected area\n|cffffdead◎Additional Effect 2|r : |cffff8c007's Armor Break|r"
             }
           ]
         }
@@ -2719,7 +2722,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 40 (Base healing 0.33 / +1 on attack)",
-              "originalText": "|cffFAED7DNo one can escape the Curse of Strowman.|r\n\n|cffffdead◎Activation Condition|r : Health 40 (Base healing 0.33 / +1 on attack)\n|cffffdead◎range|r : 500\n|cffffdead◎Damage|r : Deals |cffF15F5F150,000 physical damage on every hit|r\n|cffffdead◎Hit Count|r : Base 4 hits + |cffff69b450%|r of debuff count added"
+              "originalText": "|cffFAED7DNo one can escape the Curse of Strowman.|r\n\n|cffffdead◎Activation Condition|r : Health 40 (Base healing 0.33 / +1 on attack)\n|cffffdead◎Range|r : 500\n|cffffdead◎Damage|r : Deals |cffF15F5F150,000 physical damage on every hit|r\n|cffffdead◎Hit Count|r : Base 4 hits + |cffff69b450%|r of debuff count added"
             }
           ]
         }
@@ -2748,7 +2751,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 125 Mana",
-              "originalText": "|cffFAED7DA technology that delivers a shock to the core of all things to inflict massive damage|r\n\n|cffffdead◎Activation Condition|r : 125 Mana\n|cffffdead◎range|r : 500\n|cffffdead◎Damage|r : |cffF15F5F3.75 million(x1~2) + 1% of total HP Physical Damage|r\n|cffffdead◎Additional Effect|r : 1.25 second stun in the affected area (ignores resistance)"
+              "originalText": "|cffFAED7DA technology that delivers a shock to the core of all things to inflict massive damage|r\n\n|cffffdead◎Activation Condition|r : 125 Mana\n|cffffdead◎Range|r : 500\n|cffffdead◎Damage|r : |cffF15F5F3.75 million(x1~2) + 1% of total HP Physical Damage|r\n|cffffdead◎Additional Effect|r : 1.25 second stun in the affected area (ignores resistance)"
             }
           ]
         }
@@ -2778,7 +2781,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 140 Mana",
-              "originalText": "|cffFAED7D Usopp fires a fireball shaped like a phoenix, dealing massive damage to enemies. |r\n\n|cffffdead◎Activation Condition|r : 140 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D92.25 million Magic Damage|r + |cffF15F5F1 million + 2% of Total Health Physical Damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area"
+              "originalText": "|cffFAED7DUsopp fires a fireball shaped like a phoenix, dealing massive damage to enemies.|r\n\n|cffffdead◎Activation Condition|r : 140 Mana\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D92.25 million Magic Damage|r + |cffF15F5F1 million + 2% of Total Health Physical Damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area"
             }
           ]
         }
@@ -2809,7 +2812,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 145 Mana",
-              "originalText": "|cffFAED7DReleases a powerful spiral slash.|r\n\n|cffffdead◎Activation Condition|r : 145 Mana\n|cffffdead◎range|r : 525\n|cffffdead◎Damage|r : |cff4374D92 million(x1.0 ~ 2.5) Magic Damage|r\n|cffffdead　▶|r Deals |cffF15F5F120,000 physical damage every 0.1 seconds for 1.15 seconds|r\n|cffffdead◎Additional Effect|r : 3-second stun in the affected area (ignores resistance)"
+              "originalText": "|cffFAED7DReleases a powerful spiral slash.|r\n\n|cffffdead◎Activation Condition|r : 145 Mana\n|cffffdead◎Range|r : 525\n|cffffdead◎Damage|r : |cff4374D92 million(x1.0 ~ 2.5) Magic Damage|r\n|cffffdead　▶|r Deals |cffF15F5F120,000 physical damage every 0.1 seconds for 1.15 seconds|r \n|cffffdead◎Additional Effect|r : 3-second stun in the affected area (ignores resistance)"
             }
           ]
         }
@@ -2828,7 +2831,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "100 Mana · Fishman Karate Secret Techniques :: Rogue Hall",
+            "detail": "Mana 90 · Fishman Karate Secret Techniques :: Rogue Hall",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -2837,8 +2840,8 @@
               "rawAbilityId": "A0P7",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 100 Mana",
-              "originalText": "|cffFAED7DUses the Fishman Karate secret technique, the Rogue's Gate.|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cffF15F5F2.5 million physical damage |r\n|cffffdead◎Additional Effect|r : 2.4 second stun in the affected area and |cffff8c003's Armor Break|r\n|cffffdead◎Additional Effect 2|r : Target area |cffff8c00Armor Break|r Enemies with 10 or more |cffff69b4Defense reduced by 25|r\n|cffffdead　▶|r This effect applies only once and does not stack with Jinbe Legend."
+              "quote": "◎Activation Condition : Mana 90",
+              "originalText": "|cffFAED7DUses the Fishman Karate secret technique, the Rogue's Gate.|r\n\n|cffffdead◎Activation Condition|r : Mana 90\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cffF15F5F2.5 million physical damage |r\n|cffffdead◎Additional Effect|r : 2.4 second stun in the affected area and |cffff8c003's Armor Break|r"
             }
           ]
         },
@@ -2879,7 +2882,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "150 Mana · Rumble Ball Rampage",
+            "detail": "Mana 150 · Rumble Ball Rampage",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -2888,8 +2891,8 @@
               "rawAbilityId": "A0ON",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7D Rumble Ball enters berserk state.|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead◎Basic Effect|r : Transforms into Chopper Monster Point state\n|cffffdead　▶|r Attack speed reduction and attack power increase\n|cffffdead　▶|r Basic attack 400 range splash|r\n|cffffdead　▶|r Duration 4 seconds|r"
+              "quote": "◎Activation Condition : Mana 150",
+              "originalText": "|cffFAED7DRumble Ball enters berserk state.|r\n\n|cffffdead◎Activation Condition|r : Mana 150\n|cffffdead◎Basic Effect|r : Transforms into Chopper Monster Point state\n|cffffdead　▶|r Attack speed reduction and attack power increase\n|cffffdead　▶|r Basic attack 400 range splash|r\n|cffffdead　▶|r Duration 4 seconds|r"
             }
           ]
         }
@@ -2908,7 +2911,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "140 Mana · High-density gravity :: Sinkhole",
+            "detail": "140 Mana · High-Density Gravity : Sinkhole :: Lv.1",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -2918,7 +2921,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 140 Mana",
-              "originalText": "|cffFAED7DCreates a sinkhole through gravity of tremendous density.|r\n|cffa0a0a0\"Isn't the number of people to protect what needs to be considered first, rather than the number of enemies?\"|r\n\n|cffffdead◎Activation Condition|r : 140 Mana\n|cffffdead◎range|r : 650\n|cffffdead◎Damage|r : |cff4374D9625 million Magic Damage|r\n|cffffdead◎Aftershock|r : Reduces movement speed by 99% for 4 seconds within the affected area"
+              "originalText": "|cffFAED7DCreates a sinkhole through gravity of tremendous density.|r\n|cffa0a0a0\"Isn't the number of people to protect what needs to be considered first, rather than the number of enemies?\"|r\n\n|cffffdead◎Activation Condition|r : 140 Mana\n|cffffdead◎Cast Time|r : 1.8 seconds \n|cffffdead◎Range|r : 650\n|cffffdead◎Damage|r : |cff4374D96,250,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : 2.6 second stun in the affected area"
             }
           ]
         }
@@ -2950,7 +2953,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 95 (Base healing 0.33 / +1 on attack)",
-              "originalText": "|cffFAED7DTransforms using the fruit's ability.|r\n\n|cffffdead◎Activation Condition|r : Health 95 (Base healing 0.33 / +1 on attack)\n|cffffdead　▶|r Increase Attack Power by 75000|r\n|cffffdead　▶|r Reduces basic attack cooldown by 0.07 seconds|r\n|cffffdead　▶|r Increased the activation chance of Imperial Wrap to 25%|r\n|cffffdead　▶|r Activate Magic Seal on every hit|r\n|cffffdead　▶|r Duration 3.5 seconds|r\n\n|cffc68a12Musibinga|r\n|cffffdead◎Activation Condition|r : Cast Mushibinga on the first attack of Incarnation\n|cffffdead◎Range|r : Enemy center 800\n|cffffdead◎First Hit Damage|r : |cff4374D9215 million(x0.8~1.5) Magic Damage|r\n|cffffdead◎Follow-up Damage|r : |cffF15F5F700,000(x0.8~1.5) x 9 Physical Damage|r\n|cffffdead◎Additional Effect|r : 2.25 second stun in the affected area (ignores resistance)\n|cffffdead◎Cast Time|r : 0.9 seconds"
+              "originalText": "|cffFAED7DTransforms using the fruit's ability.|r\n\n|cffffdead◎Activation Condition|r : Health 95 (Base healing 0.33 / +1 on attack)\n|cffffdead　▶|r Increase Attack Power by 75000|r\n|cffffdead　▶|r Reduces basic attack cooldown by 0.07 seconds|r\n|cffffdead　▶|r Increased the activation chance of Imperial Wrap to 25%|r\n|cffffdead　▶|r Activate Magic Seal on every hit|r\n|cffffdead　▶|r Duration 3.5 seconds|r\n\n|cffc68a12Musibinga|r\n|cffffdead◎Activation Condition|r : Cast Mushibinga on the first attack of Incarnation\n|cffffdead◎Range|r : Enemy center 800\n|cffffdead◎First Hit Damage|r : |cff4374D92,150,000(x0.8~1.5) Magic Damage|r\n|cffffdead◎Follow-up Damage|r : |cffF15F5F700,000(x0.8~1.5) x 9 Physical Damage|r\n|cffffdead◎Additional Effect|r : 2.25 second stun in the affected area (ignores resistance)\n|cffffdead◎Cast Time|r : 0.9 seconds"
             }
           ]
         }
@@ -2966,7 +2969,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 95 (Base healing 0.33 / +1 on attack)",
-              "originalText": "|cffFAED7DTransforms using the fruit's ability.|r\n\n|cffffdead◎Activation Condition|r : Health 95 (Base healing 0.33 / +1 on attack)\n|cffffdead　▶|r Increase Attack Power by 75000|r\n|cffffdead　▶|r Reduces basic attack cooldown by 0.07 seconds|r\n|cffffdead　▶|r Increased the activation chance of Imperial Wrap to 25%|r\n|cffffdead　▶|r Activate Magic Seal on every hit|r\n|cffffdead　▶|r Duration 3.5 seconds|r\n\n|cffc68a12Musibinga|r\n|cffffdead◎Activation Condition|r : Cast Mushibinga on the first attack of Incarnation\n|cffffdead◎Range|r : Enemy center 800\n|cffffdead◎First Hit Damage|r : |cff4374D9215 million(x0.8~1.5) Magic Damage|r\n|cffffdead◎Follow-up Damage|r : |cffF15F5F700,000(x0.8~1.5) x 9 Physical Damage|r\n|cffffdead◎Additional Effect|r : 2.25 second stun in the affected area (ignores resistance)\n|cffffdead◎Cast Time|r : 0.9 seconds"
+              "originalText": "|cffFAED7DTransforms using the fruit's ability.|r\n\n|cffffdead◎Activation Condition|r : Health 95 (Base healing 0.33 / +1 on attack)\n|cffffdead　▶|r Increase Attack Power by 75000|r\n|cffffdead　▶|r Reduces basic attack cooldown by 0.07 seconds|r\n|cffffdead　▶|r Increased the activation chance of Imperial Wrap to 25%|r\n|cffffdead　▶|r Activate Magic Seal on every hit|r\n|cffffdead　▶|r Duration 3.5 seconds|r\n\n|cffc68a12Musibinga|r\n|cffffdead◎Activation Condition|r : Cast Mushibinga on the first attack of Incarnation\n|cffffdead◎Range|r : Enemy center 800\n|cffffdead◎First Hit Damage|r : |cff4374D92,150,000(x0.8~1.5) Magic Damage|r\n|cffffdead◎Follow-up Damage|r : |cffF15F5F700,000(x0.8~1.5) x 9 Physical Damage|r\n|cffffdead◎Additional Effect|r : 2.25 second stun in the affected area (ignores resistance)\n|cffffdead◎Cast Time|r : 0.9 seconds"
             }
           ]
         }
@@ -2975,51 +2978,22 @@
     "transcendence_bonney": {
       "rawUnitIds": [
         "H0BX",
-        "H0BY"
+        "H0BY",
+        "h0CH"
       ],
       "baseUnitIds": [
         "H0BX",
-        "H0BY"
+        "H0BY",
+        "h0CH"
       ],
-      "additions": [
+      "additions": [],
+      "unverified": [
         {
-          "previous": [],
-          "replacement": {
-            "category": "mana-skill",
-            "detail": "150 Mana · A future like Nika",
-            "source": "warcraft-map"
-          },
-          "evidence": [
-            {
-              "file": "war3map.w3a",
-              "rawAbilityId": "A0V8",
-              "field": "aub1",
-              "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7DRealizes a future that would normally be impossible into reality.|r\n|cffa0a0a0\"Actually, I wanted to live with the three of us. If I were a loner, I even thought I'd just want to die!\"|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead◎Basic Effect|r: Transforms into Nika, basic attack speed increases and the chance of all skills activating increases\n|cffffdead　▶|r Near Death Experience: Changed to reduce mana by 4 when activated\n|cffffdead　▶|r Oil Shock: Changed to reduce mana by 2 upon activation\n|cffffdead　▶|r Returns to Bonnie when mana reaches 0.\n\n|cffc68a12Liberation Nika Punch|r\n|cffffdead◎Activation Condition|r : Immediately upon transforming into Nika\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D93 million magic damage|r\n|cffffdead　▶|r Deals |cffF15F5F200% additional physical damage to enemies with 40 stacks of 'Age Manipulation'|r\n|cffffdead◎Additional Effect|r : 3-second stun in the affected area (ignores resistance)"
-            }
-          ]
-        },
-        {
-          "previous": [],
-          "replacement": {
-            "category": "hp-skill",
-            "detail": "Bonnie's HP 10 or less · Big Eater",
-            "source": "warcraft-map"
-          },
-          "evidence": [
-            {
-              "file": "war3map.w3a",
-              "rawAbilityId": "A0VA",
-              "field": "aub1",
-              "level": 1,
-              "quote": "◎Activation Condition : Bonnie's HP 10 or less",
-              "originalText": "|cffFAED7D Bonnie recovers stamina lost through meals.|r\n\n|cffffdead◎Activation Condition|r : Bonnie's HP 10 or less\n|cffffdead◎Basic Effect|r : Bonnie quickly recovers health and is incapacitated until 150 health is recovered.\n|cffffdead◎Additional Effect|r : Mana Recovery 45"
-            }
-          ]
+          "category": "mana-skill",
+          "originalNote": "Command: bonney tr (Distorted Future). Stun 0.6s; stacking armor reduction up to 40; current-HP damage. Mana skill: Nika transformation with a 2s incapacitation penalty. Upgrade 4 removes the penalty.",
+          "reason": "Previous annotation has no explicit resource activation requirement in readable map object data; war3map.j is unavailable. No filter category or value is guessed."
         }
-      ],
-      "unverified": []
+      ]
     },
     "transcendence_tashigi": {
       "rawUnitIds": [
@@ -3045,7 +3019,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 135 Mana",
-              "originalText": "|cffFAED7DSwordsmanship that cuts down enemies so fast they are mistaken for clones|r\n|cffa0a0a0- \"Discern the enemy with your own eyes!\"|r\n\n|cffffdead◎Activation Condition|r : 135 Mana\n|cffffdead◎range|r : 800\n|cffffdead◎Damage|r : Per hit |cff4374D936 million + Strength x 4000 Magic Damage|r\n|cffffdead◎Attack Count|r : 14 times\n|cffffdead◎Additional Effect|r : When skill is activated, |cff4374D910% of total HP magic damage|r to lane monsters"
+              "originalText": "|cffFAED7DSwordsmanship that cuts down enemies so fast they are mistaken for clones|r\n|cffa0a0a0- \"Discern the enemy with your own eyes!\"|r\n\n|cffffdead◎Activation Condition|r : 135 Mana\n|cffffdead◎Range|r : 800\n|cffffdead◎Damage|r : Per hit |cff4374D9360,000 + Strength x 4000 Magic Damage|r\n|cffffdead◎Attack Count|r : 14 times\n|cffffdead◎Additional Effect|r : When skill is activated, |cff4374D910% of total HP magic damage|r to lane monsters"
             }
           ]
         }
@@ -3074,7 +3048,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 200 Mana",
-              "originalText": "|cffFAED7DUnleash the energy of the infinite power source 'Mother Flame' to annihilate enemies.|r\n\n|cffffdead◎Activation Condition|r : 200 Mana\n|cffffdead◎range|r : 575\n|cffffdead◎Damage|r : |cffF15F5F4.25 million Physical Damage|r + |cffA566FF4.25 million Fixed Damage|r\n|cffffdead◎Basic Effect|r : Stuns the area for 2.75 seconds\n|cffffdead◎Replay|r : Restores 90 mana to your 'Satellites' for 3 seconds\n|cffffdead　▶|r Cannot stack with other regeneration skills"
+              "originalText": "|cffFAED7DUnleash the energy of the infinite power source 'Mother Flame' to annihilate enemies.|r\n\n|cffffdead◎Activation Condition|r : 200 Mana\n|cffffdead◎Range|r : 575\n|cffffdead◎Damage|r : |cffF15F5F4.25 million Physical Damage|r + |cffA566FF4.25 million Fixed Damage|r\n|cffffdead◎Basic Effect|r : Stuns the area for 2.75 seconds\n|cffffdead◎Regeneration|r : Restores 90 mana to your 'Satellites' for 3 seconds\n|cffffdead　▶|r Cannot stack with other regeneration skills"
             }
           ]
         }
@@ -3103,7 +3077,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 200 Mana",
-              "originalText": "|cffFAED7DUnleash the energy of the infinite power source 'Mother Flame' to annihilate enemies.|r\n\n|cffffdead◎Activation Condition|r : 200 Mana\n|cffffdead◎range|r : 575\n|cffffdead◎Damage|r : |cffF15F5F4.25 million Physical Damage|r + |cffA566FF4.25 million Fixed Damage|r\n|cffffdead◎Basic Effect|r : Stuns the area for 2.75 seconds\n|cffffdead◎Replay|r : Restores 90 mana to your 'Satellites' for 3 seconds\n|cffffdead　▶|r Cannot stack with other regeneration skills"
+              "originalText": "|cffFAED7DUnleash the energy of the infinite power source 'Mother Flame' to annihilate enemies.|r\n\n|cffffdead◎Activation Condition|r : 200 Mana\n|cffffdead◎Range|r : 575\n|cffffdead◎Damage|r : |cffF15F5F4.25 million Physical Damage|r + |cffA566FF4.25 million Fixed Damage|r\n|cffffdead◎Basic Effect|r : Stuns the area for 2.75 seconds\n|cffffdead◎Regeneration|r : Restores 90 mana to your 'Satellites' for 3 seconds\n|cffffdead　▶|r Cannot stack with other regeneration skills"
             }
           ]
         }
@@ -3132,7 +3106,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 200 Mana",
-              "originalText": "|cffFAED7DUnleash the energy of the infinite power source 'Mother Flame' to annihilate enemies.|r\n\n|cffffdead◎Activation Condition|r : 200 Mana\n|cffffdead◎range|r : 575\n|cffffdead◎Damage|r : |cffF15F5F4.25 million Physical Damage|r + |cffA566FF4.25 million Fixed Damage|r\n|cffffdead◎Basic Effect|r : Stuns the area for 2.75 seconds\n|cffffdead◎Replay|r : Restores 90 mana to your 'Satellites' for 3 seconds\n|cffffdead　▶|r Cannot stack with other regeneration skills"
+              "originalText": "|cffFAED7DUnleash the energy of the infinite power source 'Mother Flame' to annihilate enemies.|r\n\n|cffffdead◎Activation Condition|r : 200 Mana\n|cffffdead◎Range|r : 575\n|cffffdead◎Damage|r : |cffF15F5F4.25 million Physical Damage|r + |cffA566FF4.25 million Fixed Damage|r\n|cffffdead◎Basic Effect|r : Stuns the area for 2.75 seconds\n|cffffdead◎Regeneration|r : Restores 90 mana to your 'Satellites' for 3 seconds\n|cffffdead　▶|r Cannot stack with other regeneration skills"
             }
           ]
         }
@@ -3161,7 +3135,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 200 Mana",
-              "originalText": "|cffFAED7DUnleash the energy of the infinite power source 'Mother Flame' to annihilate enemies.|r\n\n|cffffdead◎Activation Condition|r : 200 Mana\n|cffffdead◎range|r : 575\n|cffffdead◎Damage|r : |cffF15F5F4.25 million Physical Damage|r + |cffA566FF4.25 million Fixed Damage|r\n|cffffdead◎Basic Effect|r : Stuns the area for 2.75 seconds\n|cffffdead◎Replay|r : Restores 90 mana to your 'Satellites' for 3 seconds\n|cffffdead　▶|r Cannot stack with other regeneration skills"
+              "originalText": "|cffFAED7DUnleash the energy of the infinite power source 'Mother Flame' to annihilate enemies.|r\n\n|cffffdead◎Activation Condition|r : 200 Mana\n|cffffdead◎Range|r : 575\n|cffffdead◎Damage|r : |cffF15F5F4.25 million Physical Damage|r + |cffA566FF4.25 million Fixed Damage|r\n|cffffdead◎Basic Effect|r : Stuns the area for 2.75 seconds\n|cffffdead◎Regeneration|r : Restores 90 mana to your 'Satellites' for 3 seconds\n|cffffdead　▶|r Cannot stack with other regeneration skills"
             }
           ]
         }
@@ -3190,7 +3164,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 85 (Base healing 0.5 / +1 on attack)",
-              "originalText": "|cffFAED7D Strikes the enemy with darkness strong enough to subdue the Sun of Ace, the Great Flame Emperor.|r\n\n|cffffdead◎Activation Condition|r : Health 85 (Base healing 0.5 / +1 on attack)\n|cffffdead◎Range|r : 925 range around itself\n|cffffdead◎Damage|r : |cff4374D9175 million + 2.5% of current HP Magic Damage|r\n|cffffdead　▶|r Damage increases by 60,000 per 1 Strength"
+              "originalText": "|cffFAED7DStrikes the enemy with darkness strong enough to subdue the Sun of Ace, the Great Flame Emperor.|r\n\n|cffffdead◎Activation Condition|r : Health 85 (Base healing 0.5 / +1 on attack)\n|cffffdead◎Range|r : 925 range around itself\n|cffffdead◎Damage|r : |cff4374D91,750,000 + 2.5% of current HP Magic Damage|r\n|cffffdead　▶|r Damage increases by 60,000 per 1 Strength"
             }
           ]
         }
@@ -3233,7 +3207,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 135 Mana",
-              "originalText": "|cffFAED7DThrows a sphere of room to envelop the opponent.|r\n|cffa0a0a0- \"The conditions are the same. The winner gets to eat it all!\"|r\n\n|cffffdead◎Activation Condition|r : 135 Mana\n|cffffdead◎range|r : Self-centered 825 range\n|cffffdead◎Basic Effect|r : Increases your Attack by 30,000 + Increases the Attack of all allied units in the room by 20% for 9 seconds\n|cffffdead　▶|r Room duration 5 seconds\n|cffffdead　▶|r Health continuously recovers when Room is activated\n|cffffdead◎Aftershock|r : Reduces movement speed by 45% for 5 seconds within the affected area\n|cffffdead　▶|r does not overlap with the aftershocks of Gamma Knife.\n\n|cffc68a12cut|r\n|cffffdead◎Activation Condition|r : HP 250 (Recovers 50 when Room is activated)\n|cffffdead◎Range|r : 600 range centered on the enemy\n|cffffdead◎Damage|r : |cff4374D9250 million Magic Damage|r\n|cffffdead　▶|r Activates only once during the room duration."
+              "originalText": "|cffFAED7DThrows a sphere of room to envelop the opponent.|r\n|cffa0a0a0- \"The conditions are the same. The winner gets to eat it all!\"|r\n\n|cffffdead◎Activation Condition|r : 135 Mana\n|cffffdead◎Range|r : Self-centered 825 range\n|cffffdead◎Basic Effect|r : Increases your Attack by 30,000 + Increases the Attack of all allied units in the room by 20% for 9 seconds\n|cffffdead　▶|r Room duration 5 seconds\n|cffffdead　▶|r Health continuously recovers when Room is activated\n|cffffdead◎Aftershock|r : Reduces movement speed by 45% for 5 seconds within the affected area\n|cffffdead　▶|r does not overlap with the aftershocks of Gamma Knife.\n\n|cffc68a12cut|r\n|cffffdead◎Activation Condition|r : HP 250 (Recovers 50 when Room is activated)\n|cffffdead◎Range|r : 600 range centered on the enemy\n|cffffdead◎Damage|r : |cff4374D92,500,000 Magic Damage|r\n|cffffdead　▶|r Activates only once during the room duration."
             }
           ]
         },
@@ -3251,7 +3225,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : HP 250 (Recovers 50 when Room is activated)",
-              "originalText": "|cffFAED7DThrows a sphere of room to envelop the opponent.|r\n|cffa0a0a0- \"The conditions are the same. The winner gets to eat it all!\"|r\n\n|cffffdead◎Activation Condition|r : 135 Mana\n|cffffdead◎range|r : Self-centered 825 range\n|cffffdead◎Basic Effect|r : Increases your Attack by 30,000 + Increases the Attack of all allied units in the room by 20% for 9 seconds\n|cffffdead　▶|r Room duration 5 seconds\n|cffffdead　▶|r Health continuously recovers when Room is activated\n|cffffdead◎Aftershock|r : Reduces movement speed by 45% for 5 seconds within the affected area\n|cffffdead　▶|r does not overlap with the aftershocks of Gamma Knife.\n\n|cffc68a12cut|r\n|cffffdead◎Activation Condition|r : HP 250 (Recovers 50 when Room is activated)\n|cffffdead◎Range|r : 600 range centered on the enemy\n|cffffdead◎Damage|r : |cff4374D9250 million Magic Damage|r\n|cffffdead　▶|r Activates only once during the room duration."
+              "originalText": "|cffFAED7DThrows a sphere of room to envelop the opponent.|r\n|cffa0a0a0- \"The conditions are the same. The winner gets to eat it all!\"|r\n\n|cffffdead◎Activation Condition|r : 135 Mana\n|cffffdead◎Range|r : Self-centered 825 range\n|cffffdead◎Basic Effect|r : Increases your Attack by 30,000 + Increases the Attack of all allied units in the room by 20% for 9 seconds\n|cffffdead　▶|r Room duration 5 seconds\n|cffffdead　▶|r Health continuously recovers when Room is activated\n|cffffdead◎Aftershock|r : Reduces movement speed by 45% for 5 seconds within the affected area\n|cffffdead　▶|r does not overlap with the aftershocks of Gamma Knife.\n\n|cffc68a12cut|r\n|cffffdead◎Activation Condition|r : HP 250 (Recovers 50 when Room is activated)\n|cffffdead◎Range|r : 600 range centered on the enemy\n|cffffdead◎Damage|r : |cff4374D92,500,000 Magic Damage|r\n|cffffdead　▶|r Activates only once during the room duration."
             }
           ]
         }
@@ -3292,7 +3266,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 115",
-              "originalText": "|cffFAED7DDelivers a powerful blow to enemies who let their guard down, lulled into a corner by party music.|r\n|cffa0a0a0- \"Yes, I have already cut it.\"|r\n\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎range|r : 525\n|cffffdead◎Damage : |cff4374D93 million magic damage |r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area\n|cffffdead　▶|r Enemies hit by Kint Pias Fantasia |cff87cefa Magic damage amplified by 10%|r"
+              "originalText": "|cffFAED7DDelivers a powerful blow to enemies who let their guard down, lulled into a corner by party music.|r\n|cffa0a0a0- \"Yes, I have already cut it.\"|r\n\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎Range|r : 525\n|cffffdead◎Damage : |cff4374D93 million magic damage |r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area\n|cffffdead　▶|r Enemies hit by Kint Pias Fantasia |cff87cefaMagic damage amplified by 10%|r"
             }
           ]
         }
@@ -3323,7 +3297,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 115",
-              "originalText": "|cffFAED7D Sanji delivers a meteor-like kick to the enemy while in Diable Jambe.|r\n|cffa0a0a0- \"My passion!!! surpasses the temperature of the flame!\"|r\n\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎Damage|r : |cff4374D9333 million magic damage in a 600 range|r\n|cffffdead　▶|r Deals |cff4374D92 million additional magic damage to a single enemy|r"
+              "originalText": "|cffFAED7DSanji delivers a meteor-like kick to the enemy while in Diable Jambe.|r\n|cffa0a0a0- \"My passion!!! surpasses the temperature of the flame!\"|r\n\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎Damage|r : |cff4374D93,330,000 magic damage in a 600 range|r\n|cffffdead　▶|r Deals |cff4374D92 million additional magic damage to a single enemy|r"
             }
           ]
         }
@@ -3352,7 +3326,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "▶ Activates when 35 mana is filled (Base healing 1.35)",
-              "originalText": "|cffFAED7D Manifests immense power.|r\n\n|cffffdead◎Activation Condition|r : Automatically activates every 14.25 seconds\n|cffffdead　▶|r Activates when 35 mana is filled (Base healing 1.35)\n|cffffdead◎range|r : 1100\n|cffffdead◎Damage|r : |cff4374D9150 million Magic Damage|r\n|cffffdead◎Additional Effect|r : Stun for 3 seconds in the affected area (ignores resistance)"
+              "originalText": "|cffFAED7DManifests immense power.|r\n\n|cffffdead◎Activation Condition|r : Automatically activates every 14.25 seconds\n|cffffdead　▶|r Activates when 35 mana is filled (Base healing 1.35)\n|cffffdead◎Range|r : 1100\n|cffffdead◎Damage|r : |cff4374D91,500,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : Stun for 3 seconds in the affected area (ignores resistance)"
             }
           ]
         }
@@ -3381,7 +3355,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 85 Mana",
-              "originalText": "|cffFAED7DSubdue enemies with a fist shaped like a king cobra.|r\n\n|cffffdead◎Activation Condition|r : 85 Mana\n|cffffdead◎range|r : 500\n|cffffdead◎Damage|r : |cff4374D93.5 million(x1~1.5) Magic Damage |r\n|cffffdead　▶|r Single enemy |cff4374D950% bonus magic damage|r and 2-second stun"
+              "originalText": "|cffFAED7DSubdue enemies with a fist shaped like a king cobra.|r\n\n|cffffdead◎Activation Condition|r : 85 Mana\n|cffffdead◎Range|r : 500\n|cffffdead◎Damage|r : |cff4374D93.5 million(x1~1.5) Magic Damage |r\n|cffffdead　▶|r Single enemy |cff4374D950% bonus magic damage|r and 2-second stun"
             }
           ]
         }
@@ -3412,7 +3386,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 120 Mana",
-              "originalText": "|cffFAED7D The Sea King dives with its massive body and inflicts tremendous damage.|r\n\n|cffffdead◎Activation Condition|r : 120 Mana\n|cffffdead◎range|r : 800\n|cffffdead◎Damage|r : |cff4374D9335 million + 6% of missing health(x1~1.5) magic damage|r\n|cffffdead　▶|r Deals more powerful damage the lower the enemy's current health.\n|cffffdead◎Additional Effect|r : 3-second stun in the affected area (ignores resistance)"
+              "originalText": "|cffFAED7DThe Sea King dives with its massive body and inflicts tremendous damage.|r\n\n|cffffdead◎Activation Condition|r : 120 Mana\n|cffffdead◎Range|r : 800\n|cffffdead◎Damage|r : |cff4374D93,350,000 + 6% of missing health(x1~1.5) magic damage|r\n|cffffdead　▶|r Deals more powerful damage the lower the enemy's current health.\n|cffffdead◎Additional Effect|r : 3-second stun in the affected area (ignores resistance)"
             }
           ]
         }
@@ -3443,7 +3417,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition 2 : Consumes 40 mana when mana is 50 or more",
-              "originalText": "|cffFAED7D Freezes the surroundings, turning them into a vast land of ice.|r\n\n|cffffdead◎Activation Condition|r : 12.5% chance on attack\n|cffffdead◎Activation Condition 2|r : Consumes 40 mana when mana is 50 or more\n|cffffdead◎Cast Time|r : 0.5 seconds\n|cffffdead◎Range|r : 700 range centered on the enemy\n|cffffdead◎Damage|r : |cff4374D9225 million Magic Damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area"
+              "originalText": "|cffFAED7DFreezes the surroundings, turning them into a vast land of ice.|r\n\n|cffffdead◎Activation Condition|r : 12.5% chance on attack\n|cffffdead◎Activation Condition 2|r : Consumes 40 mana when mana is 50 or more\n|cffffdead◎Cast Time|r : 0.5 seconds\n|cffffdead◎Range|r : 700 range centered on the enemy\n|cffffdead◎Damage|r : |cff4374D92,250,000 Magic Damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area"
             }
           ]
         }
@@ -3472,7 +3446,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 135 Mana",
-              "originalText": "|cffFAED7DStorms fist-shaped magma from the air to deal damage to enemies.|r\n\n|cffffdead◎Activation Condition|r : 135 Mana\n|cffffdead◎Range|r : Drop point range 465\n|cffffdead◎Damage|r : |cff4374D9999999 Magic Damage|r\n|cffffdead◎Number of meteors|r : 7|r"
+              "originalText": "|cffFAED7DStorms fist-shaped magma from the air to deal damage to enemies.|r\n\n|cffffdead◎Activation Condition|r : 135 Mana\n|cffffdead◎Range|r : Drop point range 465\n|cffffdead◎Damage|r : |cff4374D9999999 Magic Damage|r\n|cffffdead◎Number of meteors|r : 7|r "
             }
           ]
         }
@@ -3507,7 +3481,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 40 (Base healing 0.2 / +1 on attack)",
-              "originalText": "|cffFAED7DCreates a massive steel hand to grab and crush enemies.|r\n\n|cffffdead◎Activation Condition|r : Health 40 (Base healing 0.2 / +1 on attack)\n|cffffdead◎Cast Time|r : 0.5 seconds\n|cffffdead◎range|r : 500\n|cffffdead◎Damage|r : |cff4374D9444000 Magic Damage|r\n|cffffdead　▶|r Deals |cff4374D950% additional magic damage|r to enemies within a 250 radius of the center\n|cffffdead　▶|r Damage increases by 50,000 per 1 Strength\n|cffffdead◎Additional Effect|r : 2.2 second stun in the affected area"
+              "originalText": "|cffFAED7DCreates a massive steel hand to grab and crush enemies.|r\n\n|cffffdead◎Activation Condition|r : Health 40 (Base healing 0.2 / +1 on attack)\n|cffffdead◎Cast Time|r : 0.5 seconds\n|cffffdead◎Range|r : 500\n|cffffdead◎Damage|r : |cff4374D94,440,000 Magic Damage|r\n|cffffdead　▶|r Deals |cff4374D950% additional magic damage|r to enemies within a 250 radius of the center\n|cffffdead　▶|r Damage increases by 50,000 per 1 Strength\n|cffffdead◎Additional Effect|r : 2.2 second stun in the affected area"
             }
           ]
         }
@@ -3538,7 +3512,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition 2 : Consumes 50 mana if mana is 75 or higher",
-              "originalText": "|cffFAED7DFires a massive number of light spheres to obliterate the area.|r\n\n|cffffdead◎Activation Condition|r : 6% chance on attack\n|cffffdead◎Activation Condition 2|r : Consumes 50 mana if mana is 75 or higher\n|cffffdead◎Range|r : 575 range centered on the enemy\n|cffffdead◎Damage|r : |cff4374D9.25 million + Dexterity x2500(x1~1.5) Magic Damage per hit|r\n|cffffdead◎Hit Count|r : 15 hits"
+              "originalText": "|cffFAED7DFires a massive number of light spheres to obliterate the area.|r\n\n|cffffdead◎Activation Condition|r : 6% chance on attack\n|cffffdead◎Activation Condition 2|r : Consumes 50 mana if mana is 75 or higher\n|cffffdead◎Range|r : 575 range centered on the enemy\n|cffffdead◎Damage|r : |cff4374D9250,000 + Dexterity x2500(x1~1.5) Magic Damage per hit|r\n|cffffdead◎Hit Count|r : 15 hits"
             }
           ]
         }
@@ -3558,7 +3532,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "150 Mana · Radical Beam",
+            "detail": "Mana 150 · Radical Beam",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -3567,8 +3541,8 @@
               "rawAbilityId": "A0G6",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7DFranky fires a powerful destructive beam forward.|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead◎Range|r : Straight line 425 range\n|cffffdead◎Damage|r : |cff4374D9250 million Magic Damage|r"
+              "quote": "◎Activation Condition : Mana 150",
+              "originalText": "|cffFAED7DFranky fires a powerful destructive beam forward.|r\n\n|cffffdead◎Activation Condition|r : Mana 150\n|cffffdead◎Range|r : Straight line 425 range\n|cffffdead◎Damage|r : |cff4374D92,500,000 Magic Damage|r"
             }
           ]
         },
@@ -3576,13 +3550,13 @@
           "previous": [
             {
               "category": "mana-skill",
-              "detail": "150 Mana · Radical Beam",
+              "detail": "Mana 150 · Radical Beam",
               "source": "warcraft-map"
             }
           ],
           "replacement": {
             "category": "mana-skill",
-            "detail": "150 Mana · General Franky BF-38",
+            "detail": "Mana 150 · General Franky BF-38",
             "source": "warcraft-map",
             "condition": "Upgrade 4"
           },
@@ -3592,8 +3566,8 @@
               "rawAbilityId": "A188",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7DTransforms into Franky's general.|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead　▶|r Duration 6 seconds\n|cffffdead　▶|r General Sword Skill Added\n|cffffdead　▶|r Cou de Vent! → General Beam Skill Change\n\n|cffc68a12General Press|r\n|cffffdead◎Activation Condition|r : Activates immediately after Franky transforms into General\n|cffffdead◎range|r : 800\n|cffffdead◎Damage|r : |cff4374D94 million magic damage|r",
+              "quote": "◎Activation Condition : Mana 150",
+              "originalText": "|cffFAED7DTransforms into Franky's general.|r\n\n|cffffdead◎Activation Condition|r : Mana 150\n|cffffdead　▶|r Duration 6 seconds\n|cffffdead　▶|r General Sword Skill Added\n|cffffdead　▶|r Cou de Vent! → General Beam Skill Change\n\n|cffc68a12General Press|r\n|cffffdead◎Activation Condition|r : Activates immediately after Franky transforms into General\n|cffffdead◎Range|r : 800\n|cffffdead◎Damage|r : |cff4374D94 million magic damage|r",
               "acquisition": {
                 "rawAbilityId": "A12D",
                 "field": "aub1",
@@ -3629,7 +3603,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 150 (+1 on attack)",
-              "originalText": "|cffFAED7DUnleashes a powerful shockwave enveloped in Armament Haki to obliterate the enemy.|r\n\n|cffffdead◎Activation Condition|r : Health 150 (+1 on attack)\n|cffffdead◎range|r : 700\n|cffffdead◎Damage|r : |cff4374D9355 million Magic Damage|r"
+              "originalText": "|cffFAED7DUnleashes a powerful shockwave enveloped in Armament Haki to obliterate the enemy.|r\n\n|cffffdead◎Activation Condition|r : Health 150 (+1 on attack)\n|cffffdead◎Range|r : 700\n|cffffdead◎Damage|r : |cff4374D93,550,000 Magic Damage|r"
             }
           ]
         }
@@ -3647,18 +3621,18 @@
         {
           "previous": [],
           "replacement": {
-            "category": "mana-skill",
-            "detail": "120 Mana · Repetitive Training",
+            "category": "hp-skill",
+            "detail": "HP 50 (Base healing 0.5 / +1 on attack) · Repetitive Training",
             "source": "warcraft-map"
           },
           "evidence": [
             {
               "file": "war3map.w3a",
-              "rawAbilityId": "A0TD",
+              "rawAbilityId": "A0RF",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 120 Mana",
-              "originalText": "|cffffdead◎Activation Condition|r : 120 Mana\n|cffffdead◎Basic Effect|r : |cffc68a12Crush|r Skill Activation\n|cffffdead　▶|r Changes to |cff1e90ffTrueno Sentencia|r skill upon reaching level 20 of Descendant of Legend and meeting the level-up conditions."
+              "quote": "◎Activation Condition : Health 50 (Base healing 0.5 / +1 on attack)",
+              "originalText": "|cffffdead◎Activation Condition|r : Health 50 (Base healing 0.5 / +1 on attack)\n|cffffdead◎Basic Effect|r : |cffc68a12Crush|r Skill Activation\n|cffffdead　▶|r Changes to |cff1e90ffTrueno Sentencia|r skill upon reaching level 20 of Descendant of Legend and meeting the level-up conditions."
             }
           ]
         }
@@ -3687,7 +3661,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : When HP is 35 or higher, 15% chance to consume 17 HP on attack (base healing 1.5)",
-              "originalText": "|cffFAED7D Create multiple fists out of rice cakes to crush enemies.|r\n\n|cffffdead◎Activation Condition|r : When HP is 35 or higher, 15% chance to consume 17 HP on attack (base healing 1.5)\n|cffffdead◎Basic Effect|r : Max Attack Speed for 1.25 seconds\n|cffffdead◎Damage|r : 415 range on each attack |cffF15F5F75% of base attack damage + 100,000 physical damage|r"
+              "originalText": "|cffFAED7DCreate multiple fists out of rice cakes to crush enemies.|r\n\n|cffffdead◎Activation Condition|r : When HP is 35 or higher, 15% chance to consume 17 HP on attack (base healing 1.5)\n|cffffdead◎Basic Effect|r : Max Attack Speed for 1.25 seconds\n|cffffdead◎Damage|r : 415 range on each attack |cffF15F5F75% of base attack damage + 100,000 physical damage|r"
             }
           ]
         }
@@ -3726,7 +3700,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Enemy Armor Break 50 or more + Mana 35 or more",
-              "originalText": "|cffFAED7DPrepare to execute the enemy.|r\n\n|cffffdead◎Activation Condition|r : Enemy |cffff8c00Armor Break|r 50 or more + Mana 35 or more\n|cffffdead◎Basic Effect|r : Consumes 33 mana and becomes Executioner for 1.25 seconds\n|cffffdead　▶|r Increases attack speed by 25% while in Executioner form\n|cffffdead　▶|r Does not activate if you are already in Executioner state.\n\n|cffc68a12Decapitation|r\n|cffffdead◎Activation Condition|r : Executioner State\n|cffffdead◎Basic Effect|r : 'Brutal Swordsmanship' skill is enhanced and activates with a 100% probability\n|cffffdead　▶|r Range and damage increase by 1.5x, and |cffff8c001 Armor Break|r to nearby enemies (decrease up to 75)\n|cffffdead　▶|r |cffA566FF10 million fixed damage to a single enemy|r (|cffA566FF100 million fixed damage|r to bosses, story enemies, and enraged enemies)"
+              "originalText": "|cffFAED7DPrepare to execute the enemy.|r\n\n|cffffdead◎Activation Condition|r : Enemy |cffff8c00Armor Break|r 50 or more + Mana 35 or more\n|cffffdead◎Basic Effect|r : Consumes 33 mana and becomes Executioner for 1.25 seconds\n|cffffdead　▶|r Increases attack speed by 25% while in Executioner form\n|cffffdead　▶|r Does not activate if you are already in Executioner state.\n\n|cffc68a12Decapitation|r\n|cffffdead◎Activation Condition|r : Executioner State\n|cffffdead◎Basic Effect|r : 'Brutal Swordsmanship' skill is enhanced and activates with a 100% probability\n|cffffdead　▶|r Range and damage increase by 1.5x, and |cffff8c001 Armor Break|r to nearby enemies (decrease up to 75)\n|cffffdead　▶|r Single enemy |cffA566FF10,000,000 fixed damage|r (Boss, Story, Enraged: |cffA566FF100,000 fixed damage|r)"
             }
           ]
         }
@@ -3755,7 +3729,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 55",
-              "originalText": "|cffFAED7D She dispatches Buggy's Delivery to help her. But it seems Alvida has a different objective?|r\n|cffa0a0a0- \"It's time to set sail!\"|r\n\n|cffffdead◎Activation Condition|r : Mana 55\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D92.5 million Magic Damage|r + |cffF15F5F10% of Missed Health Bonus Physical Damage|r\n|cffffdead　▶|r 3-second stun in the affected area\n|cffffdead◎Additional Effect|r : |cffff8c0010's Armor Break|r\n|cffffdead◎Rage|r : Increases the attack power of allied units within a 750 range by 33% for 4.5 seconds.\n|cffffdead　▶|r Cannot stack with other Rage skills"
+              "originalText": "|cffFAED7DShe dispatches Buggy's Delivery to help her. But it seems Alvida has a different objective?|r\n|cffa0a0a0- \"It's time to set sail!\"|r\n\n|cffffdead◎Activation Condition|r : Mana 55\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D92.5 million Magic Damage|r + |cffF15F5F10% of Missed Health Bonus Physical Damage|r\n|cffffdead　▶|r 3-second stun in the affected area\n|cffffdead◎Additional Effect|r : |cffff8c0010's Armor Break|r\n|cffffdead◎Rage|r : Increases the attack power of allied units within a 750 range by 33% for 4.5 seconds. \n|cffffdead　▶|r Cannot stack with other Rage skills"
             }
           ]
         }
@@ -3775,7 +3749,7 @@
           "previous": [],
           "replacement": {
             "category": "hp-skill",
-            "detail": "When HP is 15 or higher, 15% chance to consume 7 HP on attack (base healing 0.5) · Phoenix Man",
+            "detail": "3% chance to consume 15 HP on attack (base healing 0.5) · Phoenix Man",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -3784,8 +3758,8 @@
               "rawAbilityId": "A15N",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : When HP is 15 or higher, 15% chance to consume 7 HP on attack (base healing 0.5)",
-              "originalText": "|cffFAED7DUses a kick that emits a shockwave.|r\n\n|cffffdead◎Activation Condition|r : When HP is 15 or higher, 15% chance to consume 7 HP on attack (base healing 0.5)\n|cffffdead◎range|r : 450\n|cffffdead◎Damage|r : |cff4374D975 million Magic Damage|r\n|cffffdead　▶|r If the single target is a lane monster |cff66cdaa 30% of current health explosive damage|r\n|cffffdead　▶|r Boss, |cff4374D9.2 million magic damage|r to Story\n|cffffdead　▶|r When activated, |cff4374D975 million magic damage to 8 additional targets|r\n|cffffdead◎Additional Effect|r : Stun single enemy for 2 seconds"
+              "quote": "◎Activation Condition : 3% chance to consume 15 HP on attack (base healing 0.5)",
+              "originalText": "|cffFAED7DUses a kick that emits a shockwave.|r\n\n|cffffdead◎Activation Condition|r : 3% chance to consume 15 HP on attack (base healing 0.5)\n|cffffdead　▶|r Activation chance increases proportionally to health (max 100%)\n|cffffdead◎Range|r : 450\n|cffffdead◎Damage|r : |cff4374D9750,000 Magic Damage|r\n|cffffdead　▶|r If single target is a lane monster |cff66cdaa30% of current health explosive damage|r\n|cffffdead　▶|r Boss, |cff4374D9200,000 magic damage to Story|r\n|cffffdead　▶|r When activated, |cff4374D9750,000 magic damage to 8 additional targets|r\n|cffffdead◎Additional Effect|r : Stun single enemy for 2 seconds"
             }
           ]
         },
@@ -3793,13 +3767,13 @@
           "previous": [
             {
               "category": "hp-skill",
-              "detail": "When HP is 15 or higher, 15% chance to consume 7 HP on attack (base healing 0.5) · Phoenix Man",
+              "detail": "3% chance to consume 15 HP on attack (base healing 0.5) · Phoenix Man",
               "source": "warcraft-map"
             }
           ],
           "replacement": {
             "category": "hp-skill",
-            "detail": "When HP is 15 or higher, 18% chance to consume 10 HP on attack (Base healing 0.5 / +1 on attack) · The Flame of the Phoenix",
+            "detail": "On attack, 3% chance to consume 10 HP (base recovery 0.5) · The Flame of the Phoenix",
             "source": "warcraft-map",
             "condition": "Phoenix form"
           },
@@ -3809,14 +3783,14 @@
               "rawAbilityId": "A17K",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : When HP is 15 or higher, 18% chance to consume 10 HP on attack (Base healing 0.5 / +1 on attack)",
-              "originalText": "|cffFAED7D Attacks enemies with blue flames.|r\n\n|cffffdead◎Activation Condition|r : When HP is 15 or higher, 18% chance to consume 10 HP on attack (Base healing 0.5 / +1 on attack)\n|cffffdead◎range|r : 500\n|cffffdead◎Damage|r : |cffF15F5F400% of base attack damage + 500,000 physical damage|r\n|cffffdead　▶|r When activated, |cff4374D975 million magic damage to 8 additional targets|r\n|cffffdead　▶|r |cffA566FF40% additional fixed damage to a single enemy|r\n|cffffdead　▶|r Critical hits may apply.|r",
+              "quote": "◎Activation Condition : On attack, 3% chance to consume 10 HP (base recovery 0.5)",
+              "originalText": "|cffFAED7DAttacks enemies with blue flames.|r\n\n|cffffdead◎Activation Condition|r : On attack, 3% chance to consume 10 HP (base recovery 0.5)\n|cffffdead　▶|r Activation chance increases proportionally to health (max 100%)\n|cffffdead◎Range|r : 500\n|cffffdead◎Damage|r : |cffF15F5F400% of base attack damage + 500,000 physical damage|r\n|cffffdead　▶|r When activated, |cff4374D9750,000 magic damage to 8 additional targets|r\n|cffffdead　▶|r |cffA566FF40% additional fixed damage to a single enemy|r\n|cffffdead　▶|r Critical hits may apply.|r",
               "acquisition": {
                 "rawAbilityId": "A172",
                 "field": "aub1",
                 "level": 1,
                 "quote": "Phoenix Form",
-                "originalText": "|cffFAED7DMarco can transform.|r\n\n|cffffdead◎Human Form|r : Attack Speed increased by 125% / Attack Power decreased / 10% chance on attack to deal 20% of |cff66cdaaCurrent HP additional explosive damage to a single enemy|r (200,000 against special monsters)\n|cffffdead◎Phoenix Form|r : Attack Speed Decrease / Attack Power Increase / |cff1e90ffMythical Beast - Phoenix Fruit|r Enhancement\n|cffffdead◎Cooldown|r : 10.75 seconds"
+                "originalText": "|cffFAED7DMarco can transform.|r\n\n|cffffdead◎Human Form|r : Attack Speed increased by 125% / Attack Power decreased / 10% chance on attack to deal |cff66cdaa20% of current HP additional explosive damage to a single enemy|r (200,000 against special monsters)\n|cffffdead◎Phoenix Form|r : Attack Speed Decrease / Attack Power Increase / |cff1e90ffMythical Zoan - Phoenix Fruit|r Enhancement\n|cffffdead◎Cooldown|r : 10.75 seconds"
               }
             }
           ]
@@ -3856,7 +3830,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 50 (Base healing 0.25 / +1 on attack)",
-              "originalText": "|cffFAED7D Act stealthily to silence the enemy.|r\n\n|cffffdead◎Activation Condition|r : 12.5% chance on attack\n|cffffdead◎Damage|r : |cff4374D9.6 million magic damage|r to a single enemy\n|cffffdead　▶|r Deals |cff66cdaa7.5% of total health as additional explosive damage to lane monsters|r\n|cffffdead　▶|r Deals |cff4374D91.5% of total health as additional magic damage to bosses|r\n|cffffdead◎Additional Effect|r : Uses clones, but the activation probability and effect are halved.\n\n|cffc68a12Ambush|r\n|cffffdead◎Activation Condition|r : Health 50 (Base healing 0.25 / +1 on attack)\n|cffffdead◎Quick: |r Bosses and Berserk Units |cffff69b41 times limited condition-ignoring activation|r\n|cffffdead　▶|r Does not overlap with other fast breaks.\n|cffffdead◎Basic Effect|r : Use 'Stealth' skill with 300% increased damage\n|cffffdead◎Additional Effect|r : Guaranteed summon of a clone"
+              "originalText": "|cffFAED7DAct stealthily to silence the enemy.|r\n\n|cffffdead◎Activation Condition|r : 12.5% chance on attack\n|cffffdead◎Damage|r : |cff4374D9600,000 magic damage|r to a single enemy\n|cffffdead　▶|r Deals |cff66cdaa7.5% of total health as additional explosive damage to lane monsters|r\n|cffffdead　▶|r Deals |cff4374D91.5% of total health as additional magic damage to bosses|r\n|cffffdead◎Additional Effect|r : Uses clones, but the activation probability and effect are halved.\n\n|cffc68a12Ambush|r\n|cffffdead◎Activation Condition|r : Health 50 (Base healing 0.25 / +1 on attack)\n|cffffdead◎Quick: |r Bosses and Berserk Units |cffff69b41 times limited condition-ignoring activation|r\n|cffffdead　▶|r Does not overlap with other fast breaks. \n|cffffdead◎Basic Effect|r : Use 'Stealth' skill with 300% increased damage\n|cffffdead◎Additional Effect|r : Guaranteed summon of a clone"
             }
           ]
         }
@@ -3895,7 +3869,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 145 Mana",
-              "originalText": "|cffFAED7DDrops a giant thundercloud unleashed at maximum power by God Enel to completely devastate the area.|r\n\n|cffffdead◎Activation Condition|r : 145 Mana\n|cffffdead◎range|r : 800\n|cffffdead◎Damage|r : |cff4374D94.5 million + 2% of total HP Magic Damage|r\n|cffffdead　▶|r Enemies hit by Lightning Shadow |cff87cefa Magic Defense reduced by 18%|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area"
+              "originalText": "|cffFAED7DDrops a giant thundercloud unleashed at maximum power by God Enel to completely devastate the area.|r\n\n|cffffdead◎Activation Condition|r : 145 Mana\n|cffffdead◎Range|r : 800 \n|cffffdead◎Damage|r : |cff4374D94.5 million + 2% of total HP Magic Damage|r\n|cffffdead　▶|r Enemies hit by Lightning Shadow have |cffc58affMagic Defense reduced by 18%|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area"
             }
           ]
         }
@@ -3924,7 +3898,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 160 Mana",
-              "originalText": "|cffFAED7DGarp throws a giant special cannonball.|r\n\n|cffffdead◎Activation Condition|r : 160 Mana\n|cffffdead◎range|r : 650\n|cffffdead◎Damage|r : |cffF15F5F6 million + 5% of total HP physical damage|r\n|cffffdead◎Additional Effect|r : 2.5 second stun in the affected area"
+              "originalText": "|cffFAED7DGarp throws a giant special cannonball.|r\n\n|cffffdead◎Activation Condition|r : 160 Mana\n|cffffdead◎Range|r : 650\n|cffffdead◎Damage|r : |cffF15F5F6 million + 5% of total HP physical damage|r\n|cffffdead◎Additional Effect|r : 2.5 second stun in the affected area"
             }
           ]
         }
@@ -3943,7 +3917,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "Mana 115 · Pluto's Haunting Spirit :: Lv.2",
+            "detail": "Mana 115 · Dark King's Haunting Spirit :: Lv.2",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -3953,7 +3927,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 115",
-              "originalText": "|cffFAED7DUses a powerful Haki that even ordinary people find difficult to handle.|r\n\n|cffffdead◎Basic Effect|r: Reduces enemy defense by 20 within a 900 range\n\n|cffc68a12Empowerment|r\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎Range|r : 800 range centered on the enemy\n|cffffdead◎Damage|r : |cffF15F5F2.75 million(x1 ~ 1.5) Physical Damage|r + |cff4374D91.25 million Magical Damage|r\n|cffffdead　▶|r If the target is a line monster, there is a 40% chance of instant death.\n|cffffdead◎Additional Effect|r: 3-second stun in the affected area (1 second for boss) and |cffff8c005's Armor Break|r (stacks up to 75)"
+              "originalText": "|cffFAED7DUses a powerful Haki that even ordinary people find difficult to handle.|r\n\n|cffffdead◎Basic Effect|r : Reduces enemy defense by 20 within a 900 range\n\n|cffc68a12Empowerment|r\n|cffffdead◎Activation Condition|r : Mana 115\n|cffffdead◎Range|r : 800 range centered on the enemy\n|cffffdead◎Damage|r : |cffF15F5F2.75 million(x1 ~ 1.5) Physical Damage|r + |cff4374D91.25 million Magical Damage|r\n|cffffdead　▶|r If the target is a line monster, there is a 40% chance of instant death.\n|cffffdead◎Additional Effect|r : 3-second stun in the affected area (1 second for boss) and |cffff8c005's Armor Break|r (stacks up to 75)"
             }
           ]
         }
@@ -3972,7 +3946,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "150 Mana · Ancient Weapons",
+            "detail": "Mana 150 · Ancient Weapons",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -3981,8 +3955,8 @@
               "rawAbilityId": "A0JM",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7DInflicts powerful damage using the power of ancient weapons.|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead◎range|r : 800\n|cffffdead◎Damage|r : |cff4374D91.7 million Magic Damage|r + |cffF15F5F7.25 million(x1~1.5) Physical Damage|r\n|cffffdead◎Dizziness|r : Reduces the movement speed of enemies hit by the skill by 200% for 3.25 seconds."
+              "quote": "◎Activation Condition : Mana 150",
+              "originalText": "|cffFAED7DInflicts powerful damage using the power of ancient weapons.|r\n\n|cffffdead◎Activation Condition|r : Mana 150\n|cffffdead◎Range|r : 800\n|cffffdead◎Damage|r : |cff4374D91.7 million Magic Damage|r + |cffF15F5F7.25 million(x1~1.5) Physical Damage|r\n|cffffdead◎Dizziness|r : Reduces the movement speed of enemies hit by the skill by 200% for 3.25 seconds."
             }
           ]
         }
@@ -3991,10 +3965,12 @@
     },
     "immortal_gaban": {
       "rawUnitIds": [
-        "h04F"
+        "h04F",
+        "h0CQ"
       ],
       "baseUnitIds": [
-        "h04F"
+        "h04F",
+        "h0CQ"
       ],
       "additions": [
         {
@@ -4011,7 +3987,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 45",
-              "originalText": "|cffFAED7DSwings an axe wrapped in Conqueror's Haki to slice the enemy in two.|r\n\n|cffffdead◎Activation Condition|r : Mana 45\n|cffffdead◎Damage|r : Single enemy type, proportional to total HP |cffA566FFFixed Damage|r\n|cffffdead　▶|r Line Monster, Enraged : |cffA566FF 55% of Total Health Fixed Damage|r\n|cffffdead　▶|r Boss : |cffA566FF 15% of total health fixed damage|r\n|cffffdead　▶|r Story : |cffA566FF 10% of total HP fixed damage|r"
+              "originalText": "|cffFAED7DSwings an axe wrapped in Conqueror's Haki to slice the enemy in two.|r\n\n|cffffdead◎Activation Condition|r : Mana 45\n|cffffdead◎Damage|r : Single enemy type, proportional to total HP |cffA566FFFixed Damage|r\n|cffffdead　▶|r Line Monster, Berserk : |cffA566FF40% of total HP fixed damage|r\n|cffffdead　▶|r Boss : |cffA566FF15% of total health fixed damage|r\n|cffffdead　▶|r Story : |cffA566FF10% of total HP fixed damage|r"
             }
           ]
         }
@@ -4043,7 +4019,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 100 (Base healing 0.33 / +1 on attack)",
-              "originalText": "|cffFAED7DAfter transforming into a dragon, it devastates the area in front with a powerful breath attack.|r\n\n|cffffdead◎Activation Condition|r : Health 100 (Base healing 0.33 / +1 on attack)\n|cffffdead◎range|r : 900\n|cffffdead◎Damage|r : |cff4374D9285k Magic Damage|r + |cffF15F5F111k 1111(x 1~1.5) * 9 times Physical Damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the affected area (ignores resistance)\n|cffffdead　▶|r Units do not disappear in human form"
+              "originalText": "|cffFAED7DAfter transforming into a dragon, it devastates the area in front with a powerful breath attack.|r\n\n|cffffdead◎Activation Condition|r : Health 100 (Base healing 0.33 / +1 on attack)\n|cffffdead◎Range|r : 900\n|cffffdead◎Damage|r : |cff4374D92,850,000 Magic Damage|r + |cffF15F5F1,111,111(x 1~1.5) * 9 times Physical Damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the affected area (ignores resistance)\n|cffffdead　▶|r Units do not disappear in human form"
             }
           ]
         }
@@ -4072,7 +4048,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 115 (Base healing 0.5 / +1 on attack)",
-              "originalText": "|cffFAED7DCauses a massive earthquake with the power of the Tremor-Tremor Fruit.|r\n\n|cffffdead◎Activation Condition|r : Health 115 (Base healing 0.5 / +1 on attack)\n|cffffdead◎range|r : 700\n|cffffdead◎Damage|r : |cff4374D9.5 million Magic Damage (1 hit)|r + |cffF15F5F2.75 million (x1 ~ 1.5) Physical Damage (2 hits)|r\n|cffffdead◎Additional Effect|r : Stun for 3 seconds in the affected area (ignores 50% resistance)"
+              "originalText": "|cffFAED7DCauses a massive earthquake with the power of the Tremor-Tremor Fruit.|r\n\n|cffffdead◎Activation Condition|r : Health 115 (Base healing 0.5 / +1 on attack)\n|cffffdead◎Range|r : 700\n|cffffdead◎Damage|r : |cff4374D9500,000 Magic Damage (1 hit)|r + |cffF15F5F2.75 million (x1 ~ 1.5) Physical Damage (2 hits)|r\n|cffffdead◎Additional Effect|r : Stun for 3 seconds in the affected area (ignores 50% resistance)"
             }
           ]
         }
@@ -4091,7 +4067,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "150 Mana · Der Sterkste Strike :: Lv.1",
+            "detail": "Mana 150 · Der Sterkste Strike :: Lv.1",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -4100,8 +4076,8 @@
               "rawAbilityId": "A0WU",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7D Bullet's hardened fist barrage|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : First hit |cffF15F5F1.5 million x (Armada :: Attack Power Level x 50%) Physical Damage|r\n|cffffdead◎Bonus Damage|r : Multi-hit |cffF15F5F100,000 x (Armada :: Attack Power Level x 10%) * 12 hits Physical Damage|r\n|cffffdead◎Additional Effect|r : Stuns the area for 2 seconds"
+              "quote": "◎Activation Condition : Mana 150",
+              "originalText": "|cffFAED7DBullet's hardened fist barrage|r\n\n|cffffdead◎Activation Condition|r : Mana 150\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : First hit |cffF15F5F1.5 million x (Armada :: Attack Power Level x 50%) Physical Damage|r\n|cffffdead◎Bonus Damage|r : Multi-hit |cffF15F5F100,000 x (Armada :: Attack Power Level x 10%) * 12 hits Physical Damage|r\n|cffffdead◎Additional Effect|r : 2-second stun in the affected area"
             }
           ]
         }
@@ -4130,7 +4106,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 160 Mana",
-              "originalText": "|cffFAED7D Forms a storm accompanied by lightning, causing massive damage.|r\n\n|cffffdead◎Activation Condition|r : 160 Mana\n|cffffdead◎Range|r : 425 range centered on the enemy\n|cffffdead◎Damage|r : Magic damage per lightning strike |cff4374D9.3 million(x1~2)|r\n|cffffdead　▶|r Lightning strikes a total of 11 times\n|cffffdead◎Duration|r : 3 seconds"
+              "originalText": "|cffFAED7DForms a storm accompanied by lightning, causing massive damage.|r\n\n|cffffdead◎Activation Condition|r : 160 Mana\n|cffffdead◎Range|r : 425 range centered on the enemy\n|cffffdead◎Damage|r : Magic damage per lightning strike |cff4374D9300,000(x1~2)|r\n|cffffdead　▶|r Lightning strikes a total of 11 times\n|cffffdead◎Duration|r : 3 seconds"
             }
           ]
         }
@@ -4159,7 +4135,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 115 (Base healing 0.25 / +1 on attack)",
-              "originalText": "|cffFAED7D lets out a frenzied roar like a bolt of lightning.|r\n\n|cffffdead◎Activation Condition|r : Health 115 (Base healing 0.25 / +1 on attack)\n|cffffdead◎range|r : 900\n|cffffdead◎Damage|r : |cff4374D91% of Total Health Magic Damage + 900,000 Magic Damage|r (6 times)"
+              "originalText": "|cffFAED7Dlets out a frenzied roar like a bolt of lightning.|r\n\n|cffffdead◎Activation Condition|r : Health 115 (Base healing 0.25 / +1 on attack)\n|cffffdead◎Range|r : 900\n|cffffdead◎Damage|r : |cff4374D91% of Total Health Magic Damage + 900,000 Magic Damage|r (6 times)"
             }
           ]
         }
@@ -4190,7 +4166,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 75 (Base healing 1 / +1 on attack)",
-              "originalText": "|cffFAED7DUses a shockwave of immense pressure to obliterate the area.|r\n\n|cffffdead◎Activation Condition|r : Health 75 (Base healing 1 / +1 on attack)\n|cffffdead◎Range|r : 450 range centered on enemy + 300 range instant cast\n|cffffdead◎Damage|r : |cff4374D9Total 4 million magic damage (2 million over 1 second + 2 million instant damage)|r"
+              "originalText": "|cffFAED7DUses a shockwave of immense pressure to obliterate the area.|r\n\n|cffffdead◎Activation Condition|r : Health 75 (Base healing 1 / +1 on attack)\n|cffffdead◎Range|r : 450\n|cffffdead◎Damage|r : |cff4374D9(500,000 x 4) + (2,000,000 + 3% Current HP) Magic Damage|r"
             }
           ]
         }
@@ -4219,7 +4195,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 125 Mana",
-              "originalText": "|cffFAED7D Forms lions in six directions to pounce and deal massive damage.|r\n\n|cffffdead◎Activation Condition|r : 125 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D9325 million(x1 ~ 1.5) Magic Damage|r\n|cffffdead　▶|r Enemies damaged by eye damage |cff87cefa Magic damage amplified by 15%|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area"
+              "originalText": "|cffFAED7DForms lions in six directions to pounce and deal massive damage.|r\n\n|cffffdead◎Activation Condition|r : 125 Mana\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D93,250,000(x1 ~ 1.5) Magic Damage|r\n|cffffdead　▶|r Enemies damaged by eye damage |cff87cefaMagic damage amplified by 15%|r \n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area"
             }
           ]
         }
@@ -4248,7 +4224,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 160 Mana",
-              "originalText": "|cffFAED7DFires a Dyna Stone with power comparable to ancient weapons through the Battle Smasher.|r\n\n|cffffdead◎Activation Condition|r : 160 Mana\n|cffffdead◎range|r : 725\n|cffffdead◎Damage|r : |cff4374D9505 million + 8% of missing health magic damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area"
+              "originalText": "|cffFAED7DFires a Dyna Stone with power comparable to ancient weapons through the Battle Smasher.|r\n\n|cffffdead◎Activation Condition|r : 160 Mana\n|cffffdead◎Range|r : 725\n|cffffdead◎Damage|r : |cff4374D95,050,000 + 8% of missing health magic damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area"
             }
           ]
         }
@@ -4277,7 +4253,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 115 (Base healing 0.25 / +1 on attack)",
-              "originalText": "|cffFAED7DMakes the body larger.|r\n\n|cffffdead◎Activation Condition|r : Health 115 (Base healing 0.25 / +1 on attack)\n|cffffdead　▶|r Duration 4.25 seconds\n|cffffdead　▶|r Attack speed reduced by 225%\n|cffffdead　▶|r 450 range on every attack |cffF15F5F 200% of base attack damage + 200,000 physical damage|r"
+              "originalText": "|cffFAED7DMakes the body larger.|r\n\n|cffffdead◎Activation Condition|r : Health 115 (Base healing 0.25 / +1 on attack)\n|cffffdead　▶|r Duration 4.25 seconds\n|cffffdead　▶|r Attack speed reduced by 225%\n|cffffdead　▶|r 450 range on every attack |cffF15F5F200% of base attack damage + 200,000 physical damage|r"
             }
           ]
         },
@@ -4285,7 +4261,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "150 Mana · Gum Gum Baz and Gun",
+            "detail": "Mana 150 · Gum Gum Baz and Gun",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -4294,8 +4270,8 @@
               "rawAbilityId": "A0UM",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7D He slams his massive fist, enveloped in Haki, into the ground.|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead◎range|r : 750\n|cffffdead◎Damage|r : |cff4374D92.5 million Magic Damage|r + |cffF15F5F8.5 million(x1~1.5) Physical Damage|r\n|cffffdead◎Additional Effect|r : 2.5 second stun in the affected area"
+              "quote": "◎Activation Condition : Mana 150",
+              "originalText": "|cffFAED7DHe slams his massive fist, enveloped in Haki, into the ground.|r\n\n|cffffdead◎Activation Condition|r : Mana 150\n|cffffdead◎Range|r : 750\n|cffffdead◎Damage|r : |cff4374D92.5 million Magic Damage|r + |cffF15F5F8.5 million(x1~1.5) Physical Damage|r\n|cffffdead◎Additional Effect|r : 2.5 second stun in the affected area"
             }
           ]
         }
@@ -4324,7 +4300,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 115 (Base healing 0.25 / +1 on attack)",
-              "originalText": "|cffFAED7DMakes the body larger.|r\n\n|cffffdead◎Activation Condition|r : Health 115 (Base healing 0.25 / +1 on attack)\n|cffffdead　▶|r Duration 4.25 seconds\n|cffffdead　▶|r Attack speed reduced by 225%\n|cffffdead　▶|r 450 range on every attack |cffF15F5F 200% of base attack damage + 200,000 physical damage|r"
+              "originalText": "|cffFAED7DMakes the body larger.|r\n\n|cffffdead◎Activation Condition|r : Health 115 (Base healing 0.25 / +1 on attack)\n|cffffdead　▶|r Duration 4.25 seconds\n|cffffdead　▶|r Attack speed reduced by 225%\n|cffffdead　▶|r 450 range on every attack |cffF15F5F200% of base attack damage + 200,000 physical damage|r"
             }
           ]
         },
@@ -4332,7 +4308,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "150 Mana · Gum Gum Baz and Gun",
+            "detail": "Mana 150 · Gum Gum Baz and Gun",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -4341,8 +4317,8 @@
               "rawAbilityId": "A0UM",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7D He slams his massive fist, enveloped in Haki, into the ground.|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead◎range|r : 750\n|cffffdead◎Damage|r : |cff4374D92.5 million Magic Damage|r + |cffF15F5F8.5 million(x1~1.5) Physical Damage|r\n|cffffdead◎Additional Effect|r : 2.5 second stun in the affected area"
+              "quote": "◎Activation Condition : Mana 150",
+              "originalText": "|cffFAED7DHe slams his massive fist, enveloped in Haki, into the ground.|r\n\n|cffffdead◎Activation Condition|r : Mana 150\n|cffffdead◎Range|r : 750\n|cffffdead◎Damage|r : |cff4374D92.5 million Magic Damage|r + |cffF15F5F8.5 million(x1~1.5) Physical Damage|r\n|cffffdead◎Additional Effect|r : 2.5 second stun in the affected area"
             }
           ]
         }
@@ -4382,7 +4358,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 100 Mana",
-              "originalText": "TRIGSTR_11094"
+              "originalText": "TRIGSTR_10868"
             }
           ]
         }
@@ -4411,7 +4387,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 175 Mana",
-              "originalText": "|cffFAED7D A technique utilizing the power of the Charm Charm Fruit and taijutsu to strike the enemy and simultaneously turn them into stone, crushing them.|r\n\n|cffffdead◎Activation Condition|r : 175 Mana\n|cffffdead◎Range|r : Self-centered 750 range\n|cffffdead◎Damage|r : |cffF15F5F360kPhysicalDamage|r + |cff4374D950kMagicalDamage|r\n|cffffdead　▶|r First and last hits stun the area for 2.5 seconds (ignores resistance)\n|cffffdead　▶|r Deals |cff4374D9 16% of total HP as magic damage to a single enemy on hit|r (Story / Boss |cff4374D9 30 million magic damage|r)\n|cffffdead◎Hit Count|r : 25 hits"
+              "originalText": "|cffFAED7DA technique utilizing the power of the Charm Charm Fruit and taijutsu to strike the enemy and simultaneously turn them into stone, crushing them.|r\n\n|cffffdead◎Activation Condition|r : 175 Mana\n|cffffdead◎Range|r : Self-centered 750 range\n|cffffdead◎Damage|r : |cffF15F5F360,000 Physical Damage|r + |cff4374D950,000 Magic Damage|r\n|cffffdead　▶|r First and last hits stun the area for 2.5 seconds (ignores resistance)\n|cffffdead　▶|r Deals |cff4374D916% of total HP as magic damage to a single enemy on hit|r (Story / Boss |cff4374D9300,000 magic damage|r)\n|cffffdead◎Hit Count|r : 25 hits"
             }
           ]
         }
@@ -4440,7 +4416,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 175 Mana",
-              "originalText": "|cffFAED7D Delivers the ultimate slash.|r\n|cffa0a0a0- \"I'm sorry, but Redhead... I won't restrain this power!\"|r\n\n|cffffdead◎Activation Condition|r : 175 Mana\n|cffffdead◎range|r : 750\n|cffffdead◎Damage|r : |cffA566FF525k + 5% of total HP fixed damage|r"
+              "originalText": "|cffFAED7DDelivers the ultimate slash.|r\n|cffa0a0a0- \"I'm sorry, but Redhead... I won't restrain this power!\"|r\n\n|cffffdead◎Activation Condition|r : 175 Mana\n|cffffdead◎Range|r : 750\n|cffffdead◎Damage|r : |cffA566FF5,250,000 + 5% of total HP fixed damage|r"
             }
           ]
         }
@@ -4459,7 +4435,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "150 Mana · Rampant fire",
+            "detail": "Mana 150 · Rampant fire",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -4468,8 +4444,8 @@
               "rawAbilityId": "A0LA",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7D Fires indiscriminately.|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead◎Damage|r : Deals |cffA566FF300,000|r + |cffA566FF8% of total HP fixed damage|r to 2 random enemies per hit\n|cffffdead　▶|r Boss / Enraged / Deals |cff4374D9.5 million magic damage to Story |r\n|cffffdead◎Activation Count|r : 20 times"
+              "quote": "◎Activation Condition : Mana 150",
+              "originalText": "|cffFAED7DFires indiscriminately.|r\n\n|cffffdead◎Activation Condition|r : Mana 150\n|cffffdead◎Damage|r : Deals |cffA566FF300,000|r + |cffA566FF8% of total HP fixed damage|r to 2 random enemies per hit\n|cffffdead　▶|r Boss / Enraged / Deals |cff4374D9500,000 magic damage to Story|r\n|cffffdead◎Activation Count|r : 20 times"
             }
           ]
         }
@@ -4498,7 +4474,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 185 Mana",
-              "originalText": "|cffFAED7DUses the ultimate technique of the Flame-Flame Fruit, Great Flame-Energy Flame.|r\n\n|cffffdead◎Activation Condition|r : 185 Mana\n|cffffdead◎range|r : 850\n|cffffdead◎Damage|r : Initial 3-second stun + after 2 seconds |cff4374D9450 million + 3% of total HP (x1~2) magic damage|r\n|cffffdead　▶|r Additional 3-second stun after damage is dealt"
+              "originalText": "|cffFAED7DUses the ultimate technique of the Flame-Flame Fruit, Great Flame-Energy Flame.|r\n\n|cffffdead◎Activation Condition|r : 185 Mana\n|cffffdead◎Range|r : 850 \n|cffffdead◎Damage|r : Initial 3-second stun + after 2 seconds |cff4374D94,500,000 + 3% of total HP (x1~2) magic damage|r\n|cffffdead　▶|r Additional 3-second stun after damage is dealt"
             }
           ]
         }
@@ -4527,7 +4503,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 145 Mana",
-              "originalText": "|cffFAED7D This is the Cross Slash that left the only major wound on Kaido.|r\n\n|cffffdead◎Activation Condition|r : 145 Mana\n|cffffdead◎range|r : 700\n|cffffdead◎Damage|r : |cff4374D9420 million Magic Damage|r\n|cffffdead　▶|r 3.25 second stun in the affected area (ignores resistance)\n|cffffdead◎Additional Effect|r : Activates Unextinguishable Wound effect for 3.25 seconds\n|cffffdead　▶|r Enemies with the Wound effect take 28,000 magic damage in a 175 radius|cff4374D9 area every time they are hit by a basic attack|r\n|cffffdead　▶|r 6.25x additional magic damage to a single enemy\n|cffffdead　▶|r Splash effects do not trigger on all targets, but only on a single target.\n|cffffdead　▶|r Does not apply to rare units or lower"
+              "originalText": "|cffFAED7DThis is the Cross Slash that left the only major wound on Kaido.|r\n\n|cffffdead◎Activation Condition|r : 145 Mana\n|cffffdead◎Range|r : 700\n|cffffdead◎Damage|r : |cff4374D94,200,000 Magic Damage|r\n|cffffdead　▶|r 3.25 second stun in the affected area (ignores resistance)\n|cffffdead◎Additional Effect|r : Activates Unextinguishable Wound effect for 3.25 seconds\n|cffffdead　▶|r Enemies with the Wound effect take 56,000 magic damage in a 175 radius|cff4374D9 area every time they are hit by a basic attack|r\n|cffffdead　▶|r 6.25x additional magic damage to a single enemy\n|cffffdead　▶|r Splash effects do not trigger on all targets, but only on a single target.\n|cffffdead　▶|r Does not apply to rare units or lower"
             }
           ]
         }
@@ -4548,7 +4524,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "Mana 100 (Base recovery 1.25 / +2 when skill is activated) · Live :: New Era",
+            "detail": "Mana 100 (base recovery 1.25 / +2 on skill activation) · Live :: New Era",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -4557,8 +4533,8 @@
               "rawAbilityId": "A0D2",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : Mana 100 (Base recovery 1.25 / +2 when skill is activated)",
-              "originalText": "|cffFAED7DContinuing the New Era Live.|r\n\n|cffffdead◎Activation Condition|r : Mana 100 (Base recovery 1.25 / +2 when skill is activated)\n|cffffdead◎range|r : 800\n|cffffdead◎Damage|r : |cff4374D92.5 million(x1~1.5) Magic Damage|r\n|cffffdead　▶|r |cff87cefa10% Magic Defense Reduction|r\n|cffffdead　▶|r |cff66cdaa10% Explosive Damage Amplification|r\n|cffffdead◎Additional Effect|r : Restores 10 HP to Uta\n\n|cffc68a12Tot Musica|r\n|cffffdead◎Activation Condition|r : 18% chance when Live is activated\n|cffffdead◎Basic Effect|r : Straight line range 450 |cff4374D9450 million magic damage|r"
+              "quote": "◎Activation Condition : Mana 100 (base recovery 1.25 / +2 on skill activation)",
+              "originalText": "|cffFAED7DContinuing the New Era Live.|r\n\n|cffffdead◎Activation Condition|r : Mana 100 (base recovery 1.25 / +2 on skill activation)\n|cffffdead◎Range|r : 800\n|cffffdead◎Damage|r : |cff4374D92.5 million(x1~1.5) Magic Damage|r\n|cffffdead　▶|r |cffc58affMagic Defense reduced by 10%|r\n|cffffdead　▶|r |cff66cdaaExplosive Damage amplified by 10%|r\n|cffffdead◎Additional Effect|r : Restores 10 HP to Uta\n\n|cffc68a12Tot Musica|r\n|cffffdead◎Activation Condition|r : 18% chance when Live is activated\n|cffffdead◎Basic Effect|r : Straight line range 450 |cff4374D94,500,000 magic damage|r"
             }
           ]
         }
@@ -4578,7 +4554,7 @@
           "previous": [],
           "replacement": {
             "category": "mana-skill",
-            "detail": "150 Mana · One-sided decision",
+            "detail": "Mana 150 · One-sided decision",
             "source": "warcraft-map"
           },
           "evidence": [
@@ -4587,8 +4563,8 @@
               "rawAbilityId": "A1BI",
               "field": "aub1",
               "level": 1,
-              "quote": "◎Activation Condition : 150 Mana",
-              "originalText": "|cffFAED7DDelivers a powerful blow that cuts down even a dragon in a single stroke.|r\n\n|cffffdead◎Activation Condition|r : 150 Mana\n|cffffdead◎range|r : 500\n|cffffdead◎Damage|r : |cff4374D92.5 million Magic Damage + Total Health (Stacks x 0.005%) Magic Damage|r"
+              "quote": "◎Activation Condition : Mana 150",
+              "originalText": "|cffFAED7DDelivers a powerful blow that cuts down even a dragon in a single stroke.|r\n\n|cffffdead◎Activation Condition|r : Mana 150\n|cffffdead◎Range|r : 500\n|cffffdead◎Damage|r : |cff4374D92.5 million Magic Damage + Total Health (Stacks x 0.005%) Magic Damage|r"
             }
           ]
         }
@@ -4617,7 +4593,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 90 (+1 on attack)",
-              "originalText": "|cffFAED7DA massive pile of gold soaring from the ground crushes the enemy to pieces.|r\n\n|cffffdead◎Activation Condition|r : Health 90 (+1 on attack)\n|cffffdead◎range|r : 625\n|cffffdead◎Damage|r : |cff4374D92 million(x1~1.5) magic damage|r\n|cffffdead　▶|r Deals additional explosive damage equal to |cff66cdaa up to 9% of missing health based on your gold |r\n|cffffdead　▶|r The more gold you hold, the greater the damage increase (max. 250,000 gold)\n|cffffdead◎Additional Effect|r : 2.4 second stun in the affected area"
+              "originalText": "|cffFAED7DA massive pile of gold soaring from the ground crushes the enemy to pieces.|r\n\n|cffffdead◎Activation Condition|r : Health 90 (+1 on attack)\n|cffffdead◎Range|r : 625\n|cffffdead◎Damage|r : |cff4374D92 million(x1~1.5) magic damage|r\n|cffffdead　▶|r Deals additional explosive damage equal to |cff66cdaaup to 9% of missing health based on your gold|r \n|cffffdead　▶|r The more gold you hold, the greater the damage increase (max. 250,000 gold)\n|cffffdead◎Additional Effect|r : 2.4 second stun in the affected area"
             }
           ]
         }
@@ -4646,7 +4622,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 45 (Base healing 1 / Attack +0.8)",
-              "originalText": "|cffFAED7D Crush enemies with a barrage of iron fist strikes.|r\n\n|cffffdead◎Activation Condition|r : Health 45 (Base healing 1 / Attack +0.8)\n|cffffdead◎range|r : 400\n|cffffdead◎Damage|r : |cffF15F5F850,000 Physical Damage per Hit|r\n|cffffdead　▶|r Deals |cffA566FF1 million additional fixed damage on each hit to a single target|r\n|cffffdead◎Additional Effect|r : Every time a skill hits, |cffff8c001 Armor Break|r\n|cffffdead　▶|r Can stack up to 10 times per skill activation\n|cffffdead　▶|r |cffff8c00Armor Break|r Damage increases by 1.25% for every 1 stack"
+              "originalText": "|cffFAED7DCrush enemies with a barrage of iron fist strikes.|r\n\n|cffffdead◎Activation Condition|r : Health 45 (Base healing 1 / Attack +0.8)\n|cffffdead◎Range|r : 400\n|cffffdead◎Damage|r : |cffF15F5F850,000 Physical Damage per Hit|r\n|cffffdead　▶|r Deals |cffA566FF1 million additional fixed damage on each hit to a single target|r\n|cffffdead◎Additional Effect|r : Every time a skill hits, |cffff8c001 Armor Break|r\n|cffffdead　▶|r Can stack up to 10 times per skill activation\n|cffffdead　▶|r |cffff8c00Armor Break|r Damage increases by 1.25% for every 1 stack"
             }
           ]
         },
@@ -4664,7 +4640,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 145 (Base recovery 1 / +1 on attack)",
-              "originalText": "|cffFAED7DStops time. When time moves again, the enemy is strangely crushed.|r\n\n|cffffdead◎Activation Condition|r : Mana 145 (Base recovery 1 / +1 on attack)\n|cffffdead◎Cast Time|r : 1.3 seconds\n|cffffdead◎Range|r : 850 range around itself\n|cffffdead◎Damage|r : 4 seconds after skill cast |cffF15F5F9.25 million(x1~1.5) Physical Damage|r + |cffF15F5F2%(x1~1.5) Missing Health Physical Damage|r\n|cffffdead◎Additional Effect|r: Stun enemies within range for 4 seconds and |cffff8c0015's Armor Break|r\n|cffffdead◎Additional Effect 2|r : Recovers 5 HP upon activation"
+              "originalText": "|cffFAED7DStops time. When time moves again, the enemy is strangely crushed.|r\n\n|cffffdead◎Activation Condition|r : Mana 145 (Base recovery 1 / +1 on attack)\n|cffffdead◎Cast Time|r : 1.3 seconds\n|cffffdead◎Range|r : 850 range around itself\n|cffffdead◎Damage|r : 4 seconds after skill cast |cffF15F5F9.25 million(x1~1.5) Physical Damage|r + |cffF15F5F2%(x1~1.5) Missing Health Physical Damage|r\n|cffffdead◎Additional Effect|r : Stun enemies within range for 4 seconds and |cffff8c0015's Armor Break|r\n|cffffdead◎Additional Effect 2|r : Recovers 5 HP upon activation"
             }
           ]
         }
@@ -4693,7 +4669,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Mana 115 (+1 on attack / +5 on skill activation)",
-              "originalText": "|cffFAED7DD Draw a line of death to split enemies and bring them to their death.|r\n\n|cffffdead◎Activation Condition|r : Mana 115 (+1 on attack / +5 on skill activation)\n|cffffdead◎range|r : 500\n|cffffdead◎Damage|r : |cffA566FF5 million fixed damage|r\n|cffffdead◎Bonus Effect|r : Single Enemy |cffF15F5F45% of Max HP Bonus Physical Damage|r (Boss / Story 4.5%)"
+              "originalText": "|cffFAED7DD Draw a line of death to split enemies and bring them to their death.|r\n\n|cffffdead◎Activation Condition|r : Mana 115 (+1 on attack / +5 on skill activation)\n|cffffdead◎Range|r : 500\n|cffffdead◎Damage|r : |cffA566FF5 million fixed damage|r\n|cffffdead◎Additional Effect|r : Single Enemy |cffF15F5F45% of Max HP Bonus Physical Damage|r (Boss / Story 4.5%)"
             }
           ]
         }
@@ -4722,7 +4698,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 45 (+1 on attack)",
-              "originalText": "|cffFAED7DCreates a whirlwind with telekinesis.|r\n\n|cffffdead◎Activation Condition|r : Health 45 (+1 on attack)\n|cffffdead◎range|r : 525\n|cffffdead◎Damage|r : |cff4374D9.25 million Magic Damage|r + |cffF15F5F3 million Physical Damage|r\n|cffffdead◎Additional Effect|r : Armor Break of the corresponding range |cffff8c0010|r"
+              "originalText": "|cffFAED7DCreates a whirlwind with telekinesis.|r\n\n|cffffdead◎Activation Condition|r : Health 45 (+1 on attack)\n|cffffdead◎Range|r : 525\n|cffffdead◎Damage|r : |cff4374D9250,000 Magic Damage|r + |cffF15F5F3 million Physical Damage|r\n|cffffdead◎Additional Effect|r : Armor Break of the corresponding range |cffff8c0010|r"
             }
           ]
         },
@@ -4740,7 +4716,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 75 Mana",
-              "originalText": "|cffFAED7DCreates and drops a meteor using telekinesis.|r\n\n|cffffdead◎Activation Condition|r : 75 Mana\n|cffffdead◎range|r : 625\n|cffffdead◎Damage|r : |cff4374D91.5 million Magic Damage|r + |cffF15F5F4 million Physical Damage|r\n|cffffdead◎Additional Effect|r : Armor Break of the corresponding range |cffff8c0015|r"
+              "originalText": "|cffFAED7DCreates and drops a meteor using telekinesis.|r\n\n|cffffdead◎Activation Condition|r : 75 Mana\n|cffffdead◎Range|r : 625\n|cffffdead◎Damage|r : |cff4374D91.5 million Magic Damage|r + |cffF15F5F4 million Physical Damage|r\n|cffffdead◎Additional Effect|r : Armor Break of the corresponding range |cffff8c0015|r"
             }
           ]
         }
@@ -4769,7 +4745,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 200 (Base healing 1 / +1 on attack)",
-              "originalText": "|cffFAED7D Summons a half-spirit floating beside Youmu.|r\n\n|cffffdead◎Activation Condition|r : Health 200 (Base healing 1 / +1 on attack)\n|cffffdead◎Basic Effect|r : Summons a half-spirit that performs at 50% of the main body's power for 25 seconds\n|cffffdead　▶|r Uses the skills Banryeongdo |cff1e90ffDanryeonggeom|r and |cff1e90ffDanmigeom|r.\n|cffffdead　▶|r It is affected by the same upgrade effects and buffs as the main body.\n|cffffdead◎Absolute Cooldown|r : 25 seconds\n|cffffdead　▶|r Will not use skills even if health is full within 25 seconds."
+              "originalText": "|cffFAED7DSummons a half-spirit floating beside Youmu.|r\n\n|cffffdead◎Activation Condition|r : Health 200 (Base healing 1 / +1 on attack)\n|cffffdead◎Basic Effect|r : Summons a half-spirit that performs at 50% of the main body's power for 25 seconds\n|cffffdead　▶|r Uses the skills Banryeongdo |cff1e90ffDanryeonggeom|r and |cff1e90ffDanmigeom|r.\n|cffffdead　▶|r It is affected by the same upgrade effects and buffs as the main body.\n|cffffdead◎Absolute Cooldown|r : 25 seconds\n|cffffdead　▶|r Will not use skills even if health is full within 25 seconds."
             }
           ]
         },
@@ -4787,7 +4763,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 120 Mana",
-              "originalText": "|cffFAED7D Splits the opponent's future and eternity in a single blow.|r\n\n|cffffdead◎Activation Condition|r : 120 Mana\n|cffffdead◎Range|r : 800 range around itself\n|cffffdead◎Damage|r : First hit |cff4374D9.5 million magic damage|r Subsequent hits |cffF15F5F1% of total HP physical damage|r * 25 times\n|cffffdead　▶|r Final blow |cff4374D91 million magic damage|r + |cffF15F5F10% of total HP physical damage|r\n|cffffdead◎Additional Effect|r : 3-second stun on the first and last hits within the affected area (ignores resistance)"
+              "originalText": "|cffFAED7DSplits the opponent's future and eternity in a single blow.|r\n\n|cffffdead◎Activation Condition|r : 120 Mana\n|cffffdead◎Range|r : 800 range around itself\n|cffffdead◎Damage|r : First hit |cff4374D9500,000 magic damage|r Subsequent hits |cffF15F5F1% of total HP physical damage|r * 25 times\n|cffffdead　▶|r Final blow |cff4374D91 million magic damage|r + |cffF15F5F10% of total HP physical damage|r\n|cffffdead◎Additional Effect|r : 3-second stun on the first and last hits within the affected area (ignores resistance)"
             }
           ]
         }
@@ -4816,7 +4792,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 100 Mana",
-              "originalText": "|cffFAED7DSans fires a powerful laser using his blaster.|r\n|cffa0a0a0- \"I really don't understand why everyone doesn't use strong attacks from the start...\"|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎range|r : 800\n|cffffdead◎Damage|r : |cff4374D935 million Magic Damage|r * 24 times"
+              "originalText": "|cffFAED7DSans fires a powerful laser using his blaster.|r\n|cffa0a0a0- \"I really don't understand why everyone doesn't use strong attacks from the start...\"|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎Range|r : 800 \n|cffffdead◎Damage|r : |cff4374D9350,000 Magic Damage|r * 24 times"
             }
           ]
         }
@@ -4845,7 +4821,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 145 Mana",
-              "originalText": "|cffFAED7DMaterializes multiple weapons to attack.|r\n\n|cffffdead◎Activation Condition|r : 145 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D9750 million Magic Damage|r"
+              "originalText": "|cffFAED7DMaterializes multiple weapons to attack.|r\n\n|cffffdead◎Activation Condition|r : 145 Mana\n|cffffdead◎Range|r : 600 \n|cffffdead◎Damage|r : |cff4374D97,500,000 Magic Damage|r"
             }
           ]
         }
@@ -4874,7 +4850,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 100 Mana",
-              "originalText": "|cffFAED7D Attacks the enemy by using Flying Thunder God consecutively.|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎range|r : 525\n|cffffdead◎Damage|r : |cffA566FF1 million fixed damage|r * 8 times"
+              "originalText": "|cffFAED7DAttacks the enemy by using Flying Thunder God consecutively.|r\n\n|cffffdead◎Activation Condition|r : 100 Mana\n|cffffdead◎Range|r : 525 \n|cffffdead◎Damage|r : |cffA566FF1 Million Fixed Damage|r * 8 times"
             }
           ]
         }
@@ -4903,7 +4879,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 60 Mana",
-              "originalText": "|cffFAED7DBurning Blood, Explosive Ability|r\n\n|cffffdead◎Activation Condition|r : 60 Mana\n|cffffdead◎Range|r : All enemies affected by 'Wound'\n|cffffdead◎Damage|r : |cff4374D9150 million Magic Damage|r\n|cffffdead　▶|r If it is a lane monster |cff66cdaa 10% of total health additional explosive damage|r"
+              "originalText": "|cffFAED7DBurning Blood, Explosive Ability|r\n\n|cffffdead◎Activation Condition|r : 60 Mana\n|cffffdead◎Range|r : All enemies affected by 'Wound'\n|cffffdead◎Damage|r : |cff4374D91,500,000 Magic Damage|r\n|cffffdead　▶|r If it is a lane monster |cff66cdaa10% of total health additional explosive damage|r"
             }
           ]
         }
@@ -4990,7 +4966,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 125 Mana",
-              "originalText": "|cffFAED7D We present a train journey where you disembark at a closed station. |r\n\n|cffffdead◎Activation Condition|r : 125 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D95 million magic damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area\n\n|cffc68a12Missing|r\n|cffffdead◎Basic Effect|r : Deletes 1 random normal round unit within the specified range"
+              "originalText": "|cffFAED7DWe present a train journey where you disembark at a closed station. |r\n\n|cffffdead◎Activation Condition|r : 125 Mana\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D95 million magic damage|r\n|cffffdead◎Additional Effect|r : 3-second stun in the targeted area\n\n|cffc68a12Missing|r\n|cffffdead◎Basic Effect|r : Deletes 1 random normal round unit within the specified range"
             }
           ]
         }
@@ -5035,7 +5011,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 45 (+1 on attack)",
-              "originalText": "|cffFAED7D A spy family consisting of a top-tier spy, an assassin from the shadows, and a girl with superpowers |r\n\n|cffffdead◎Basic Effect|r : Parents assist when activating a Health or Mana skill.\n|cffffdead　▶|r Does not trigger when attacking level 1~3 creeps.\n|cffffdead◎Additional Effect|r : Allows aerial movement\n\n|cffc68a12Lloyd Poser|r\n|cffffdead◎Activation Condition|r : Health 45 (+1 on attack)\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D910 million Magic Damage|r * 5 times\n|cffffdead◎Dizziness|r : Reduces the movement speed of enemies hit by the skill by 30% for 3 seconds.\n\n|cffc68a12Yor Poser|r\n|cffffdead◎Activation Condition|r : 75 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D930 million Magic Damage|r * 11 times"
+              "originalText": "|cffFAED7DA spy family consisting of a top-tier spy, an assassin from the shadows, and a girl with superpowers|r\n\n|cffffdead◎Basic Effect|r : Parents assist when activating a Health or Mana skill.\n|cffffdead　▶|r Does not trigger when attacking level 1~3 creeps.\n|cffffdead◎Additional Effect|r : Allows aerial movement\n\n|cffc68a12Lloyd Poser|r\n|cffffdead◎Activation Condition|r : Health 45 (+1 on attack)\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D9100,000 Magic Damage|r * 5 times\n|cffffdead◎Dizziness|r : Reduces the movement speed of enemies hit by the skill by 30% for 3 seconds.\n\n|cffc68a12Yor Poser|r\n|cffffdead◎Activation Condition|r : 75 Mana\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D9300,000 Magic Damage|r * 11 times"
             }
           ]
         },
@@ -5053,7 +5029,7 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : 75 Mana",
-              "originalText": "|cffFAED7D A spy family consisting of a top-tier spy, an assassin from the shadows, and a girl with superpowers |r\n\n|cffffdead◎Basic Effect|r : Parents assist when activating a Health or Mana skill.\n|cffffdead　▶|r Does not trigger when attacking level 1~3 creeps.\n|cffffdead◎Additional Effect|r : Allows aerial movement\n\n|cffc68a12Lloyd Poser|r\n|cffffdead◎Activation Condition|r : Health 45 (+1 on attack)\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D910 million Magic Damage|r * 5 times\n|cffffdead◎Dizziness|r : Reduces the movement speed of enemies hit by the skill by 30% for 3 seconds.\n\n|cffc68a12Yor Poser|r\n|cffffdead◎Activation Condition|r : 75 Mana\n|cffffdead◎range|r : 600\n|cffffdead◎Damage|r : |cff4374D930 million Magic Damage|r * 11 times"
+              "originalText": "|cffFAED7DA spy family consisting of a top-tier spy, an assassin from the shadows, and a girl with superpowers|r\n\n|cffffdead◎Basic Effect|r : Parents assist when activating a Health or Mana skill.\n|cffffdead　▶|r Does not trigger when attacking level 1~3 creeps.\n|cffffdead◎Additional Effect|r : Allows aerial movement\n\n|cffc68a12Lloyd Poser|r\n|cffffdead◎Activation Condition|r : Health 45 (+1 on attack)\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D9100,000 Magic Damage|r * 5 times\n|cffffdead◎Dizziness|r : Reduces the movement speed of enemies hit by the skill by 30% for 3 seconds.\n\n|cffc68a12Yor Poser|r\n|cffffdead◎Activation Condition|r : 75 Mana\n|cffffdead◎Range|r : 600\n|cffffdead◎Damage|r : |cff4374D9300,000 Magic Damage|r * 11 times"
             }
           ]
         }
@@ -5082,11 +5058,121 @@
               "field": "aub1",
               "level": 1,
               "quote": "◎Activation Condition : Health 150 (+1 on attack)",
-              "originalText": "|cffFAED7D He swings his fist with all his might, driven solely by the determination to kill the target.|r\n\n|cffffdead◎Activation Condition|r : Health 150 (+1 on attack)\n|cffffdead◎range|r : 1050\n|cffffdead◎Damage|r : |cffF15F5F3.75 million Physical Damage|r + |cffA566FF3.75 million Fixed Damage|r\n|cffffdead◎Additional Effect|r : When target's defense is less than 0, |cffff8c0020's Armor Break|r\n|cffffdead◎Cast Time|r : 1 second\n|cffffdead　▶|r When activated, an 8-second absolute cooldown is applied to the 'Stop Earthquake' skill."
+              "originalText": "|cffFAED7DHe swings his fist with all his might, driven solely by the determination to kill the target.|r\n\n|cffffdead◎Activation Condition|r : Health 150 (+1 on attack)\n|cffffdead◎Range|r : 1050\n|cffffdead◎Damage|r : |cffF15F5F3.75 million Physical Damage|r + |cffA566FF3.75 million Fixed Damage|r\n|cffffdead◎Additional Effect|r : When the target's defense is below 0, |cffff8c0020 Armor Break|r\n|cffffdead◎Cast Time|r : 1 second\n|cffffdead　▶|r When activated, an 8-second absolute cooldown is applied to the 'Stop Earthquake' skill."
             }
           ]
         }
       ],
+      "unverified": []
+    },
+    "legendary_gunko": {
+      "rawUnitIds": [
+        "h04P"
+      ],
+      "baseUnitIds": [
+        "h04P"
+      ],
+      "additions": [],
+      "unverified": []
+    },
+    "special_goldenweek": {
+      "rawUnitIds": [
+        "h08G"
+      ],
+      "baseUnitIds": [
+        "h08G"
+      ],
+      "additions": [],
+      "unverified": []
+    },
+    "utility_morgan": {
+      "rawUnitIds": [
+        "h05H"
+      ],
+      "baseUnitIds": [
+        "h05H"
+      ],
+      "additions": [],
+      "unverified": []
+    },
+    "utility_betty": {
+      "rawUnitIds": [
+        "h08N"
+      ],
+      "baseUnitIds": [
+        "h08N"
+      ],
+      "additions": [],
+      "unverified": []
+    },
+    "utility_blugori": {
+      "rawUnitIds": [
+        "h05Q"
+      ],
+      "baseUnitIds": [
+        "h05Q"
+      ],
+      "additions": [],
+      "unverified": []
+    },
+    "utility_iceberg": {
+      "rawUnitIds": [
+        "h05O"
+      ],
+      "baseUnitIds": [
+        "h05O"
+      ],
+      "additions": [],
+      "unverified": []
+    },
+    "utility_otama": {
+      "rawUnitIds": [
+        "h05P"
+      ],
+      "baseUnitIds": [
+        "h05P"
+      ],
+      "additions": [],
+      "unverified": []
+    },
+    "utility_pell": {
+      "rawUnitIds": [
+        "h05R"
+      ],
+      "baseUnitIds": [
+        "h05R"
+      ],
+      "additions": [],
+      "unverified": []
+    },
+    "utility_foxy": {
+      "rawUnitIds": [
+        "h09T"
+      ],
+      "baseUnitIds": [
+        "h09T"
+      ],
+      "additions": [],
+      "unverified": []
+    },
+    "utility_gaimon": {
+      "rawUnitIds": [
+        "h0BG"
+      ],
+      "baseUnitIds": [
+        "h0BG"
+      ],
+      "additions": [],
+      "unverified": []
+    },
+    "utility_leo": {
+      "rawUnitIds": [
+        "h0C8"
+      ],
+      "baseUnitIds": [
+        "h0C8"
+      ],
+      "additions": [],
       "unverified": []
     }
   }

@@ -17,7 +17,7 @@ LABELS = ["Help", "Shortcuts", "Theme", "UI Size", "Team Stats", "Filters",
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome", headless=True)
     context = browser.new_context(viewport={"width": 1440, "height": 1000}, accept_downloads=True, color_scheme="dark")
-    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.323'); localStorage.setItem('ord_version_notice', '2.331')")
+    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.331'); localStorage.setItem('ord_version_notice', '2.333')")
     context.add_init_script("""if (!localStorage.getItem('config_test_initialized')) {
       localStorage.setItem('config_test_initialized', 'true');
       localStorage.setItem('ord_has_seen_help', 'true');
@@ -150,7 +150,7 @@ with sync_playwright() as p:
     assert exported["units"]
     config.locator("input[type=file]").set_input_files(export_path)
     expect(config.get_by_role("combobox", name="Game version")).to_have_value("Custom")
-    config.get_by_role("combobox", name="Game version").select_option("2.323")
+    config.get_by_role("combobox", name="Game version").select_option("2.331")
 
     # Reset must still ask; cancel preserves state and accept clears it.
     saved = page.evaluate("localStorage.getItem('ord_inventory')")

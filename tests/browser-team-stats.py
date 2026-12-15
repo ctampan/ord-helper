@@ -19,9 +19,9 @@ def no_sources(panel):
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome", headless=True)
     context = browser.new_context(viewport={"width": 1440, "height": 1000})
-    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.323'); localStorage.setItem('ord_version_notice', '2.331')")
+    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.333'); localStorage.setItem('ord_version_notice', '2.333')")
     context.add_init_script("""localStorage.setItem('ord_has_seen_help', 'true');
-      if (!localStorage.getItem('ord_team_stats:2.323')) localStorage.setItem('ord_team_stats:2.323',
+      if (!localStorage.getItem('ord_team_stats:2.333')) localStorage.setItem('ord_team_stats:2.333',
         JSON.stringify({profile:'Balanced', expanded:false, conditions:{}}));
       if (!localStorage.getItem('ord_inventory')) localStorage.setItem('ord_inventory',
         JSON.stringify({common_luffy: 30, hidden_bonkurei: 2, hidden_ivankov: 1}));""")

@@ -9,24 +9,26 @@ import { getTeamStats, getRecommendations } from '../src/logic/teamStats.ts';
 
 const read = async (path) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), 'utf8'));
 const data = await read('public/data/2.331.json');
-const legacy = await read('public/data/2.323.json');
+const latest = await read('public/data/2.333.json');
+const legacy = { ...data, units: data.units.map(({ communityRoles, ...unit }) => unit) };
 const units = new Map(data.units.map((u) => [u.id, u]));
 const utility = data.units.filter((u) => u.rarity === 'Bonus Units');
 
-test('only 2.323 and 2.331 ship; a retired 2.330 choice migrates without losing Golden Week', async () => {
+test('2.331 and 2.333 ship; retired versions migrate without losing Golden Week', async () => {
   const files = (await readdir(new URL('../public/data/', import.meta.url))).filter((p) => p.endsWith('.json')).sort();
-  assert.deepEqual(files, ['2.323.json', '2.331.json']);
-  const catalog = createGameCatalog({ '2.323.json': legacy, '2.331.json': data });
+  assert.deepEqual(files, ['2.331.json', '2.333.json']);
+  const catalog = createGameCatalog({ '2.331.json': data, '2.333.json': latest });
   for (const mode of ['auto', 'manual', null]) {
     const loaded = resolveVersionPreference('2.330', mode, null, catalog, '2.330');
-    assert.equal(loaded.version, '2.331');
+    assert.equal(loaded.version, '2.333');
     assert.equal(loaded.mode, 'auto');
     assert.equal(loaded.noticeVersion, null);
     const state = retainValidState(loaded.data, { special_goldenweek: 1, alternate_carrot: 2 }, new Set(['special_goldenweek']));
     assert.deepEqual(state.inventory, { special_goldenweek: 1 });
     assert.deepEqual([...state.bans], ['special_goldenweek']);
   }
-  assert.equal(resolveVersionPreference('2.323', 'manual', null, catalog, '2.330').noticeVersion, '2.331');
+  assert.equal(resolveVersionPreference('2.331', 'manual', null, catalog, null).noticeVersion, '2.333');
+  assert.equal(resolveVersionPreference('2.331', 'manual', null, catalog, '2.333').noticeVersion, null);
 });
 
 test('ten non-combination Bonus units are separate from the craftable Special rarity', () => {

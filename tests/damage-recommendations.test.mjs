@@ -134,10 +134,10 @@ test('Custom validates and round-trips damage metadata while retaining backwards
 
 test('all bundled entries have audited damage metadata; real Sengoku does not become a Physical core', async () => {
   const read = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
-  const data = await read('../public/data/2.323.json');
-  const source = await read('../scripts/data/damage-profiles-2.323.json');
-  const audit = await read('../docs/damage-profile-audit-2.323.json');
-  assert.equal(data.units.length, 277);
+  const data = await read('../public/data/2.331.json');
+  const source = await read('../scripts/data/damage-profiles-2.331.json');
+  const audit = await read('../docs/damage-profile-audit-2.331.json');
+  assert.equal(data.units.length, 287);
   assert.ok(isGameData(data));
   for (const unit of data.units) {
     assert.deepEqual(unit.damageProfile, source.units[unit.id].profile, unit.id);

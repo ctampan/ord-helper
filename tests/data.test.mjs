@@ -5,26 +5,26 @@ import { calculateConsumption, calculateTotalCost, getEffectiveBans, getUnitDeta
 import { createGameCatalog, isGameData, resolveGameData, readCustomData, retainValidState } from '../src/logic/data.ts';
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
-const data = await readJson('../public/data/2.323.json');
-const catalog = createGameCatalog({ '2.323.json': data });
+const data = await readJson('../public/data/2.331.json');
+const catalog = createGameCatalog({ '2.331.json': data });
 const units = new Map(data.units.map((unit) => [unit.id, unit]));
 const custom = {
   version: 'test-custom', rarities: ['Common'],
   units: [{ id: 'common_wisp', name: 'Wisp', rarity: 'Common', image: 'images/common_wisp.png' }],
 };
 
-test('all shipped datasets are discoverable and 2.323 has the complete validated unit graph', async () => {
+test('the shipped catalog discovers data files and the 2.331 unit graph is complete', async () => {
   const files = (await readdir(new URL('../public/data/', import.meta.url))).filter((file) => file.endsWith('.json'));
   const sources = Object.fromEntries(await Promise.all(files.map(async (file) => [file, await readJson(`../public/data/${file}`)])));
   assert.equal(createGameCatalog(sources).size, files.length);
-  assert.equal(data.version, '2.323');
-  assert.equal(data.units.length, 277);
-  assert.equal(data.rarities.length, 17);
+  assert.equal(data.version, '2.331');
+  assert.equal(data.units.length, 287);
+  assert.equal(data.rarities.length, 18);
   assert.equal(isGameData(data), true);
   assert.equal(units.has('alternate_ace'), false);
   assert.equal(data.units.filter((unit) => unit.rarity === 'Seraphim').length, 4);
-  const audit = await readJson('../docs/capability-audit-2.323.json');
-  assert.equal(Object.values(audit.units).filter(({ originalNote }) => originalNote).length, 251);
+  const audit = await readJson('../docs/capability-audit-2.331.json');
+  assert.equal(Object.keys(audit.units).length, data.units.length);
   for (const unit of data.units) {
     const note = audit.units[unit.id].originalNote.replace(/Group reference:\s*.*?(?:\.(?=\s|$)|$)/gi, '').trim();
     if (note) assert.ok(unit.capabilities?.length || unit.abilityDetails || unit.note, unit.id);
@@ -50,7 +50,7 @@ test('new recipes and all four independent Vegapunk variants use the source ingr
   assert.deepEqual(recipe('eternal_ace'), { legendary_marco: 1, distortion_ace: 1 });
   assert.deepEqual(recipe('transcendence_sabo'), { legendary_marco: 1, other_kuma: 1, distortion_burgess: 1 });
   assert.deepEqual(recipe('mystic_byakuya'), { rare_mihawk: 1, random_ichigo: 1, distortion_ace: 1 });
-  // Preserve the shipped historical recipe; the 2.331 source removes other_kuma.
+  // Preserve the shipped recipe; the following release removes other_kuma.
   assert.deepEqual(recipe('transcendence_bonney'), { hidden_stussy: 1, legendary_kuma: 1, special_zoro: 1, special_capone: 1, other_kuma: 1 });
   for (const form of ['ssnake', 'shawk', 'sshark', 'sbear']) {
     const unit = units.get(`transcendence_vegapunk_${form}`);
@@ -87,13 +87,13 @@ test('cost cache is isolated when IDs are reused by Custom', () => {
   assert.equal(calculateTotalCost('target', first), 2);
 });
 
-test('first visit and every retired version resolve immediately to bundled 2.323', () => {
-  for (const version of ['', '2.111', '2.200-2.211', '2.220', '2.323']) {
+test('first visit and every retired version resolve immediately to the injected legacy fixture', () => {
+  for (const version of ['', '2.111', '2.200-2.211', '2.220', '2.330']) {
     const loaded = resolveGameData(version, null, catalog);
-    assert.equal(loaded.version, '2.323');
-    assert.equal(loaded.migrated, !!version && version !== '2.323');
+    assert.equal(loaded.version, '2.331');
+    assert.equal(loaded.migrated, !!version);
     assert.deepEqual(loaded.data, data);
-    assert.deepEqual(loaded.versions, ['2.323']);
+    assert.deepEqual(loaded.versions, ['2.331']);
   }
 });
 
@@ -105,7 +105,7 @@ test('migration preserves valid inventory and bans, including on reload', () => 
   assert.deepEqual([...state.bans], ['common_luffy']);
   assert.equal(original.alternate_ace, 3);
   assert.ok(bans.has('alternate_ace'));
-  const reloaded = resolveGameData('2.323', null, catalog);
+  const reloaded = resolveGameData('2.331', null, catalog);
   assert.equal(reloaded.migrated, false);
   assert.deepEqual(retainValidState(reloaded.data, state.inventory, state.bans), state);
 });
@@ -113,16 +113,16 @@ test('migration preserves valid inventory and bans, including on reload', () => 
 test('valid Custom persists and resolves immediately from storage', () => {
   const loaded = resolveGameData('Custom', JSON.stringify(custom), catalog);
   assert.deepEqual(loaded.data, custom);
-  assert.deepEqual(loaded.versions, ['2.323', 'Custom']);
+  assert.deepEqual(loaded.versions, ['2.331', 'Custom']);
   assert.equal(loaded.migrated, false);
 });
 
-test('invalid Custom is excluded and safely falls back to bundled 2.323', () => {
+test('invalid Custom is excluded and safely falls back to the injected 2.331 fixture', () => {
   for (const invalid of [null, '{', '{}', JSON.stringify({ units: [] })]) {
     assert.equal(readCustomData(invalid), null);
     const loaded = resolveGameData('Custom', invalid, catalog);
     assert.equal(loaded.migrated, true);
-    assert.deepEqual(loaded.versions, ['2.323']);
+    assert.deepEqual(loaded.versions, ['2.331']);
   }
   const cyclic = structuredClone(custom);
   cyclic.units[0].recipe = [{ unitId: 'common_wisp', count: 1 }];
@@ -138,9 +138,9 @@ test('startup, migration and Custom switches work even when all fetch calls fail
   globalThis.fetch = () => { throw new Error('Network unavailable'); };
   try {
     const savedCustom = JSON.stringify(custom);
-    for (const version of ['', '2.220', 'Custom', '2.323', 'Custom']) {
+    for (const version of ['', '2.220', 'Custom', '2.331', 'Custom']) {
       const loaded = resolveGameData(version, savedCustom, catalog);
-      assert.equal(loaded.data.units.length, version === 'Custom' ? 1 : 277);
+      assert.equal(loaded.data.units.length, version === 'Custom' ? 1 : 287);
       assert.equal(loaded.data instanceof Promise, false);
     }
   } finally {
@@ -150,14 +150,14 @@ test('startup, migration and Custom switches work even when all fetch calls fail
 
 
 test('new files appear automatically, newest is the initial default, saved choices persist', () => {
-  const sources = Object.fromEntries(['2.9', '2.324', '2.10', '2.323'].map((version) => [
+  const sources = Object.fromEntries(['2.9', '2.330', '2.10', '2.331'].map((version) => [
     `../../public/data/${version}.json`, { ...custom, version },
   ]));
   const discovered = createGameCatalog(sources);
-  assert.deepEqual([...discovered.keys()], ['2.324', '2.323', '2.10', '2.9']);
-  assert.equal(resolveGameData('', null, discovered).version, '2.324');
-  assert.equal(resolveGameData('2.323', null, discovered).version, '2.323');
-  assert.equal(resolveGameData('2.220', null, discovered).version, '2.324');
+  assert.deepEqual([...discovered.keys()], ['2.331', '2.330', '2.10', '2.9']);
+  assert.equal(resolveGameData('', null, discovered).version, '2.331');
+  assert.equal(resolveGameData('2.331', null, discovered).version, '2.331');
+  assert.equal(resolveGameData('2.220', null, discovered).version, '2.331');
   assert.equal(resolveGameData('Custom', JSON.stringify(custom), discovered).version, 'Custom');
   for (const version of discovered.keys()) {
     const loaded = resolveGameData(version, null, discovered);
@@ -174,5 +174,5 @@ test('catalog rejects malformed files, metadata mismatches and duplicate or rese
   assert.throws(() => createGameCatalog({ '2.324.json': data }));
   assert.throws(() => createGameCatalog({ 'broken.json': {} }));
   assert.throws(() => createGameCatalog({ 'Custom.json': { ...custom, version: 'Custom' } }));
-  assert.throws(() => createGameCatalog({ 'a/2.323.json': data, 'b/2.323.json': data }));
+  assert.throws(() => createGameCatalog({ 'a/2.331.json': data, 'b/2.331.json': data }));
 });

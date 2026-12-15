@@ -1,6 +1,6 @@
 {
-  "version": "2.323",
-  "mapSha256": "6de87277d89edccb359b442f1498f69a5e675c0c3d7479bb37c91dabd30ab8ca",
+  "version": "2.333",
+  "mapSha256": "fc20996553f0e207ee39d47977fd2d9dce8c474c38287043c0405dbca46561b2",
   "engineReferences": [
     "https://classic.battle.net/war3/basics/spellbasics.shtml",
     "https://www.hiveworkshop.com/threads/do-auras-with-same-base-id-stack.252555/",
@@ -22,6 +22,24 @@
           {
             "unitId": "rare_hawkins",
             "value": -10.0
+          },
+          {
+            "unitId": "transcendence_hawkins",
+            "value": -25.0
+          }
+        ],
+        "status": "Unequal negative values: winner unverified; omit group from subtotal."
+      },
+      {
+        "stackGroup": "armor-aura:B01L",
+        "members": [
+          {
+            "unitId": "legendary_ace",
+            "value": -33.0
+          },
+          {
+            "unitId": "distortion_ace",
+            "value": -40.0
           }
         ],
         "status": "Unequal negative values: winner unverified; omit group from subtotal."
@@ -36,6 +54,20 @@
           {
             "unitId": "transcendence_chopper",
             "value": -50.0
+          }
+        ],
+        "status": "Unequal negative values: winner unverified; omit group from subtotal."
+      },
+      {
+        "stackGroup": "armor-aura:B02I",
+        "members": [
+          {
+            "unitId": "hidden_rebecca",
+            "value": -18.0
+          },
+          {
+            "unitId": "limited_rebecca",
+            "value": -38.0
           }
         ],
         "status": "Unequal negative values: winner unverified; omit group from subtotal."
@@ -57,40 +89,40 @@
     ],
     "categories": {
       "damageb": {
-        "effects": 38,
-        "numeric": 36
+        "effects": 39,
+        "numeric": 16
       },
       "slow": {
-        "effects": 110,
-        "numeric": 109
+        "effects": 111,
+        "numeric": 69
       },
       "docking": {
-        "effects": 14,
-        "numeric": 12
+        "effects": 19,
+        "numeric": 17
       },
       "regen": {
-        "effects": 15,
-        "numeric": 12
+        "effects": 16,
+        "numeric": 5
       },
       "shield": {
-        "effects": 103,
-        "numeric": 49
+        "effects": 102,
+        "numeric": 58
       },
       "life": {
-        "effects": 11,
-        "numeric": 9
+        "effects": 15,
+        "numeric": 6
       },
       "speedb": {
         "effects": 36,
-        "numeric": 29
+        "numeric": 19
       },
       "mshield": {
         "effects": 12,
-        "numeric": 12
+        "numeric": 10
       },
       "bombup": {
         "effects": 12,
-        "numeric": 12
+        "numeric": 11
       }
     },
     "movementSpeedBounds": {
@@ -100,11 +132,20 @@
     "slowStatus": "Movement-speed bounds are absolute speeds, not a verified percentage cap. Slow, regeneration, buffs and amplification have no verified cross-effect aggregation rules.",
     "buffObjects": [
       {
+        "id": "B000",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "Sand Sand Fruit - Devastation",
+          "fube": "This unit is affected by the Sand Sand Fruit. Defense is reduced.",
+          "fnam": "!0602_SandSandFruit"
+        }
+      },
+      {
         "id": "B00C",
         "baseId": "BHad",
         "fields": {
           "ftip": "Giant reptiles",
-          "fube": "This unit is affected by Giant Reptile. Defense is reduced.",
+          "fube": "This unit is affected by Giant Reptiles. Defense is reduced.",
           "fnam": "!0535_Giant Reptile"
         }
       },
@@ -112,9 +153,36 @@
         "id": "B00K",
         "baseId": "BHad",
         "fields": {
-          "ftip": "Shandian Great Warrior",
+          "ftip": "The Great Warrior of Shandia",
           "fube": "This unit is affected by Shandian Warlord. Defense is reduced.",
           "fnam": "!0533_The Great Warrior of Shandia"
+        }
+      },
+      {
+        "id": "B00N",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "horror",
+          "fube": "This unit is affected by Fear. Defense is reduced.",
+          "fnam": "!0530_Horror"
+        }
+      },
+      {
+        "id": "B00U",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "Dark King's Haki",
+          "fube": "This unit is affected by Dark King's Haki. Defense is reduced.",
+          "fnam": "!0527_Pluto's Haki"
+        }
+      },
+      {
+        "id": "B00Y",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "Adversary",
+          "fube": "Defense power decreases due to the influence of the Demon King.",
+          "fnam": "!1203_Demon King"
         }
       },
       {
@@ -124,6 +192,15 @@
           "ftip": "straw fruit",
           "fube": "Defense is reduced by the ability of the Straw Straw Fruit.",
           "fnam": "!0110_!0214_!0722_straw-straw fruit"
+        }
+      },
+      {
+        "id": "B016",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "The spirit of the strong",
+          "fube": "This unit is affected by the Martial Arts World. Defense is reduced.",
+          "fnam": "!0525_Martial Arts World"
         }
       },
       {
@@ -172,6 +249,15 @@
         }
       },
       {
+        "id": "B01U",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "Control",
+          "fube": "Defense is reduced due to the effect of grip.",
+          "fnam": "!0425_Dominance"
+        }
+      },
+      {
         "id": "B025",
         "baseId": "BHad",
         "fields": {
@@ -184,7 +270,7 @@
         "id": "B029",
         "baseId": "BHad",
         "fields": {
-          "ftip": "New Cara",
+          "ftip": "New Carma",
           "fube": "This unit is affected by Newkama. Defense is reduced.",
           "fnam": "!Newkama"
         }
@@ -217,6 +303,15 @@
         }
       },
       {
+        "id": "B02M",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "Forest fruit",
+          "fube": "Defense is reduced due to the influence of the Forest Fruit.",
+          "fnam": "!0411_!0727_ForestForestFruit"
+        }
+      },
+      {
         "id": "B02Q",
         "baseId": "BHad",
         "fields": {
@@ -244,6 +339,24 @@
         }
       },
       {
+        "id": "B03A",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "The majesty of the Pirate King",
+          "fube": "This unit is affected by Pirate King's Dignity. Defense is reduced.",
+          "fnam": "!0901_The Majesty of the Pirate King"
+        }
+      },
+      {
+        "id": "B03T",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "bittern",
+          "fube": "This unit's defense is reduced by the influence of the jailer.",
+          "fnam": "!1003_Gansu"
+        }
+      },
+      {
         "id": "B04B",
         "baseId": "BHad",
         "fields": {
@@ -253,11 +366,20 @@
         }
       },
       {
+        "id": "B04H",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "petrification",
+          "fube": "Defense is reduced by the effect of petrification.",
+          "fnam": "!0802_Oyster"
+        }
+      },
+      {
         "id": "B05M",
         "baseId": "BHad",
         "fields": {
           "ftip": "Ghost",
-          "fube": "Defense power decreases due to the evil spirit.",
+          "fube": "Defense power is reduced due to the evil spirit.",
           "fnam": "!0702_Guigi"
         }
       },
@@ -286,6 +408,24 @@
           "ftip": "The intimidation of the great pirate",
           "fube": "Defense is reduced due to Edward's intimidation.",
           "fnam": "!0904_Great Pirate's Intimidation"
+        }
+      },
+      {
+        "id": "B069",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "Hwanmu",
+          "fube": "This unit's defense is reduced by the influence of illusion.",
+          "fnam": "!1304_Hwanmu"
+        }
+      },
+      {
+        "id": "B06F",
+        "baseId": "BHad",
+        "fields": {
+          "ftip": "God of the Sun",
+          "fube": "This unit is affected by Nika. Defense is reduced.",
+          "fnam": "!0809_HumanHumanFruit"
         }
       },
       {
@@ -480,6 +620,52 @@
       "stacking": "once"
     },
     {
+      "unitId": "legendary_rayleigh",
+      "rawUnitIds": [
+        "h03A"
+      ],
+      "detail": "-20 · Aura",
+      "value": -20.0,
+      "abilities": [
+        {
+          "abilityId": "A06Q",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -20.0,
+            "abuf": "B00U",
+            "aare": null,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B00U",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "legendary_caesar",
+      "rawUnitIds": [
+        "h038"
+      ],
+      "detail": "-30 · Aura",
+      "value": -30.0,
+      "abilities": [
+        {
+          "abilityId": "A08U",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -30.0,
+            "abuf": "B016",
+            "aare": null,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B016",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
       "unitId": "legendary_ace",
       "rawUnitIds": [
         "h02O"
@@ -499,6 +685,29 @@
         }
       ],
       "stackGroup": "armor-aura:B01L",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "legendary_ulti",
+      "rawUnitIds": [
+        "h03S"
+      ],
+      "detail": "-27 · Aura",
+      "value": -27.0,
+      "abilities": [
+        {
+          "abilityId": "A06E",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -27.0,
+            "abuf": "B00N",
+            "aare": null,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B00N",
       "additiveGroup": "enemy-armor-aura",
       "stacking": "once"
     },
@@ -665,6 +874,29 @@
       "stacking": "once"
     },
     {
+      "unitId": "hidden_ryokugyu",
+      "rawUnitIds": [
+        "h03N"
+      ],
+      "detail": "-25 · Aura · range 850",
+      "value": -25.0,
+      "abilities": [
+        {
+          "abilityId": "A0GJ",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -25.0,
+            "abuf": "B02M",
+            "aare": 850.0,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B02M",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
       "unitId": "hidden_mihawk",
       "rawUnitIds": [
         "h043"
@@ -730,6 +962,75 @@
         }
       ],
       "stackGroup": "armor-aura:B02R",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "hidden_redforce",
+      "rawUnitIds": [
+        "h03U"
+      ],
+      "detail": "-20 · Aura",
+      "value": -20.0,
+      "abilities": [
+        {
+          "abilityId": "A0BE",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -20.0,
+            "abuf": "B01U",
+            "aare": null,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B01U",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "distortion_blackmaria",
+      "rawUnitIds": [
+        "h04U"
+      ],
+      "detail": "-15 · Aura",
+      "value": -15.0,
+      "abilities": [
+        {
+          "abilityId": "A0T9",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -15.0,
+            "abuf": "B069",
+            "aare": null,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B069",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "distortion_ace",
+      "rawUnitIds": [
+        "h05V"
+      ],
+      "detail": "-40 · Aura",
+      "value": -40.0,
+      "abilities": [
+        {
+          "abilityId": "A14K",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -40.0,
+            "abuf": "B01L",
+            "aare": null,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B01L",
       "additiveGroup": "enemy-armor-aura",
       "stacking": "once"
     },
@@ -800,6 +1101,29 @@
         }
       ],
       "stackGroup": "armor-aura:B01Q",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "transcendence_hawkins",
+      "rawUnitIds": [
+        "H094"
+      ],
+      "detail": "-25 · Aura · range 850",
+      "value": -25.0,
+      "abilities": [
+        {
+          "abilityId": "A0PK",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -25.0,
+            "abuf": "B011",
+            "aare": 850.0,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B011",
       "additiveGroup": "enemy-armor-aura",
       "stacking": "once"
     },
@@ -876,6 +1200,29 @@
       "stacking": "once"
     },
     {
+      "unitId": "limited_rebecca",
+      "rawUnitIds": [
+        "h05I"
+      ],
+      "detail": "-38 · Aura · range 850",
+      "value": -38.0,
+      "abilities": [
+        {
+          "abilityId": "A0TF",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -38.0,
+            "abuf": "B02I",
+            "aare": 850.0,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B02I",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
       "unitId": "limited_katakuri",
       "rawUnitIds": [
         "h07I"
@@ -895,6 +1242,29 @@
         }
       ],
       "stackGroup": "armor-aura:B05T",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "limited_crocodile",
+      "rawUnitIds": [
+        "h05F"
+      ],
+      "detail": "-25 · Aura · range 850",
+      "value": -25.0,
+      "abilities": [
+        {
+          "abilityId": "A031",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -25.0,
+            "abuf": "B000",
+            "aare": 850.0,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B000",
       "additiveGroup": "enemy-armor-aura",
       "stacking": "once"
     },
@@ -922,6 +1292,52 @@
       "stacking": "once"
     },
     {
+      "unitId": "immortal_rayleigh",
+      "rawUnitIds": [
+        "h049"
+      ],
+      "detail": "-20 · Aura",
+      "value": -20.0,
+      "abilities": [
+        {
+          "abilityId": "A0J7",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -20.0,
+            "abuf": "B00U",
+            "aare": null,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B00U",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "immortal_roger",
+      "rawUnitIds": [
+        "h04J"
+      ],
+      "detail": "-60 · Aura · range 850",
+      "value": -60.0,
+      "abilities": [
+        {
+          "abilityId": "A0JP",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -60.0,
+            "abuf": "B03A",
+            "aare": 850.0,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B03A",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
       "unitId": "immortal_whitebeard",
       "rawUnitIds": [
         "h04A"
@@ -945,6 +1361,98 @@
       "stacking": "once"
     },
     {
+      "unitId": "eternal_nikaluffy",
+      "rawUnitIds": [
+        "H0BK"
+      ],
+      "detail": "-35 · Aura",
+      "value": -35.0,
+      "abilities": [
+        {
+          "abilityId": "A0UL",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -35.0,
+            "abuf": "B06F",
+            "aare": null,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B06F",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "eternal_nikasnakeman",
+      "rawUnitIds": [
+        "H0BK"
+      ],
+      "detail": "-35 · Aura",
+      "value": -35.0,
+      "abilities": [
+        {
+          "abilityId": "A0UL",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -35.0,
+            "abuf": "B06F",
+            "aare": null,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B06F",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "eternal_hancock",
+      "rawUnitIds": [
+        "h05C"
+      ],
+      "detail": "-35 · Aura · range 850",
+      "value": -35.0,
+      "abilities": [
+        {
+          "abilityId": "A0NR",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -35.0,
+            "abuf": "B04H",
+            "aare": 850.0,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B04H",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "mystic_jotaro",
+      "rawUnitIds": [
+        "h09R"
+      ],
+      "detail": "-25 · Aura",
+      "value": -25.0,
+      "abilities": [
+        {
+          "abilityId": "A0XD",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -25.0,
+            "abuf": "B00Y",
+            "aare": null,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B00Y",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
       "unitId": "mystic_shiki",
       "rawUnitIds": [
         "h0A2"
@@ -964,6 +1472,29 @@
         }
       ],
       "stackGroup": "armor-aura:B06K",
+      "additiveGroup": "enemy-armor-aura",
+      "stacking": "once"
+    },
+    {
+      "unitId": "utility_blugori",
+      "rawUnitIds": [
+        "h05Q"
+      ],
+      "detail": "-25 · Aura · range 850",
+      "value": -25.0,
+      "abilities": [
+        {
+          "abilityId": "A0LM",
+          "baseId": "AHad",
+          "fields": {
+            "Had1": -25.0,
+            "abuf": "B03T",
+            "aare": 850.0,
+            "atar": "air,enemies,ground"
+          }
+        }
+      ],
+      "stackGroup": "armor-aura:B03T",
       "additiveGroup": "enemy-armor-aura",
       "stacking": "once"
     }

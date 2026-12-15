@@ -1,24 +1,8 @@
-"""Rebuild 2.323 capabilities from saved source snapshots (requires beautifulsoup4).
-
-Inputs: ref/ref.html (ORDSearch), ref/sions.json (#wr_content_json).
-The audit retains the original translated notes, so repeated runs are deterministic.
-Source JavaScript is parsed as data and never executed.
-"""
+"""Build supported releases from reviewed, committed source snapshots."""
 import collections
-import hashlib
 import json
 import re
-from pathlib import Path
 
-from bs4 import BeautifulSoup
-from map_capabilities import MAP_AUDIT, SNAPSHOT, apply_map, audit_map
-from map_skill_requirements import SKILL_AUDIT, supplement_skills
-from capability_sources import SOURCE_AUDIT, resolve_sources
-from team_metadata import TMO_SNAPSHOT, enrich_team_data
-
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "public/data/2.323.json"
-AUDIT = ROOT / "docs/capability-audit-2.323.json"
 GROUPS = {0: "Common", 1: "Uncommon", 30: "Random", 3: "Special", 26: "Combination Item",
           4: "Other", 7: "Rare", 8: "Legendary", 10: "Hidden", 22: "Distortion",
           13: "Alternate", 23: "Seraphim", 12: "Transcendence", 17: "Limited",
@@ -359,43 +343,7 @@ def migrate(data, soup, sions, previous, source_ids=None, ordsearch_ids=None, pr
 
 def main():
     from versioned_build import dispatch
-    if dispatch():
-        return
-    data = json.loads(DATA.read_text(encoding="utf8"))
-    previous = json.loads(AUDIT.read_text(encoding="utf8"))["units"] if AUDIT.exists() else {}
-    html = (ROOT / "ref/ref.html").read_bytes()
-    sions_bytes = (ROOT / "ref/sions.json").read_bytes()
-    soup = BeautifulSoup(html.decode("utf8"), "html.parser")
-    audit = migrate(data, soup, json.loads(sions_bytes), previous)
-    if SNAPSHOT.exists():
-        map_audit = apply_map(data, audit_map(data))
-        skill_audit = supplement_skills(data, json.loads(SNAPSHOT.read_text(encoding="utf8")), map_audit, original_notes=audit)
-        SKILL_AUDIT.write_text(json.dumps(skill_audit, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-        MAP_AUDIT.write_text(json.dumps(map_audit, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-    else:
-        raise FileNotFoundError("Extract ref/map-2.323.json first; do not silently remove verified map corrections.")
-    for unit in data["units"]:
-        for key in ("note", "abilityDetails"):
-            if key in unit:
-                unit[key] = unit[key].replace("−", "-")
-        for capability in unit.get("capabilities", []):
-            for key in ("detail", "condition"):
-                if key in capability:
-                    capability[key] = capability[key].replace("−", "-")
-    source_audit = resolve_sources(data, map_audit=map_audit)
-    enrich_team_data(data, map_audit, source_audit, json.loads(TMO_SNAPSHOT.read_text(encoding="utf8")))
-    from damage_profiles import enrich_damage_profiles, write_json, AUDIT as DAMAGE_AUDIT
-    write_json(DAMAGE_AUDIT, enrich_damage_profiles(data, map_audit))
-    SOURCE_AUDIT.write_text(json.dumps(source_audit, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-    AUDIT.write_text(json.dumps({
-        "sources": {"ordsearch": "https://ordsearch.net/mix/helper",
-                    "sions": "https://sions.kr/bbs/board.php?bo_table=mk_helper&wr_id=13347"},
-        "snapshotSha256": {"ordsearch": hashlib.sha256(html).hexdigest(),
-                           "sions": hashlib.sha256(sions_bytes).hexdigest()},
-        "units": audit,
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-    print(f"Audited {len(audit)} units; {sum(bool(u.get('capabilities')) for u in data['units'])} have capabilities.")
+    dispatch()
 
 
 if __name__ == "__main__":

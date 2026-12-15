@@ -52,7 +52,7 @@ export interface Capability {
   category: CapabilityId;
   detail?: string;
   condition?: string;
-  source?: "ordsearch" | "sions" | "warcraft-map" | "tmo";
+  source?: "ordsearch" | "sions" | "warcraft-map" | "tmo" | "changelog";
   numeric?: CapabilityNumeric;
   /** At most one condition in this group may be active. */
   exclusiveGroup?: string;
@@ -109,7 +109,8 @@ export function isCapability(value: unknown): value is Capability {
   const capability = value as Capability;
   return isCapabilityId(capability.category) &&
     (capability.source === undefined || capability.source === "ordsearch" ||
-      capability.source === "sions" || capability.source === "warcraft-map" || capability.source === "tmo") &&
+      capability.source === "sions" || capability.source === "warcraft-map" || capability.source === "tmo" ||
+      capability.source === "changelog") &&
     (capability.numeric === undefined || isCapabilityNumeric(capability.numeric)) &&
     (capability.exclusiveGroup === undefined || (typeof capability.exclusiveGroup === "string" &&
       !!capability.exclusiveGroup.trim() && typeof capability.condition === "string")) &&

@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = json.loads((ROOT / "public/data/2.323.json").read_text(encoding="utf8"))
+DATA = json.loads((ROOT / "public/data/2.333.json").read_text(encoding="utf8"))
 HOOK = """
 window.__ordRenderSamples = [];
 const previousRows = new Map();
@@ -51,7 +51,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(channel="chrome", headless=True)
     context = browser.new_context(viewport={"width": 1920, "height": 1080})
     context.add_init_script(HOOK)
-    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.323'); localStorage.setItem('ord_version_notice', '2.331')")
+    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.333'); localStorage.setItem('ord_version_notice', '2.333')")
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))

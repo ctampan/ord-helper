@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_AUDIT = ROOT / "docs/capability-source-audit-2.323.json"
+SOURCE_AUDIT = ROOT / "docs/capability-source-audit-2.331.json"
 SOURCE_PRIORITY = ("warcraft-map", "tmo", "ordsearch", "sions")
 DISPLAY_FIELDS = ("capabilities", "abilityDetails", "note")
 SENTENCES = re.compile(r"(?<=[.!?])\s+")
@@ -183,10 +183,10 @@ def main():
     from versioned_build import dispatch
     if dispatch():
         return
-    data_path = ROOT / "public/data/2.323.json"
+    data_path = ROOT / "public/data/2.331.json"
     data = json.loads(data_path.read_text(encoding="utf8"))
     previous = json.loads(SOURCE_AUDIT.read_text(encoding="utf8")) if SOURCE_AUDIT.exists() else None
-    map_audit = json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8"))
+    map_audit = json.loads((ROOT / "docs/capability-map-audit-2.331.json").read_text(encoding="utf8"))
     audit = resolve_sources(data, previous, map_audit)
     for path, value in [(data_path, data), (SOURCE_AUDIT, audit)]:
         newline = "\r\n" if path.exists() and b"\r\n" in path.read_bytes() else "\n"

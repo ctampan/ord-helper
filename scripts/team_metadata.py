@@ -1,4 +1,4 @@
-"""Offline TMO 2.323 matching and conservative structured team-stat metadata.
+"""Offline TMO 2.331 matching and conservative structured team-stat metadata.
 
 The public helper snapshot is data, never evaluated JavaScript. Its raw Warcraft
 codes are stored backwards; matching requires the exact decoded object identity.
@@ -13,9 +13,9 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-TMO_SNAPSHOT = ROOT / "scripts/data/tmo-2.323.json"
-ARMOR_SNAPSHOT = ROOT / "scripts/data/armor-stacking-2.323.json"
-SUPPORT_SNAPSHOT = ROOT / "scripts/data/support-numeric-2.323.json"
+TMO_SNAPSHOT = ROOT / "scripts/data/tmo-2.331.json"
+ARMOR_SNAPSHOT = ROOT / "scripts/data/armor-stacking-2.331.json"
+SUPPORT_SNAPSHOT = ROOT / "scripts/data/support-numeric-2.331.json"
 # Compound tooltip links the selected values to separate native aura objects.
 # The buff identity establishes duplicate exclusion; it does not establish a
 # winner against unequal values or a verified additive relationship to others.
@@ -24,6 +24,12 @@ SUPPORT_CONTEXT = {
         "A09L", 5, "allies"),
     ("legendary_dragon", "slow"): ("A09M", "Reduces enemy armor and movement speed by 10 and 10% within an 800 range.",
         "A09N", -10, "area"),
+}
+SUPPORT_CONTEXT_BY_VERSION = {
+    "2.333": {
+        ("legendary_dragon", "speedb"): ("A09M", "Allies within 800 range gain Attack Speed 7% and Attack Power 35%",
+            "A09M", 7, "allies"),
+    },
 }
 FIELDS = ("capabilities", "abilityDetails", "note")
 # Units are supplied only when the public label/context establishes them.
@@ -47,8 +53,8 @@ TMO_FIELDS = {
 def extract_snapshot(html_path, output=TMO_SNAPSHOT):
     html = Path(html_path).read_text(encoding="utf8")
     title = re.search(r"<title>(.*?)</title>", html)
-    if not title or title[1] != "2.323":
-        raise ValueError("Expected the reviewed 2.323 helper title")
+    if not title or title[1] != "2.331":
+        raise ValueError("Expected the reviewed 2.331 helper title")
     canonical = "https://tmo.gg/g/ord/build-helper/53979"
     if canonical not in html:
         raise ValueError("Unexpected helper identity")
@@ -62,7 +68,7 @@ def extract_snapshot(html_path, output=TMO_SNAPSHOT):
     if offset < 0:
         raise ValueError("No plain helper data was present; protected payloads are not decoded")
     payload, _ = json.JSONDecoder().raw_decode(stream[offset:])
-    snapshot = {"version": "2.323", "url": canonical, "title": title[1],
+    snapshot = {"version": "2.331", "url": canonical, "title": title[1],
                 "htmlSha256": hashlib.sha256(html.encode()).hexdigest(),
                 "groups": payload["groups"], "guideStatus": "Personal helper layout; no verified build composition."}
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -133,8 +139,8 @@ def extract_armor_snapshot(map_path, output=ARMOR_SNAPSHOT, data=None, audit=Non
     every matched form and exact agreement with selected text.
     """
     raw = map_path if isinstance(map_path, dict) else json.loads(Path(map_path).read_text(encoding="utf8"))
-    data = data or json.loads((ROOT / "public/data/2.323.json").read_text(encoding="utf8"))
-    audit = audit or json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8"))
+    data = data or json.loads((ROOT / "public/data/2.331.json").read_text(encoding="utf8"))
+    audit = audit or json.loads((ROOT / "docs/capability-map-audit-2.331.json").read_text(encoding="utf8"))
     if raw["sha256"] != audit["sha256"]:
         raise ValueError("Map hash does not match the reviewed unit identities")
     if not {"war3map.w3h", "war3mapMisc.txt"}.issubset(raw["files"]):
@@ -209,8 +215,8 @@ def extract_support_snapshot(map_path, output=SUPPORT_SNAPSHOT, data=None, audit
     scalar units stay points, and unrelated numbers in compound text are ignored.
     """
     raw = map_path if isinstance(map_path, dict) else json.loads(Path(map_path).read_text(encoding="utf8"))
-    data = data or json.loads((ROOT / "public/data/2.323.json").read_text(encoding="utf8"))
-    audit = audit or json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8"))
+    data = data or json.loads((ROOT / "public/data/2.331.json").read_text(encoding="utf8"))
+    audit = audit or json.loads((ROOT / "docs/capability-map-audit-2.331.json").read_text(encoding="utf8"))
     if raw["sha256"] != audit["sha256"]:
         raise ValueError("Map hash does not match reviewed identities")
     abilities = {a["id"]: a for a in raw["files"]["war3map.w3a"]["objects"]}
@@ -305,7 +311,8 @@ def extract_support_snapshot(map_path, output=SUPPORT_SNAPSHOT, data=None, audit
             if len(distinct) == 1:
                 numeric = candidates[0][0]
                 evidence = [e for _, e in candidates]
-            contextual = SUPPORT_CONTEXT.get((unit["id"], category))
+            contextual = SUPPORT_CONTEXT_BY_VERSION.get(data["version"], {}).get((unit["id"], category),
+                SUPPORT_CONTEXT.get((unit["id"], category)))
             context_basis = False
             if contextual and not effect.get("condition") and contextual[3] == value:
                 text_id, quote, aura_id, _, target = contextual
@@ -439,14 +446,14 @@ def main():
         result = extract_support_snapshot(args.extract_support)
         print("Numeric support records:", len(result["rules"]))
         return
-    data_path = ROOT / "public/data/2.323.json"
-    audit_path = ROOT / "docs/capability-source-audit-2.323.json"
+    data_path = ROOT / "public/data/2.331.json"
+    audit_path = ROOT / "docs/capability-source-audit-2.331.json"
     data = json.loads(data_path.read_text(encoding="utf8"))
     audit = enrich_team_data(data,
-        json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8")),
+        json.loads((ROOT / "docs/capability-map-audit-2.331.json").read_text(encoding="utf8")),
         json.loads(audit_path.read_text(encoding="utf8")), json.loads(TMO_SNAPSHOT.read_text(encoding="utf8")))
     from damage_profiles import enrich_damage_profiles, write_json, AUDIT as DAMAGE_AUDIT
-    damage_audit = enrich_damage_profiles(data, json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8")))
+    damage_audit = enrich_damage_profiles(data, json.loads((ROOT / "docs/capability-map-audit-2.331.json").read_text(encoding="utf8")))
     write_json(DAMAGE_AUDIT, damage_audit)
     for path, value in ((data_path, data), (audit_path, audit)):
         newline = "\r\n" if b"\r\n" in path.read_bytes() else "\n"

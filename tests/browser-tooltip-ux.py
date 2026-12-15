@@ -26,7 +26,7 @@ SAMPLE_FRAMES = """() => {
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(channel="chrome", headless=True)
     context = browser.new_context(viewport={"width": 1920, "height": 1080})
-    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.323'); localStorage.setItem('ord_version_notice', '2.331')")
+    context.add_init_script("if (!localStorage.getItem('ord_version')) localStorage.setItem('ord_version', '2.333'); localStorage.setItem('ord_version_notice', '2.333')")
     context.add_init_script("localStorage.setItem('ord_has_seen_help', 'true'); localStorage.setItem('ord_capability_filters_expanded', 'false')")
     page = context.new_page()
     errors = []

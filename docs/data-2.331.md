@@ -1,6 +1,6 @@
 # ORDR 2.331
 
-The bundled catalog contains 2.323 and 2.331. The superseded 2.330 dataset is not shipped. All eleven historical 2.323 data/audit files remain unchanged. Version 2.331 contains 287 entries, including ten separately grouped **Bonus Units**.
+At the time 2.331 shipped, the bundled catalog contained its predecessor and 2.331. The superseded 2.330 dataset was not shipped. The current app catalog contains 2.331 and 2.333. Version 2.331 contains 287 entries, including ten separately grouped **Bonus Units**.
 
 ## Sources and readable map changes
 
@@ -51,25 +51,25 @@ Community labels are separate from capabilities/damage metadata. They do not cha
 
 ## Version migration and source limitations
 
-Automatic users follow the newest bundle. Explicit choices and valid Custom data remain manual, with one notice per newest release. Existing 2.323 choices stay selected and can be notified of 2.331. Saved 2.330 selections now use the existing retired-version migration: automatic 2.331, retaining valid inventory IDs/bans. Removing Alternate Carrot still discards its obsolete state rather than transferring counts. Golden Week survives the category/icon change because its ID is stable.
+Automatic users follow the newest bundle. Explicit choices and valid Custom data remain manual, with one notice per newest release. Saved choices from retired releases migrate to the newest version, retaining valid inventory IDs and bans. Removing Alternate Carrot discards its obsolete state rather than transferring counts. Golden Week survives the category/icon change because its ID is stable.
 
 Source conflicts remain visible in developer audits rather than product comparison text. Cavendish's Armor Break 3 is explicit patch evidence omitted by the English tooltip. Black Maria uses the patch cooldown of 15 seconds rather than the tooltip's 2. Otama's current map says the receiver gains 4 wood while the fan layout says 6; the current map text is displayed. Gunko's initial selected arrow mode is not established by readable scripts, so mode-dependent skills remain conditional. Golden Week choices represent the selected color, not a simulation of prior enemy debuff accumulation.
 
 ## Offline rebuild and verification
 
-Rebuild from committed snapshots without the map or a network connection:
+The current offline builder generates 2.333 from the bundled 2.331 baseline. The 2.331 snapshot is retained for version selection and migration coverage:
 
 ```powershell
-python scripts/build-capabilities.py --version 2.331
+python scripts/build-capabilities.py --version 2.333
 ```
 
-The map, skill, capability-source, team-metadata and damage entrypoints accept the same version and regenerate a consistent release. Their historical default remains 2.323. Version 2.330 is not a supported build target. To inspect a replacement local map before reviewing evidence:
+The map, skill, capability-source, team-metadata and damage entrypoints regenerate the current 2.333 release. Historical versions are not supported build targets. To inspect a replacement local map before reviewing evidence:
 
 ```powershell
 python scripts/extract-warcraft-map.py 'ref/ORDR_S2_2.331[R]_english.w3x' --library ref/StormLib.dll --output ref/map-2.331.json
 ```
 
-Regression coverage includes both graphs, source/map evidence, rejected forged quotations, Bonus Unit ownership/crafting/recommendation exclusions, genuine support totals, label identity/conditions, mixed filters, badge toggles, legacy/Custom migration, version notices, JSON round trips, keyboard/focus and responsive layouts. Historical browser fixtures explicitly select 2.323.
+Regression coverage includes both graphs, source/map evidence, rejected forged quotations, Bonus Unit ownership/crafting/recommendation exclusions, genuine support totals, label identity/conditions, mixed filters, badge toggles, retired-version/Custom migration, version notices, JSON round trips, keyboard/focus and responsive layouts.
 
 ```powershell
 node --experimental-strip-types --test tests/*.test.mjs

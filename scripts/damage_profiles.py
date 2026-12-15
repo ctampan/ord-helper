@@ -9,8 +9,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "scripts/data/damage-profiles-2.323.json"
-AUDIT = ROOT / "docs/damage-profile-audit-2.323.json"
+SOURCE = ROOT / "scripts/data/damage-profiles-2.331.json"
+AUDIT = ROOT / "docs/damage-profile-audit-2.331.json"
 TYPES = {"Physical", "Magic", "Explosion"}
 
 
@@ -60,9 +60,9 @@ def main():
     from versioned_build import dispatch
     if dispatch():
         return
-    path = ROOT / "public/data/2.323.json"
+    path = ROOT / "public/data/2.331.json"
     data = json.loads(path.read_text(encoding="utf8"))
-    mapped = json.loads((ROOT / "docs/capability-map-audit-2.323.json").read_text(encoding="utf8"))
+    mapped = json.loads((ROOT / "docs/capability-map-audit-2.331.json").read_text(encoding="utf8"))
     source = json.loads(SOURCE.read_text(encoding="utf8"))
     if set(source["units"]) != {u["id"] for u in data["units"]}:
         raise ValueError("Review every retained unit/item, including unclassified entries")
