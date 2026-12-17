@@ -7606,7 +7606,7 @@
         },
         {
           "unitId": "special_absalom",
-          "count": 2
+          "count": 4
         }
       ],
       "subGroup": "Magic Damage",
@@ -10626,6 +10626,10 @@
         },
         {
           "unitId": "special_capone",
+          "count": 1
+        },
+        {
+          "unitId": "other_kuma",
           "count": 1
         }
       ],

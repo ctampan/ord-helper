@@ -162,6 +162,24 @@ def build(version="2.333", extracted_map=None):
     spec.loader.exec_module(converter)
     audit = converter.migrate(data, None, refs["sions"], review["originalNotes"],
                               source_ids=refs["sourceIds"], primary=refs["ordsearch"])
+    # Apply recipe changes confirmed by this release's captured ORDSearch page.
+    # The older Sions recipe snapshot remains intact as historical evidence.
+    source_ids = {str(item["id"]): unit_id for unit_id, item in refs["ordsearch"]["units"].items()}
+    for uid, correction in refs.get("recipeCorrections", {}).items():
+        source = refs["ordsearch"]["units"].get(uid)
+        if source is None or source["id"] != correction["ordsearchId"]:
+            raise ValueError(f"Recipe correction has no matching ORDSearch unit: {uid}")
+        if correction.get("evidence") and correction["evidence"] not in source.get("recipeTitle", ""):
+            raise ValueError(f"Recipe correction lacks captured ORDSearch evidence: {uid}")
+        recipe = correction["recipe"]
+        if any(item["unitId"] not in by_id or type(item["count"]) is not int or item["count"] < 1
+               for item in recipe):
+            raise ValueError(f"Recipe correction contains an invalid ingredient: {uid}")
+        source_ingredients = source.get("recipeIngredientIds", [])
+        if not source_ingredients or set(source_ids.get(sid) for sid in source_ingredients) != {
+                item["unitId"] for item in recipe}:
+            raise ValueError(f"Recipe correction does not match captured ORDSearch ingredients: {uid}")
+        by_id[uid]["recipe"] = deepcopy(recipe)
     apply_map(data, mapped, reviewed=review["mapCorrections"])
     snapshot = native_snapshot(mapped, read(f"scripts/data/map-native-{version}.json"))
     if extracted_map is not None:

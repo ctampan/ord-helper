@@ -47,7 +47,7 @@ The notes below use `ref/message.txt` as the 2.333 changelog, per the user's ins
 
 ## Recipes and map review
 
-- The supplied ORDSearch snapshot has 305 unit rows and matches the previous saved helper snapshot's roster and recipe identities. No recipe changes were detected; Stussy already uses Rare X Drake in 2.331.
+- Cross-checking all 245 catalog recipe entries against the supplied 2.333 ORDSearch snapshot found two missed updates: Carrot requires four Absalom instead of two, and Bonney Transcendence also requires Kuma Transcendence. All other mapped unit ingredients agree. Extra costs such as wood, gold, Lucky Tokens and Trait Points, plus Moria-created zombies, remain documented as materials rather than catalog units.
 - Four raw unit objects were added to the map. Two are dummies; the Nika form is mapped to Bonney Transcendence and the Gaban premium form to Gaban Immortal. No duplicate catalog units were added.
 - Map object delta versus 2.331: unit objects +4 / −0 (43 changed); abilities +1 / −10 (117 changed); upgrades +0 / −12 (9 changed); items unchanged; buffs +1 (10 changed).
 - `war3map.j` could not be read (error 1392), so trigger-only behavior is not inferred. The final changelog file ends at the Shadow Asgard heading; no text beyond that point was available to record.

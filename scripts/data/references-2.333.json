@@ -1858,8 +1858,14 @@
           "docking",
           "bombup"
         ],
-        "recipeTitle": "<div class=\"text-start\"><i class=\"fas fa-genderless\"></i> 쵸파 혼포인트 (희귀함)<br><i class=\"fas fa-genderless\"></i> 에넬 (특별함)<br><i class=\"fas fa-genderless\"></i> 압살롬x2 (특별함)<br><i class=\"fas fa-genderless\"></i> 레일리 (희귀함)<hr class=\"border-tooltip-divide my-2\"><i class=\"far fa-keyboard\"></i> 캐럿조합(carrot)</div><hr class=\"border-tooltip-divide my-2\"><div class=\"text-start text-primary\"><i class=\"fas fa-genderless\"></i> 마법데미지로 좋아요 15</div><div class=\"text-start text-danger\"><i class=\"fas fa-genderless\"></i> 물리데미지로 좋아요 1</div><div class=\"text-start text-sdamage\"><i class=\"fas fa-genderless\"></i> 스토리로 좋아요 0</div>",
-        "image": "https://ordsearch.b-cdn.net/images/units/ord/icons/253.png?v=20261101183423"
+        "recipeTitle": "<div class=\"text-start\"><i class=\"fas fa-genderless\"></i> 쵸파 혼포인트 (희귀함)<br><i class=\"fas fa-genderless\"></i> 에넬 (특별함)<br><i class=\"fas fa-genderless\"></i> 압살롬x4 (특별함)<br><i class=\"fas fa-genderless\"></i> 레일리 (희귀함)<hr class=\"border-tooltip-divide my-2\"><i class=\"far fa-keyboard\"></i> 캐럿조합(carrot)</div><hr class=\"border-tooltip-divide my-2\"><div class=\"text-start text-primary\"><i class=\"fas fa-genderless\"></i> 마법데미지로 좋아요 15</div><div class=\"text-start text-danger\"><i class=\"fas fa-genderless\"></i> 물리데미지로 좋아요 1</div><div class=\"text-start text-sdamage\"><i class=\"fas fa-genderless\"></i> 스토리로 좋아요 0</div>",
+        "image": "https://ordsearch.b-cdn.net/images/units/ord/icons/253.png?v=20261101183423",
+        "recipeIngredientIds": [
+          "90",
+          "33",
+          "15",
+          "124"
+        ]
       },
       "hidden_kiku": {
         "id": "150",
@@ -2291,7 +2297,14 @@
           "stun"
         ],
         "recipeTitle": "<div class=\"text-start\"><i class=\"fas fa-genderless\"></i> 스튜시 (히든조합)<br><i class=\"fas fa-genderless\"></i> 쿠마 폭군 (전설적인)<br><i class=\"fas fa-genderless\"></i> 롤로노아 조로 (특별함)<br><i class=\"fas fa-genderless\"></i> 카포네 갱 벳지 (특별함)<br><i class=\"fas fa-genderless\"></i> 초월 쿠마 (초월함)<hr class=\"border-tooltip-divide my-2\"><i class=\"far fa-keyboard\"></i> 일그러진미래 (bonney tr)</div><hr class=\"border-tooltip-divide my-2\"><div class=\"text-start text-primary\"><i class=\"fas fa-genderless\"></i> 마법데미지로 좋아요 4</div><div class=\"text-start text-danger\"><i class=\"fas fa-genderless\"></i> 물리데미지로 좋아요 22</div><div class=\"text-start text-sdamage\"><i class=\"fas fa-genderless\"></i> 스토리로 좋아요 1</div>",
-        "image": "https://ordsearch.b-cdn.net/images/units/ord/icons/330.png?v=20251105012409"
+        "image": "https://ordsearch.b-cdn.net/images/units/ord/icons/330.png?v=20251105012409",
+        "recipeIngredientIds": [
+          "329",
+          "128",
+          "44",
+          "47",
+          "188"
+        ]
       },
       "transcendence_tashigi": {
         "id": "209",
@@ -14333,5 +14346,54 @@
     "ordsearch": "2.333 (user-supplied snapshot)",
     "tmo": "unversioned, audit-only"
   },
-  "baseDataPath": "public/data/2.331.json"
+  "baseDataPath": "public/data/2.331.json",
+  "recipeCorrections": {
+    "hidden_carrot": {
+      "ordsearchId": "253",
+      "evidence": "x4",
+      "recipe": [
+        {
+          "unitId": "other_rayleigh",
+          "count": 1
+        },
+        {
+          "unitId": "rare_chopper",
+          "count": 1
+        },
+        {
+          "unitId": "special_enel",
+          "count": 1
+        },
+        {
+          "unitId": "special_absalom",
+          "count": 4
+        }
+      ]
+    },
+    "transcendence_bonney": {
+      "ordsearchId": "330",
+      "recipe": [
+        {
+          "unitId": "hidden_stussy",
+          "count": 1
+        },
+        {
+          "unitId": "legendary_kuma",
+          "count": 1
+        },
+        {
+          "unitId": "special_zoro",
+          "count": 1
+        },
+        {
+          "unitId": "special_capone",
+          "count": 1
+        },
+        {
+          "unitId": "other_kuma",
+          "count": 1
+        }
+      ]
+    }
+  }
 }
