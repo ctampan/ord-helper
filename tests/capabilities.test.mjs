@@ -8,7 +8,7 @@ import {
 import { isGameData, readCustomData, retainValidState } from '../src/logic/data.ts';
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
-const data = await readJson('../public/data/2.331.json');
+const data = await readJson('../scripts/data/base-2.331.json');
 const audit = await readJson('../docs/capability-audit-2.331.json');
 const mapAudit = await readJson('../docs/capability-map-audit-2.331.json');
 const skillAudit = await readJson('../docs/capability-map-skills-2.331.json');

@@ -15,7 +15,7 @@ class DamageProfileTests(unittest.TestCase):
     def setUpClass(cls):
         def read(path):
             return json.loads((ROOT / path).read_text(encoding="utf8"))
-        cls.data = read("public/data/2.331.json")
+        cls.data = read("scripts/data/base-2.331.json")
         cls.mapped = read("docs/capability-map-audit-2.331.json")
         cls.source = read("scripts/data/damage-profiles-2.331.json")
         cls.audit = read("docs/damage-profile-audit-2.331.json")

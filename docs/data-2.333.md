@@ -1,6 +1,6 @@
 # ORDR 2.333
 
-The bundled catalog contains 2.331 and 2.333 (287 units each). The 2.333 map is read from its English variant; its SHA-256 is `fc20996553f0e207ee39d47977fd2d9dce8c474c38287043c0405dbca46561b2`.
+At the time 2.333 shipped, the catalog contained 2.331 and 2.333. The current app catalog contains only 2.334. This historical 2.333 snapshot has 287 units; its map was read from the English variant with SHA-256 `fc20996553f0e207ee39d47977fd2d9dce8c474c38287043c0405dbca46561b2`.
 
 ## Unit changes
 

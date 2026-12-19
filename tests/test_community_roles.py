@@ -16,7 +16,7 @@ def read(path):
 class CommunityRoleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = read('public/data/2.331.json')
+        cls.data = read('scripts/data/base-2.331.json')
         cls.mapped = read('docs/capability-map-audit-2.331.json')
         cls.profiles = read('scripts/data/damage-profiles-2.331.json')
         cls.source = read('scripts/data/community-roles-2.331.json')

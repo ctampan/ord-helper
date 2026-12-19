@@ -18,7 +18,7 @@ def read(path):
 class VersionedEvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = read("public/data/2.331.json")
+        cls.data = read("scripts/data/base-2.331.json")
         cls.mapped = read("docs/capability-map-audit-2.331.json")
         cls.review = read("scripts/data/review-2.331.json")
         cls.native = read("scripts/data/map-native-2.331.json")

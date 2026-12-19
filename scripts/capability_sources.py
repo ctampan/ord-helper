@@ -183,7 +183,7 @@ def main():
     from versioned_build import dispatch
     if dispatch():
         return
-    data_path = ROOT / "public/data/2.331.json"
+    data_path = ROOT / "scripts/data/base-2.331.json"
     data = json.loads(data_path.read_text(encoding="utf8"))
     previous = json.loads(SOURCE_AUDIT.read_text(encoding="utf8")) if SOURCE_AUDIT.exists() else None
     map_audit = json.loads((ROOT / "docs/capability-map-audit-2.331.json").read_text(encoding="utf8"))

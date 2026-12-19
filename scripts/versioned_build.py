@@ -21,13 +21,16 @@ def write(path, value):
 def dispatch():
     """Handle --version without altering legacy CLI options or imported functions."""
     parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument("--version", default="2.333")
+    parser.add_argument("--version", default="2.334")
     args, remaining = parser.parse_known_args()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extract-html", type=Path)
     parser.add_argument("--extract-armor", type=Path)
     parser.add_argument("--extract-support", type=Path)
     options = parser.parse_args(remaining)
+    if args.version == "2.334":
+        build_2334()
+        return True
     if args.version != "2.333":
         parser.error(f"No reviewed sources for version {args.version}")
     if options.extract_html:
@@ -260,6 +263,88 @@ def build(version="2.333", extracted_map=None):
                         (f"docs/damage-profile-audit-{version}.json", damage)]:
         write(path, value)
     print(f"Built {version}: {len(data['units'])} units; {len(armor['rules'])} armor and {len(support['rules'])} numeric support records")
+    return data
+
+
+def build_2334():
+    """Build the current catalog from the last reviewed baseline and 2.334 notes."""
+    data = read("scripts/data/base-2.333.json")
+    if data.get("version") != "2.333":
+        raise ValueError("2.334 baseline must be the reviewed 2.333 catalog")
+    units = {unit["id"]: unit for unit in data["units"]}
+
+    def replace_detail(uid, old, new, count=1):
+        details = units[uid].get("abilityDetails", "")
+        if details.count(old) != count:
+            raise ValueError(f"Expected {count} matching detail(s) for {uid}")
+        units[uid]["abilityDetails"] = details.replace(old, new)
+
+    data["version"] = "2.334"
+
+    replace_detail("utility_iceberg", "◎Cast Time : 5 seconds",
+                   "◎Confirmation Prompt : Confirm before use\n◎Cast Time : None\n◎Cooldown : 1 second")
+    units["utility_foxy"]["abilityDetails"] = (
+        "Davy Back Fight: Confirmation prompt; no cast time; 1 second cooldown.\n\n" +
+        units["utility_foxy"]["abilityDetails"])
+    yujiro = units["mystic_yujiro"]
+    start = yujiro["abilityDetails"].find("I'll kill you:")
+    if start < 0:
+        raise ValueError("Yujiro Back Demon detail was not found")
+    details = yujiro["abilityDetails"]
+    section = details[start:]
+    cast_line = "◎Cast Time : 1 second"
+    if section.count(cast_line) != 11:
+        raise ValueError("Unexpected Yujiro Back Demon cast-time entries")
+    section = section.replace(cast_line, "◎Cast Time : None\n◎Cooldown : 1 second")
+    yujiro["abilityDetails"] = (
+        details[:start] + "Back Demon (Baemyeongwi): Confirmation prompt before use.\n\n" + section)
+    units["legendary_brulee"]["abilityDetails"] = (
+        "Mirror Mirror Copy: Confirmation prompt; no cast time; 1 second cooldown.\n\n" +
+        units["legendary_brulee"]["abilityDetails"])
+
+    replace_detail("transcendence_luffy",
+                   "Gum-Gum Fruit :: Hawk Gatling (level 2): Wraps in Armament Haki to deliver a barrage of punches with even greater destructive power\n\n◎Activation Condition : 2.5% chance on attack",
+                   "Gum-Gum Fruit :: Hawk Gatling (level 2): Wraps in Armament Haki to deliver a barrage of punches with even greater destructive power\n\n◎Activation Condition : 3% chance on attack")
+
+    law = units["transcendence_law"]
+    replace_detail("transcendence_law",
+                   "◎Basic Effect : Increases your Attack by 30,000 + Increases the Attack of all allied units in the room by 20% for 9 seconds",
+                   "◎Basic Effect : Increases the Attack of allied units in the room by 55% for 5 seconds")
+    details = law["abilityDetails"]
+    room_end = details.find("Surgery Surgery Fruit :: R-Room")
+    if room_end < 0:
+        raise ValueError("Law R-Room detail was not found")
+    room, r_room = details[:room_end], details[room_end:]
+    if "Room duration 5 seconds" not in r_room:
+        raise ValueError("Law R-Room duration was not found")
+    details = room + r_room.replace("Room duration 5 seconds", "Room duration 6 seconds", 1)
+    details = details.replace("cut\n◎Activation Condition : HP 250 (Recovers 50 when Room is activated)",
+                              "Amputate\n◎Activation Condition : When Room ends")
+    if "◎Activation Condition : HP 250 (Recovers 50 when Room is activated)" in details:
+        raise ValueError("Law Amputate still uses its obsolete HP trigger")
+    details += ("\n\nAmputate :: R (Trait Enhancement)\n"
+                "◎Activation Condition : When Room ends\n"
+                "◎Damage : 2,500,000 + 2.5% of the target's current HP Magic Damage")
+    law["abilityDetails"] = details
+    caps = law.get("capabilities", [])
+    for capability in caps:
+        if capability["category"] == "damageb":
+            capability.update(detail="55% attack buff to allies · 5 s", source="changelog",
+                              numeric={"value": 55, "unit": "%", "target": "allies",
+                                       "activation": "skill", "duration": 5, "stacking": "unknown"})
+    law["capabilities"] = [c for c in caps if c["category"] != "hp-skill"]
+
+    for uid, note in {
+        "eternal_uta": "Note Soldiers no longer move on their own.",
+        "transcendence_sabo": "Bond Fire Fist no longer shows the Nika effect.",
+        "transcendence_bonney": "Piercing Time no longer affects Story targets.",
+        "transcendence_yamato": "Utility Board penalty: -10.",
+    }.items():
+        old = units[uid].get("note", "")
+        units[uid]["note"] = (old + " " + note).strip()
+
+    write("public/data/2.334.json", data)
+    print(f"Built 2.334: {len(data['units'])} units")
     return data
 
 

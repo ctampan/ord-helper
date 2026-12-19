@@ -166,7 +166,7 @@ def main():
     from versioned_build import dispatch
     if dispatch():
         return
-    data_path = ROOT / "public/data/2.331.json"
+    data_path = ROOT / "scripts/data/base-2.331.json"
     data = json.loads(data_path.read_text(encoding="utf8"))
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf8"))
     if snapshot["sha256"] != MAP_SHA256:

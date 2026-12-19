@@ -55,7 +55,7 @@ class TeamMetadataTests(unittest.TestCase):
 
     def test_complete_bundled_enrichment_is_idempotent_and_retains_audit_history(self):
         read = lambda path: json.loads((ROOT / path).read_text(encoding="utf8"))
-        data = read("public/data/2.333.json")
+        data = read("scripts/data/base-2.333.json")
         map_audit = read("docs/capability-map-audit-2.333.json")
         audit = read("docs/capability-source-audit-2.333.json")
         snapshot = {"version": "2.333", "title": "2.333", "url": "fixture", "htmlSha256": "fixture",
@@ -72,7 +72,7 @@ class TeamMetadataTests(unittest.TestCase):
         snapshot_path = ROOT / "ref/map-2.333.json"
         if not snapshot_path.exists():
             self.skipTest("Optional extracted map snapshot is unavailable")
-        data = read("public/data/2.333.json")
+        data = read("scripts/data/base-2.333.json")
         before = deepcopy(data)
         supplement_skills(data, json.loads(snapshot_path.read_text(encoding="utf8")),
             map_audit=read("docs/capability-map-audit-2.333.json"),
@@ -84,7 +84,7 @@ class TeamMetadataTests(unittest.TestCase):
         path = ROOT / "ref/map-2.333.json"
         if not path.exists():
             self.skipTest("Optional extracted map snapshot is unavailable")
-        data = json.loads((ROOT / "public/data/2.333.json").read_text(encoding="utf8"))
+        data = json.loads((ROOT / "scripts/data/base-2.333.json").read_text(encoding="utf8"))
         audit = json.loads((ROOT / "docs/capability-map-audit-2.333.json").read_text(encoding="utf8"))
         expected = json.loads((ROOT / "scripts/data/armor-stacking-2.333.json").read_text(encoding="utf8"))
         with tempfile.TemporaryDirectory() as directory:
@@ -105,7 +105,7 @@ class TeamMetadataTests(unittest.TestCase):
         path = ROOT / "ref/map-2.333.json"
         if not path.exists():
             self.skipTest("Optional extracted map snapshot is unavailable")
-        data = json.loads((ROOT / "public/data/2.333.json").read_text(encoding="utf8"))
+        data = json.loads((ROOT / "scripts/data/base-2.333.json").read_text(encoding="utf8"))
         audit = json.loads((ROOT / "docs/capability-map-audit-2.333.json").read_text(encoding="utf8"))
         expected = json.loads((ROOT / "scripts/data/support-numeric-2.333.json").read_text(encoding="utf8"))
         with tempfile.TemporaryDirectory() as directory:

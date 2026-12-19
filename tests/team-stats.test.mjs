@@ -85,7 +85,7 @@ test('cumulative estimates are explicit, respect shared exclusions/caps and keep
 });
 
 test('2.333 slow, ATK, attack speed and mana regeneration use reviewed numeric values', async () => {
-  const data = JSON.parse(await readFile(new URL('../public/data/2.333.json', import.meta.url), 'utf8'));
+  const data = JSON.parse(await readFile(new URL('../scripts/data/base-2.333.json', import.meta.url), 'utf8'));
   const units = new Map(data.units.map((u) => [u.id, u]));
   const stats = getTeamStats(units, { hidden_sabo: 1, hidden_mobydick: 1, rare_chopper: 1,
     legendary_dragon: 1, rare_brook: 1, legendary_chopper: 1, random_yotsuba: 1, rare_sugar: 1 });
@@ -349,7 +349,7 @@ test('numeric metadata round-trips through Custom and malformed or guessed metri
 
 test('current bundled metadata is validated and map values retain priority over helper values', async () => {
   const read = async (name) => JSON.parse(await readFile(new URL(name, import.meta.url), 'utf8'));
-  const data = await read('../public/data/2.333.json');
+  const data = await read('../scripts/data/base-2.333.json');
   const audit = await read('../docs/capability-source-audit-2.333.json');
   const mapAudit = await read('../docs/capability-map-audit-2.333.json');
   assert.ok(isGameData(data));
@@ -381,7 +381,7 @@ test('current bundled metadata is validated and map values retain priority over 
 });
 
 test('native negative aura collisions retain contributions and mark a partial total without guessing the winner', async () => {
-  const data = JSON.parse(await readFile(new URL('../public/data/2.331.json', import.meta.url), 'utf8'));
+  const data = JSON.parse(await readFile(new URL('../scripts/data/base-2.331.json', import.meta.url), 'utf8'));
   const units = new Map(data.units.map((u) => [u.id, u]));
   for (const [a, b] of [['hidden_sabo', 'transcendence_sabo'], ['special_hawkins', 'rare_hawkins'],
     ['legendary_chopper', 'transcendence_chopper']]) {

@@ -14346,7 +14346,7 @@
     "ordsearch": "2.333 (user-supplied snapshot)",
     "tmo": "unversioned, audit-only"
   },
-  "baseDataPath": "public/data/2.331.json",
+  "baseDataPath": "scripts/data/base-2.331.json",
   "recipeCorrections": {
     "hidden_carrot": {
       "ordsearchId": "253",

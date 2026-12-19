@@ -299,7 +299,7 @@ if __name__ == "__main__":
     from versioned_build import dispatch
     if dispatch():
         raise SystemExit(0)
-    data = json.loads((ROOT / "public/data/2.331.json").read_text(encoding="utf8"))
+    data = json.loads((ROOT / "scripts/data/base-2.331.json").read_text(encoding="utf8"))
     audit = audit_map(data)
     MAP_AUDIT.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     print({status: sum(record["status"] == status for record in audit["units"].values())

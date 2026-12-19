@@ -6,8 +6,8 @@ import { calculateConsumption, calculateTotalCost } from '../src/logic/combinati
 import { getTeamStats, getRecommendations, sanitizeConditions } from '../src/logic/teamStats.ts';
 
 const read = async (path) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), 'utf8'));
-const data = await read('public/data/2.331.json');
-const latest = await read('public/data/2.333.json');
+const data = await read('scripts/data/base-2.331.json');
+const latest = await read('scripts/data/base-2.333.json');
 const catalog = createGameCatalog({ '2.331.json': data, '2.333.json': latest });
 const units = new Map(data.units.map((u) => [u.id, u]));
 const resolve = (version = '', mode = null, notice = null, custom = null, sources = catalog) =>

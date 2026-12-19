@@ -139,7 +139,7 @@ def extract_armor_snapshot(map_path, output=ARMOR_SNAPSHOT, data=None, audit=Non
     every matched form and exact agreement with selected text.
     """
     raw = map_path if isinstance(map_path, dict) else json.loads(Path(map_path).read_text(encoding="utf8"))
-    data = data or json.loads((ROOT / "public/data/2.331.json").read_text(encoding="utf8"))
+    data = data or json.loads((ROOT / "scripts/data/base-2.331.json").read_text(encoding="utf8"))
     audit = audit or json.loads((ROOT / "docs/capability-map-audit-2.331.json").read_text(encoding="utf8"))
     if raw["sha256"] != audit["sha256"]:
         raise ValueError("Map hash does not match the reviewed unit identities")
@@ -215,7 +215,7 @@ def extract_support_snapshot(map_path, output=SUPPORT_SNAPSHOT, data=None, audit
     scalar units stay points, and unrelated numbers in compound text are ignored.
     """
     raw = map_path if isinstance(map_path, dict) else json.loads(Path(map_path).read_text(encoding="utf8"))
-    data = data or json.loads((ROOT / "public/data/2.331.json").read_text(encoding="utf8"))
+    data = data or json.loads((ROOT / "scripts/data/base-2.331.json").read_text(encoding="utf8"))
     audit = audit or json.loads((ROOT / "docs/capability-map-audit-2.331.json").read_text(encoding="utf8"))
     if raw["sha256"] != audit["sha256"]:
         raise ValueError("Map hash does not match reviewed identities")
@@ -446,7 +446,7 @@ def main():
         result = extract_support_snapshot(args.extract_support)
         print("Numeric support records:", len(result["rules"]))
         return
-    data_path = ROOT / "public/data/2.331.json"
+    data_path = ROOT / "scripts/data/base-2.331.json"
     audit_path = ROOT / "docs/capability-source-audit-2.331.json"
     data = json.loads(data_path.read_text(encoding="utf8"))
     audit = enrich_team_data(data,

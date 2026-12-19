@@ -1,6 +1,6 @@
 # ORDR 2.331
 
-At the time 2.331 shipped, the bundled catalog contained its predecessor and 2.331. The superseded 2.330 dataset was not shipped. The current app catalog contains 2.331 and 2.333. Version 2.331 contains 287 entries, including ten separately grouped **Bonus Units**.
+At the time 2.331 shipped, the bundled catalog contained 2.331. The current app catalog contains only 2.334. This historical snapshot contains 287 entries, including ten separately grouped **Bonus Units**.
 
 ## Sources and readable map changes
 
@@ -57,13 +57,13 @@ Source conflicts remain visible in developer audits rather than product comparis
 
 ## Offline rebuild and verification
 
-The current offline builder generates 2.333 from the bundled 2.331 baseline. The 2.331 snapshot is retained for version selection and migration coverage:
+The current catalog is generated as 2.334 from the internal 2.333 baseline. The 2.331 report and source snapshots are historical:
 
 ```powershell
-python scripts/build-capabilities.py --version 2.333
+python scripts/build-capabilities.py --version 2.334
 ```
 
-The map, skill, capability-source, team-metadata and damage entrypoints regenerate the current 2.333 release. Historical versions are not supported build targets. To inspect a replacement local map before reviewing evidence:
+The map, skill, capability-source, team-metadata and damage entrypoints retain their historical inputs; the 2.334 builder applies the current patch to the internal 2.333 baseline. To inspect the archived 2.331 map:
 
 ```powershell
 python scripts/extract-warcraft-map.py 'ref/ORDR_S2_2.331[R]_english.w3x' --library ref/StormLib.dll --output ref/map-2.331.json
